@@ -1,10 +1,21 @@
 {
  "closed_hour": 0,
  "last_status": 1797029732.3666048,
- "open": {},
- "runs": 1,
- "sent_hour": 0,
- "signals": {},
+ "open": {
+  "WINUSDT": {
+   "entry": 5.673e-05,
+   "side": "BUY",
+   "sl": 5.405142857142857e-05,
+   "sym": "WINUSDT",
+   "time": 1797030346.2022166,
+   "tp": 6.208714285714285e-05
+  }
+ },
+ "runs": 2,
+ "sent_hour": 1,
+ "signals": {
+  "WINUSDT": "BUY"
+ },
  "stats": {
   "exp": 0,
   "pnl": -13.6478,
