@@ -1,6 +1,6 @@
 """
 Crypto Signal Bot v2 - RUN-ONCE version for GitHub Actions (no pip packages).
-Scans the top Binance USDT coins, sends styled Telegram alerts, and reports
+Scans the top Binance USDT coins (closed candles only), confirms them top-down from the monthly candle to the 1-second candle, sends styled Telegram alerts, and reports
 when each signal hits its Stop-Loss or Target.
 
 NOT financial advice. Never places orders. Signals can be wrong.
@@ -24,6 +24,16 @@ MIN_SCORE = 3            # |score| needed for a signal (max 5)
 MAX_ALERTS = 25          # max new signals per run (strongest first)
 WORKERS = 8
 EXPIRE_HOURS = 72        # close a trade as "expired" after this long
+MIN_CONFIRM_LAYERS = 4   # how many of the 5 confirmation layers must agree (1-5)
+MAX_DEEP = 30            # max candidates given the full multi-timeframe check per run
+# Timeframe layers, checked top-down: (layer name, [(interval, candles to fetch), ...])
+LAYERS = [
+    ("Macro",   [("1M", 60), ("1w", 100), ("1d", 120)]),
+    ("Trend",   [("12h", 120), ("4h", 120)]),
+    ("Timing",  [("30m", 120), ("15m", 120), ("5m", 120)]),
+    ("Entry",   [("3m", 120), ("1m", 120)]),
+    ("Seconds", [("1s", 300)]),
+]
 STABLES = {"USDC", "FDUSD", "TUSD", "USDP", "DAI", "BUSD", "USDE", "USD1", "XUSD",
            "PYUSD", "EUR", "AEUR", "EURI", "UST", "USDS", "BFUSD", "RLUSD"}
 HOSTS = ["https://data-api.binance.vision", "https://api.binance.com"]
@@ -68,7 +78,10 @@ def binance(path):
 
 def get_klines(symbol, interval, limit=300):
     rows = binance(f"/api/v3/klines?symbol={symbol}&interval={interval}&limit={limit}")
+    now_price = float(rows[-1][4])   # latest price (candle still forming)
+    rows = rows[:-1]                 # drop the unfinished candle: signals use CLOSED candles only
     return {
+        "now": now_price,
         "high": [float(r[2]) for r in rows],
         "low": [float(r[3]) for r in rows],
         "close": [float(r[4]) for r in rows],
@@ -164,6 +177,61 @@ def analyze(k):
     return score, why, c[-1], atr
 
 
+# ---------------- multi-timeframe confirmation ----------------
+def tf_closes(sym, interval, limit):
+    """Closed-candle closes for one timeframe, or None if unavailable / too little data."""
+    try:
+        rows = binance(f"/api/v3/klines?symbol={sym}&interval={interval}&limit={limit}")
+    except Exception:
+        return None
+    c = [float(r[4]) for r in rows[:-1]]          # drop the unfinished candle
+    return c if len(c) >= 35 else None            # new coins: not enough history
+
+
+def trend_dir(c):
+    """+1 = up, -1 = down. Majority vote of: EMA9 vs EMA21, MACD vs signal, price vs EMA21."""
+    e9, e21 = ema(c, 9)[-1], ema(c, 21)[-1]
+    macd = [x - y for x, y in zip(ema(c, 12), ema(c, 26))]
+    sig = ema(macd, 9)
+    votes = (1 if e9 > e21 else -1) + (1 if macd[-1] > sig[-1] else -1) + (1 if c[-1] > e21 else -1)
+    return 1 if votes > 0 else -1
+
+
+def confirm(sym, side):
+    """Top-down check Macro -> Trend -> (1h setup) -> Timing -> Entry -> Seconds."""
+    s = 1 if side == "BUY" else -1
+    dirs, layer_ok = {}, {}
+    for name, tfs in LAYERS:
+        agree = oppose = 0
+        have = False
+        for interval, limit in tfs:
+            c = tf_closes(sym, interval, limit)
+            d = None if c is None else trend_dir(c)
+            dirs[interval] = d
+            if d is not None:
+                have = True
+                agree += d == s
+                oppose += d == -s
+        layer_ok[name] = None if not have else agree > oppose
+    avail = [v for v in layer_ok.values() if v is not None]
+    passed = sum(1 for v in avail if v)
+    ok = bool(avail) and passed >= min(MIN_CONFIRM_LAYERS, len(avail)) and layer_ok.get("Trend") is not False
+    return {"ok": ok, "dirs": dirs, "passed": passed, "avail": len(avail), "side": s}
+
+
+def ladder(m):
+    def ic(tf):
+        d = m["dirs"].get(tf)
+        return "⚪" if d is None else "✅" if d == m["side"] else "❌"
+    rows = []
+    for name, tfs in LAYERS:
+        rows.append(f"   {name}: " + " · ".join(f"{tf} {ic(tf)}" for tf, _ in tfs))
+        if name == "Trend":
+            rows.append("   Setup: 1h ✅")
+    return (f"🔭 <b>Multi-timeframe</b> · {m['passed']}/{m['avail']} layers agree\n"
+            + "\n".join(rows) + "\n   <i>✅ agrees · ❌ against · ⚪ no data</i>")
+
+
 # ---------------- formatting ----------------
 def fmt(p):
     if p >= 1000:
@@ -218,7 +286,8 @@ def signal_block(t):
             f"🎯 Target: <code>{fmt(t['tp'])}</code> ({tp_p:+.2f}%)\n"
             f"⚖️ Risk : Reward = 1 : 2\n"
             f"💪 Strength: {bar(t['score'])} {abs(t['score'])}/5\n"
-            f"📝 Why:\n{why}")
+            f"📝 Why (1h setup):\n{why}\n"
+            f"{ladder(t['mtf'])}")
 
 
 def result_block(t, kind, exit_price, pnl, stats):
@@ -303,7 +372,8 @@ def check(sym):
         k = get_klines(sym, INTERVAL)
         if len(k["close"]) < 210:           # too new for EMA200
             return sym, None
-        return sym, analyze(k)
+        score, why, _, atr = analyze(k)
+        return sym, (score, why, k["now"], atr)   # entry = current price
     except Exception as e:
         print(f"{sym} error: {e}", flush=True)
         return sym, "error"
@@ -313,12 +383,12 @@ def main():
     st = load_state()
     update_open_trades(st)                  # 1) report SL/TP results first
 
-    symbols = get_top_symbols()             # 2) scan for new signals
+    symbols = get_top_symbols()             # 2) scan the top coins on the 1h setup
     print(f"Analyzing {len(symbols)} coins ({INTERVAL})", flush=True)
     with ThreadPoolExecutor(max_workers=WORKERS) as ex:
         results = list(ex.map(check, symbols))
 
-    old_sig, new_sig, fresh, errors = st["signals"], {}, [], 0
+    old_sig, new_sig, cands, errors = st["signals"], {}, [], 0
     for sym, r in results:
         if r == "error":
             errors += 1
@@ -335,31 +405,46 @@ def main():
             if sym in old_sig:
                 new_sig[sym] = old_sig[sym]
             continue
-        fresh.append((abs(score), sym, side, score, why, price, atr))
+        cands.append({"sym": sym, "side": side, "score": score, "why": why, "entry": price, "atr": atr})
 
-    fresh.sort(reverse=True)
-    sent_now = fresh[:MAX_ALERTS]
+    # 3) confirm the strongest candidates on all other timeframes (months ... seconds)
+    cands.sort(key=lambda x: -abs(x["score"]))
+    deep = cands[:MAX_DEEP]
+    with ThreadPoolExecutor(max_workers=WORKERS) as ex:
+        mtfs = list(ex.map(lambda x: confirm(x["sym"], x["side"]), deep))
+    confirmed = []
+    for cand, m in zip(deep, mtfs):
+        print(f"{cand['sym']} {cand['side']} 1h-score {cand['score']} -> "
+              f"{m['passed']}/{m['avail']} layers {'CONFIRMED' if m['ok'] else 'rejected'}", flush=True)
+        if m["ok"]:
+            cand["mtf"] = m
+            confirmed.append(cand)
+    confirmed.sort(key=lambda x: (-x["mtf"]["passed"], -abs(x["score"])))
+    sent_now = confirmed[:MAX_ALERTS]
+
     blocks = []
-    for _, sym, side, score, why, price, atr in sent_now:
+    for c in sent_now:
+        price, atr, side = c["entry"], c["atr"], c["side"]
         sl = price - 1.5 * atr if side == "BUY" else price + 1.5 * atr
         tp = price + 3 * atr if side == "BUY" else price - 3 * atr
-        t = {"sym": sym, "side": side, "entry": price, "sl": sl, "tp": tp,
-             "score": score, "why": why, "time": time.time()}
-        st["open"][sym] = {k: t[k] for k in ("side", "entry", "sl", "tp", "time")} | {"sym": sym}
-        new_sig[sym] = side
+        t = {"sym": c["sym"], "side": side, "entry": price, "sl": sl, "tp": tp,
+             "score": c["score"], "why": c["why"], "time": time.time(), "mtf": c["mtf"]}
+        st["open"][c["sym"]] = {k: t[k] for k in ("sym", "side", "entry", "sl", "tp", "time")}
+        new_sig[c["sym"]] = side
         blocks.append(signal_block(t))
 
     if blocks:
-        more = f" · {len(fresh) - len(sent_now)} more next run" if len(fresh) > len(sent_now) else ""
-        header = (f"📡 <b>{len(blocks)} new signal{'s' if len(blocks) > 1 else ''}</b> · "
-                  f"{INTERVAL} · Top {len(symbols)} Binance{more}\n"
+        more = f" · {len(confirmed) - len(sent_now)} more next run" if len(confirmed) > len(sent_now) else ""
+        header = (f"📡 <b>{len(blocks)} confirmed signal{'s' if len(blocks) > 1 else ''}</b> · "
+                  f"Top {len(symbols)} Binance{more}\n"
                   f"🕒 {time.strftime('%H:%M UTC', time.gmtime())}")
-        footer = ((record_line(st["stats"]) + "\n\n") if record_line(st["stats"]) else "") + \
-                 "⚠️ <i>Not financial advice. Signals can be wrong.</i>"
+        rec = record_line(st["stats"])
+        footer = (rec + "\n\n" if rec else "") + "⚠️ <i>Not financial advice. Signals can be wrong.</i>"
         send_long(blocks, header=header, footer=footer)
 
     st["signals"] = new_sig
-    print(f"new signals: {len(blocks)}, open trades: {len(st['open'])}, errors: {errors}", flush=True)
+    print(f"candidates: {len(cands)}, confirmed: {len(confirmed)}, sent: {len(blocks)}, "
+          f"open trades: {len(st['open'])}, errors: {errors}", flush=True)
     with open(STATE_FILE, "w") as f:
         json.dump(st, f, indent=1, sort_keys=True)
     if errors > len(symbols) // 2:
