@@ -7,9 +7,19 @@
    "sym": "BARDUSDT",
    "time": 1796983336.0734007,
    "tp": 0.07005
+  },
+  "SPCXBUSDT": {
+   "entry": 138.6,
+   "side": "BUY",
+   "sl": 136.93392857142857,
+   "sym": "SPCXBUSDT",
+   "time": 1796986859.9295287,
+   "tp": 141.93214285714285
   }
  },
- "signals": {},
+ "signals": {
+  "SPCXBUSDT": "BUY"
+ },
  "stats": {
   "exp": 0,
   "pnl": 0.0,
