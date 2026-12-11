@@ -9,9 +9,7 @@
    "tp": 0.07005
   }
  },
- "signals": {
-  "BARDUSDT": "SELL"
- },
+ "signals": {},
  "stats": {
   "exp": 0,
   "pnl": 0.0,
