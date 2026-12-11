@@ -1,23 +1,14 @@
 {
- "closed_hour": 0,
+ "closed_hour": 1,
  "last_status": 1796999734.550393,
- "open": {
-  "SPCXBUSDT": {
-   "entry": 138.6,
-   "side": "BUY",
-   "sl": 136.93392857142857,
-   "sym": "SPCXBUSDT",
-   "time": 1796986859.9295287,
-   "tp": 141.93214285714285
-  }
- },
- "runs": 0,
+ "open": {},
+ "runs": 1,
  "sent_hour": 0,
  "signals": {},
  "stats": {
   "exp": 0,
-  "pnl": -8.4067,
-  "sl": 1,
+  "pnl": -9.6088,
+  "sl": 2,
   "tp": 0
  }
 }
