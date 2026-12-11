@@ -1,15 +1,7 @@
 {
- "closed_hour": 0,
+ "closed_hour": 1,
  "last_status": 1796988644.3633633,
  "open": {
-  "BARDUSDT": {
-   "entry": 0.0858,
-   "side": "SELL",
-   "sl": 0.09367500000000001,
-   "sym": "BARDUSDT",
-   "time": 1796983336.0734007,
-   "tp": 0.07005
-  },
   "SPCXBUSDT": {
    "entry": 138.6,
    "side": "BUY",
@@ -19,15 +11,13 @@
    "tp": 141.93214285714285
   }
  },
- "runs": 5,
+ "runs": 6,
  "sent_hour": 0,
- "signals": {
-  "SPCXBUSDT": "BUY"
- },
+ "signals": {},
  "stats": {
   "exp": 0,
-  "pnl": 0.0,
-  "sl": 0,
+  "pnl": -8.4067,
+  "sl": 1,
   "tp": 0
  }
 }
