@@ -1,4 +1,6 @@
 {
+ "closed_hour": 0,
+ "last_status": 1796988644.3633633,
  "open": {
   "BARDUSDT": {
    "entry": 0.0858,
@@ -17,6 +19,8 @@
    "tp": 141.93214285714285
   }
  },
+ "runs": 0,
+ "sent_hour": 0,
  "signals": {
   "SPCXBUSDT": "BUY"
  },
