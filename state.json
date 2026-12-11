@@ -1,6 +1,6 @@
 {
  "closed_hour": 0,
- "last_status": 1797021947.1940553,
+ "last_status": 1797025839.4943194,
  "open": {
   "SOLUSDT": {
    "entry": 56.06,
@@ -11,8 +11,8 @@
    "tp": 53.91071428571429
   }
  },
- "runs": 12,
- "sent_hour": 1,
+ "runs": 0,
+ "sent_hour": 0,
  "signals": {
   "SOLUSDT": "SELL"
  },
