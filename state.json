@@ -1,10 +1,21 @@
 {
  "closed_hour": 1,
  "last_status": 1796999734.550393,
- "open": {},
- "runs": 4,
- "sent_hour": 0,
- "signals": {},
+ "open": {
+  "TIAUSDT": {
+   "entry": 0.2351,
+   "side": "SELL",
+   "sl": 0.24028571428571427,
+   "sym": "TIAUSDT",
+   "time": 1797001263.2399282,
+   "tp": 0.22472857142857144
+  }
+ },
+ "runs": 5,
+ "sent_hour": 1,
+ "signals": {
+  "TIAUSDT": "SELL"
+ },
  "stats": {
   "exp": 0,
   "pnl": -9.6088,
