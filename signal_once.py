@@ -25,6 +25,7 @@ MAX_ALERTS = 25          # max new signals per run (strongest first)
 WORKERS = 8
 EXPIRE_HOURS = 72        # close a trade as "expired" after this long
 MIN_CONFIRM_LAYERS = 4   # how many of the 5 confirmation layers must agree (1-5)
+STATUS_EVERY_MIN = 60    # send a 'bot is alive' status message this often (0 = never)
 MAX_DEEP = 30            # max candidates given the full multi-timeframe check per run
 # Timeframe layers, checked top-down: (layer name, [(interval, candles to fetch), ...])
 LAYERS = [
@@ -347,7 +348,7 @@ def check_trade(item):
 def update_open_trades(st):
     items = list(st["open"].items())
     if not items:
-        return
+        return 0
     with ThreadPoolExecutor(max_workers=WORKERS) as ex:
         outcomes = list(ex.map(check_trade, items))
     blocks = []
@@ -364,6 +365,7 @@ def update_open_trades(st):
     if blocks:
         send_long(blocks, header=f"📣 <b>Trade results</b> · {len(blocks)} closed",
                   footer=record_line(st["stats"]))
+    return len(blocks)
 
 
 # ---------------- scanning ----------------
@@ -379,9 +381,26 @@ def check(sym):
         return sym, "error"
 
 
+def status_message(st, scanned, n_cands, n_confirmed, n_sent, rejected, errors):
+    rejected.sort(key=lambda x: -x[0])
+    near = ""
+    if rejected:
+        p, a, c = rejected[0]
+        near = f"\n🔍 Closest miss: {c['side']} {pair(c['sym'])} ({p}/{a} layers)"
+    rec = record_line(st["stats"])
+    return (f"💓 <b>Bot status</b> · {time.strftime('%H:%M UTC', time.gmtime())}\n"
+            f"✅ Running normally · {st.get('runs', 0)} check{'s' if st.get('runs', 0) != 1 else ''} since the last status\n"
+            f"🔎 Last check: {scanned} coins scanned · {n_cands} new 1h setups · "
+            f"{n_confirmed} confirmed · {len(rejected)} rejected{near}\n"
+            f"📡 Since last status: {st.get('sent_hour', 0)} signals sent · {st.get('closed_hour', 0)} trades closed\n"
+            f"📂 Open trades: {len(st['open'])}"
+            + (f"\n⚠️ Data errors last check: {errors}" if errors else "")
+            + (f"\n\n{rec}" if rec else ""))
+
+
 def main():
     st = load_state()
-    update_open_trades(st)                  # 1) report SL/TP results first
+    closed_now = update_open_trades(st)     # 1) report SL/TP results first
 
     symbols = get_top_symbols()             # 2) scan the top coins on the 1h setup
     print(f"Analyzing {len(symbols)} coins ({INTERVAL})", flush=True)
@@ -412,13 +431,15 @@ def main():
     deep = cands[:MAX_DEEP]
     with ThreadPoolExecutor(max_workers=WORKERS) as ex:
         mtfs = list(ex.map(lambda x: confirm(x["sym"], x["side"]), deep))
-    confirmed = []
+    confirmed, rejected = [], []
     for cand, m in zip(deep, mtfs):
         print(f"{cand['sym']} {cand['side']} 1h-score {cand['score']} -> "
               f"{m['passed']}/{m['avail']} layers {'CONFIRMED' if m['ok'] else 'rejected'}", flush=True)
         if m["ok"]:
             cand["mtf"] = m
             confirmed.append(cand)
+        else:
+            rejected.append((m["passed"], m["avail"], cand))
     confirmed.sort(key=lambda x: (-x["mtf"]["passed"], -abs(x["score"])))
     sent_now = confirmed[:MAX_ALERTS]
 
@@ -443,6 +464,14 @@ def main():
         send_long(blocks, header=header, footer=footer)
 
     st["signals"] = new_sig
+    st["runs"] = st.get("runs", 0) + 1
+    st["sent_hour"] = st.get("sent_hour", 0) + len(blocks)
+    st["closed_hour"] = st.get("closed_hour", 0) + closed_now
+    if STATUS_EVERY_MIN and time.time() - st.get("last_status", 0) >= STATUS_EVERY_MIN * 60:
+        send_telegram(status_message(st, len(symbols), len(cands), len(confirmed),
+                                     len(blocks), rejected, errors))
+        st["last_status"] = time.time()
+        st["runs"] = st["sent_hour"] = st["closed_hour"] = 0
     print(f"candidates: {len(cands)}, confirmed: {len(confirmed)}, sent: {len(blocks)}, "
           f"open trades: {len(st['open'])}, errors: {errors}", flush=True)
     with open(STATE_FILE, "w") as f:
