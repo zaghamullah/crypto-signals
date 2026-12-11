@@ -1,23 +1,14 @@
 {
- "closed_hour": 0,
+ "closed_hour": 1,
  "last_status": 1797025839.4943194,
- "open": {
-  "SOLUSDT": {
-   "entry": 56.06,
-   "side": "SELL",
-   "sl": 57.13464285714286,
-   "sym": "SOLUSDT",
-   "time": 1797022857.2396228,
-   "tp": 53.91071428571429
-  }
- },
- "runs": 5,
+ "open": {},
+ "runs": 6,
  "sent_hour": 0,
  "signals": {},
  "stats": {
   "exp": 0,
-  "pnl": -11.7669,
-  "sl": 3,
+  "pnl": -13.6478,
+  "sl": 4,
   "tp": 0
  }
 }
