@@ -1,6 +1,6 @@
 {
- "closed_hour": 1,
- "last_status": 1796999734.550393,
+ "closed_hour": 0,
+ "last_status": 1797003337.2326403,
  "open": {
   "TIAUSDT": {
    "entry": 0.2351,
@@ -11,8 +11,8 @@
    "tp": 0.22472857142857144
   }
  },
- "runs": 11,
- "sent_hour": 1,
+ "runs": 0,
+ "sent_hour": 0,
  "signals": {
   "TIAUSDT": "SELL"
  },
