@@ -1,6 +1,6 @@
 {
  "closed_hour": 0,
- "last_status": 1796996130.0410805,
+ "last_status": 1796999734.550393,
  "open": {
   "SPCXBUSDT": {
    "entry": 138.6,
@@ -11,7 +11,7 @@
    "tp": 141.93214285714285
   }
  },
- "runs": 11,
+ "runs": 0,
  "sent_hour": 0,
  "signals": {},
  "stats": {
