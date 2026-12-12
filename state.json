@@ -1,6 +1,6 @@
 {
  "closed_hour": 0,
- "last_status": 1797112241.107461,
+ "last_status": 1797115847.0623562,
  "macro": {
   "epu_z": 0.586801494349619,
   "fng": 7,
@@ -17,7 +17,7 @@
    "tp": 55.635714285714286
   }
  },
- "runs": 11,
+ "runs": 0,
  "sent_hour": 0,
  "signals": {},
  "stats": {
