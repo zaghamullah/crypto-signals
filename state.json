@@ -1,6 +1,6 @@
 {
  "closed_hour": 0,
- "last_status": 1797040859.7493498,
+ "last_status": 1797044732.3680284,
  "open": {
   "WINUSDT": {
    "entry": 5.673e-05,
@@ -11,7 +11,7 @@
    "tp": 6.208714285714285e-05
   }
  },
- "runs": 13,
+ "runs": 0,
  "sent_hour": 0,
  "signals": {},
  "stats": {
