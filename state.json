@@ -35,11 +35,9 @@
    "tp": 6.619892857142858e-05
   }
  },
- "runs": 5,
+ "runs": 6,
  "sent_hour": 0,
- "signals": {
-  "PEPEUSDT": "BUY"
- },
+ "signals": {},
  "stats": {
   "exp": 0,
   "grades": {
