@@ -11,11 +11,9 @@
    "tp": 108.70857142857142
   }
  },
- "runs": 8,
+ "runs": 9,
  "sent_hour": 0,
- "signals": {
-  "QNTUSDT": "SELL"
- },
+ "signals": {},
  "stats": {
   "exp": 0,
   "pnl": -4.2046,
