@@ -17,11 +17,9 @@
    "tp": 55.635714285714286
   }
  },
- "runs": 3,
+ "runs": 4,
  "sent_hour": 0,
- "signals": {
-  "SOLUSDT": "SELL"
- },
+ "signals": {},
  "stats": {
   "exp": 0,
   "grades": {
