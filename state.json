@@ -16,6 +16,15 @@
    "time": 1797084062.48512,
    "tp": 122.35964285714286
   },
+  "PORTALUSDT": {
+   "entry": 0.01902,
+   "grade": "GOOD",
+   "side": "BUY",
+   "sl": 0.01830267857142857,
+   "sym": "PORTALUSDT",
+   "time": 1797088248.9311035,
+   "tp": 0.020454642857142855
+  },
   "QNTUSDT": {
    "entry": 112.33,
    "side": "SELL",
@@ -34,10 +43,11 @@
    "tp": 6.619892857142858e-05
   }
  },
- "runs": 9,
- "sent_hour": 0,
+ "runs": 10,
+ "sent_hour": 1,
  "signals": {
   "ANTBUSDT": "BUY",
+  "PORTALUSDT": "BUY",
   "WINUSDT": "BUY"
  },
  "stats": {
