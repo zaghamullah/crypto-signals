@@ -16,6 +16,15 @@
    "time": 1797084062.48512,
    "tp": 122.35964285714286
   },
+  "SOLUSDT": {
+   "entry": 57.4,
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 58.28214285714286,
+   "sym": "SOLUSDT",
+   "time": 1797102056.6143236,
+   "tp": 55.635714285714286
+  },
   "WINUSDT": {
    "entry": 6.158e-05,
    "grade": "GOOD",
@@ -26,9 +35,11 @@
    "tp": 6.619892857142858e-05
   }
  },
- "runs": 4,
- "sent_hour": 0,
- "signals": {},
+ "runs": 5,
+ "sent_hour": 1,
+ "signals": {
+  "SOLUSDT": "SELL"
+ },
  "stats": {
   "exp": 0,
   "grades": {
