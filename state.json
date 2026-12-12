@@ -1,5 +1,5 @@
 {
- "closed_hour": 0,
+ "closed_hour": 1,
  "last_status": 1797104448.9247503,
  "macro": {
   "epu_z": 0.586801494349619,
@@ -7,15 +7,6 @@
   "t": 1797104424.8223567
  },
  "open": {
-  "ANTBUSDT": {
-   "entry": 121.31,
-   "grade": "GOOD",
-   "side": "BUY",
-   "sl": 120.78517857142857,
-   "sym": "ANTBUSDT",
-   "time": 1797084062.48512,
-   "tp": 122.35964285714286
-  },
   "SOLUSDT": {
    "entry": 57.4,
    "grade": "GOOD",
@@ -26,7 +17,7 @@
    "tp": 55.635714285714286
   }
  },
- "runs": 2,
+ "runs": 3,
  "sent_hour": 0,
  "signals": {
   "SOLUSDT": "SELL"
@@ -36,12 +27,12 @@
   "grades": {
    "GOOD": {
     "exp": 0,
-    "sl": 2,
+    "sl": 3,
     "tp": 1
    }
   },
-  "pnl": -4.267,
-  "sl": 7,
+  "pnl": -4.6996,
+  "sl": 8,
   "tp": 2
  }
 }
