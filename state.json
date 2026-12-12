@@ -7,6 +7,15 @@
   "t": 1797082232.8144171
  },
  "open": {
+  "ANTBUSDT": {
+   "entry": 121.31,
+   "grade": "GOOD",
+   "side": "BUY",
+   "sl": 120.78517857142857,
+   "sym": "ANTBUSDT",
+   "time": 1797084062.48512,
+   "tp": 122.35964285714286
+  },
   "QNTUSDT": {
    "entry": 112.33,
    "side": "SELL",
@@ -16,9 +25,11 @@
    "tp": 108.70857142857142
   }
  },
- "runs": 7,
- "sent_hour": 0,
- "signals": {},
+ "runs": 8,
+ "sent_hour": 1,
+ "signals": {
+  "ANTBUSDT": "BUY"
+ },
  "stats": {
   "exp": 0,
   "grades": {},
