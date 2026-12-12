@@ -1,5 +1,5 @@
 {
- "closed_hour": 0,
+ "closed_hour": 1,
  "last_status": 1797089132.3179677,
  "macro": {
   "epu_z": 0.586801494349619,
@@ -15,15 +15,6 @@
    "sym": "ANTBUSDT",
    "time": 1797084062.48512,
    "tp": 122.35964285714286
-  },
-  "PORTALUSDT": {
-   "entry": 0.01902,
-   "grade": "GOOD",
-   "side": "BUY",
-   "sl": 0.01830267857142857,
-   "sym": "PORTALUSDT",
-   "time": 1797088248.9311035,
-   "tp": 0.020454642857142855
   },
   "QNTUSDT": {
    "entry": 112.33,
@@ -43,14 +34,20 @@
    "tp": 6.619892857142858e-05
   }
  },
- "runs": 9,
+ "runs": 10,
  "sent_hour": 0,
  "signals": {},
  "stats": {
   "exp": 0,
-  "grades": {},
-  "pnl": -4.2046,
-  "sl": 4,
+  "grades": {
+   "GOOD": {
+    "exp": 0,
+    "sl": 1,
+    "tp": 0
+   }
+  },
+  "pnl": -7.976,
+  "sl": 5,
   "tp": 1
  }
 }
