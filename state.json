@@ -1,6 +1,6 @@
 {
  "closed_hour": 0,
- "last_status": 1797066940.2991753,
+ "last_status": 1797070837.2781832,
  "open": {
   "QNTUSDT": {
    "entry": 112.33,
@@ -11,7 +11,7 @@
    "tp": 108.70857142857142
   }
  },
- "runs": 12,
+ "runs": 0,
  "sent_hour": 0,
  "signals": {},
  "stats": {
