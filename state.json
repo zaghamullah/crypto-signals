@@ -1,6 +1,6 @@
 {
  "closed_hour": 0,
- "last_status": 1797081642.8028765,
+ "last_status": 1797085244.9733555,
  "macro": {
   "epu_z": 0.586801494349619,
   "fng": 7,
@@ -23,12 +23,22 @@
    "sym": "QNTUSDT",
    "time": 1797062457.3397527,
    "tp": 108.70857142857142
+  },
+  "WINUSDT": {
+   "entry": 6.158e-05,
+   "grade": "GOOD",
+   "side": "BUY",
+   "sl": 5.927053571428572e-05,
+   "sym": "WINUSDT",
+   "time": 1797085244.1632285,
+   "tp": 6.619892857142858e-05
   }
  },
- "runs": 11,
- "sent_hour": 1,
+ "runs": 0,
+ "sent_hour": 0,
  "signals": {
-  "ANTBUSDT": "BUY"
+  "ANTBUSDT": "BUY",
+  "WINUSDT": "BUY"
  },
  "stats": {
   "exp": 0,
