@@ -16,6 +16,15 @@
    "time": 1797084062.48512,
    "tp": 122.35964285714286
   },
+  "PEPEUSDT": {
+   "entry": 3.66e-06,
+   "grade": "GOOD",
+   "side": "BUY",
+   "sl": 3.579285714285714e-06,
+   "sym": "PEPEUSDT",
+   "time": 1797094862.8428109,
+   "tp": 3.821428571428572e-06
+  },
   "WINUSDT": {
    "entry": 6.158e-05,
    "grade": "GOOD",
@@ -26,9 +35,11 @@
    "tp": 6.619892857142858e-05
   }
  },
- "runs": 6,
- "sent_hour": 0,
- "signals": {},
+ "runs": 7,
+ "sent_hour": 1,
+ "signals": {
+  "PEPEUSDT": "BUY"
+ },
  "stats": {
   "exp": 0,
   "grades": {
