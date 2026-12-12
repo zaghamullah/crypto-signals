@@ -2,7 +2,7 @@ name: Crypto signals
 
 on:
   schedule:
-    - cron: "*/10 * * * *"   # every 10 minutes (GitHub may delay runs)
+    - cron: "*/5 * * * *"    # every 5 minutes (GitHub minimum; may run a bit late)
   workflow_dispatch:          # lets you press "Run workflow" manually
 
 permissions:
@@ -15,7 +15,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
