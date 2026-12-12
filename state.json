@@ -1,6 +1,11 @@
 {
  "closed_hour": 0,
  "last_status": 1797081642.8028765,
+ "macro": {
+  "epu_z": 0.586801494349619,
+  "fng": 7,
+  "t": 1797082232.8144171
+ },
  "open": {
   "QNTUSDT": {
    "entry": 112.33,
@@ -11,11 +16,12 @@
    "tp": 108.70857142857142
   }
  },
- "runs": 1,
+ "runs": 2,
  "sent_hour": 0,
  "signals": {},
  "stats": {
   "exp": 0,
+  "grades": {},
   "pnl": -4.2046,
   "sl": 4,
   "tp": 1
