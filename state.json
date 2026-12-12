@@ -1,10 +1,21 @@
 {
  "closed_hour": 0,
  "last_status": 1797059736.5613837,
- "open": {},
- "runs": 8,
- "sent_hour": 0,
- "signals": {},
+ "open": {
+  "QNTUSDT": {
+   "entry": 112.33,
+   "side": "SELL",
+   "sl": 114.14071428571428,
+   "sym": "QNTUSDT",
+   "time": 1797062457.3397527,
+   "tp": 108.70857142857142
+  }
+ },
+ "runs": 9,
+ "sent_hour": 1,
+ "signals": {
+  "QNTUSDT": "SELL"
+ },
  "stats": {
   "exp": 0,
   "pnl": -4.2046,
