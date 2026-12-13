@@ -1,0 +1,134 @@
+{
+ "closed_hour": 0,
+ "last_status": 1797176527.9270997,
+ "macro": {
+  "epu_z": 0.586801494349619,
+  "fng": 7,
+  "t": 1797176424.8505907
+ },
+ "open": {
+  "BICOUSDT": {
+   "entry": 0.00729,
+   "feat": {
+    "hour": 15,
+    "killzone": 0,
+    "layers": 5,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 4,
+     "Levels": 0,
+     "Macro": -2,
+     "Momentum": 10,
+     "Patterns": 0,
+     "SMC": 2,
+     "Trend": 16
+    },
+    "s1": 32,
+    "score": 40,
+    "stop_pct": 2.263
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 0.007455,
+   "sym": "BICOUSDT",
+   "time": 1797176527.0429578,
+   "tp": 0.006959999999999999
+  },
+  "PYPLBUSDT": {
+   "entry": 55.62,
+   "feat": {
+    "hour": 15,
+    "killzone": 0,
+    "layers": 5,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 4,
+     "Levels": 5,
+     "Macro": -2,
+     "Momentum": 11,
+     "Patterns": 0,
+     "SMC": 3,
+     "Trend": 12
+    },
+    "s1": 35,
+    "score": 43,
+    "stop_pct": 0.551
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 55.926607142857144,
+   "sym": "PYPLBUSDT",
+   "time": 1797176527.0428052,
+   "tp": 55.006785714285705
+  },
+  "TENCENTBUSDT": {
+   "entry": 45.15,
+   "feat": {
+    "hour": 15,
+    "killzone": 0,
+    "layers": 4,
+    "layers_avail": 4,
+    "parts": {
+     "Flow": 7,
+     "Levels": 10,
+     "Macro": 2,
+     "Momentum": 5,
+     "Patterns": 8,
+     "SMC": 0,
+     "Trend": 12
+    },
+    "s1": 39,
+    "score": 52,
+    "stop_pct": 0.622
+   },
+   "grade": "GOOD",
+   "side": "BUY",
+   "sl": 44.86928571428571,
+   "sym": "TENCENTBUSDT",
+   "time": 1797176527.0427148,
+   "tp": 45.71142857142858
+  },
+  "ZRXUSDT": {
+   "entry": 0.0638,
+   "feat": {
+    "hour": 15,
+    "killzone": 0,
+    "layers": 5,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 1,
+     "Levels": 10,
+     "Macro": -2,
+     "Momentum": 5,
+     "Patterns": 0,
+     "SMC": 0,
+     "Trend": 16
+    },
+    "s1": 35,
+    "score": 40,
+    "stop_pct": 1.814
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 0.06495714285714284,
+   "sym": "ZRXUSDT",
+   "time": 1797176527.0428886,
+   "tp": 0.061485714285714296
+  }
+ },
+ "runs": 0,
+ "sent_hour": 0,
+ "signals": {
+  "BICOUSDT": "SELL",
+  "PYPLBUSDT": "SELL",
+  "TENCENTBUSDT": "BUY",
+  "ZRXUSDT": "SELL"
+ },
+ "stats": {
+  "exp": 0,
+  "grades": {},
+  "pnl": 0.0,
+  "sl": 0,
+  "tp": 0
+ }
+}
