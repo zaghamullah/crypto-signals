@@ -6,10 +6,40 @@
   "fng": 7,
   "t": 1797140724.35496
  },
- "open": {},
- "runs": 7,
- "sent_hour": 0,
- "signals": {},
+ "open": {
+  "JSTUSDT": {
+   "entry": 0.15376,
+   "feat": {
+    "hour": 6,
+    "killzone": 0,
+    "layers": 5,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 1,
+     "Levels": 5,
+     "Macro": 2,
+     "Momentum": 2,
+     "Patterns": 0,
+     "SMC": 0,
+     "Trend": 20
+    },
+    "s1": 31,
+    "score": 40,
+    "stop_pct": 1.983
+   },
+   "grade": "GOOD",
+   "side": "BUY",
+   "sl": 0.15071142857142858,
+   "sym": "JSTUSDT",
+   "time": 1797142842.436411,
+   "tp": 0.15985714285714286
+  }
+ },
+ "runs": 8,
+ "sent_hour": 1,
+ "signals": {
+  "JSTUSDT": "BUY"
+ },
  "stats": {
   "exp": 0,
   "grades": {},
