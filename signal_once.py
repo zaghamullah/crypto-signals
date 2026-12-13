@@ -1,5 +1,5 @@
 """
-Crypto Signal Bot v3 - confluence strategy (GitHub Actions, run-once, no pip packages)
+Crypto Signal Bot v4 - confluence strategy (GitHub Actions, run-once, no pip packages)
 
 Pipeline every run:
   1. Top-N Binance USDT coins by volume.
@@ -8,12 +8,14 @@ Pipeline every run:
   3. STAGE 2 - strongest candidates only:
        * top-down multi-timeframe check: 1M,1w,1d | 12h,4h | 30m,15m,5m | 3m,1m | 1s
        * order-book imbalance, futures funding / open interest / long-short ratio (if reachable),
-         Fear & Greed, economic policy uncertainty, killzone timing.
+         Fear & Greed, economic policy uncertainty, killzone timing, ADX, BTC correlation.
   4. Final score -100..+100 -> grade GOOD / GREAT. Risk: structure-based stop, R:R 1:RR.
   5. Tracks every signal until Stop-Loss / Target and reports the result.
+  6. Every signal (open + closed) is appended to signals_log.json (never deleted).
 
 NOT financial advice. Never places orders. Signals can be wrong.
-Secrets (never commit): env TELEGRAM_TOKEN / TELEGRAM_CHAT_ID (or local secrets.json).
+Secrets (never commit): env TELEGRAM_TOKEN / TELEGRAM_CHAT_ID / REPORT_TOKEN / REPORT_CHAT_ID
+                        (or local secrets.json).
 """
 import html
 import json
@@ -26,20 +28,21 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 # ======================= settings =======================
-TOP_N = 1000               # top coins by 24h USDT volume
-INTERVAL = "1h"           # setup timeframe
-PRE_SCORE = 25            # stage-1 score needed to earn the deep check (max 88)
-GOOD_SCORE = 40           # final score for a GOOD signal  (max 100)
-GREAT_SCORE = 60          # final score for a GREAT signal
-MIN_CONFIRM_LAYERS = 3    # of the 5 timeframe layers, how many must agree
-MAX_ALERTS = 15           # max new signals per run
-MAX_DEEP = 30             # max candidates given the deep check per run
-MAX_SL_PCT = 4.0          # skip setups whose stop would be wider than this %
-RR = 2.0                  # reward : risk
-MIN_STOP_ATR = 1.5        # stop is never tighter than this many ATR (hourly noise)
-MAX_STOP_ATR = 3.0        # ...nor wider than this
+TOP_N = 250                # top coins by 24h USDT volume (was 1000)
+INTERVAL = "1h"            # setup timeframe
+PRE_SCORE = 25             # stage-1 score needed to earn the deep check (max 88)
+GOOD_SCORE = 50            # final score for a GOOD signal  (max 100)   (was 40)
+GREAT_SCORE = 70           # final score for a GREAT signal            (was 60)
+MIN_CONFIRM_LAYERS = 4     # of the 5 timeframe layers, how many must agree (was 3)
+ALERT_ONLY_GREAT = False   # True -> only GREAT signals are sent
+MAX_ALERTS = 15            # max new signals per run
+MAX_DEEP = 30              # max candidates given the deep check per run
+MAX_SL_PCT = 4.0           # skip setups whose stop would be wider than this %
+RR = 2.0                   # reward : risk
+MIN_STOP_ATR = 1.5         # stop is never tighter than this many ATR (hourly noise)
+MAX_STOP_ATR = 3.0         # ...nor wider than this
 EXPIRE_HOURS = 72
-STATUS_EVERY_MIN = 60     # 'bot is alive' message (0 = never)
+STATUS_EVERY_MIN = 5       # 'bot is alive' report cadence (was 60)
 WORKERS = 8
 KILLZONES_UTC = [(7, 10), (12, 15)]   # London open, New York open (hours, UTC)
 STABLES = {"USDC", "FDUSD", "TUSD", "USDP", "DAI", "BUSD", "USDE", "USD1", "XUSD",
@@ -55,34 +58,63 @@ LAYERS = [
 ]
 CAPS = {"Trend": 20, "Momentum": 15, "Levels": 15, "Flow": 15,
         "Patterns": 8, "SMC": 20, "Macro": 12}
+
+# ---- new strategy filters ----
+MIN_VOLUME_RATIO = 1.0     # current candle volume >= avg (anti low-volume breakouts)
+MIN_ATR_PCT = 0.3          # atr/entry*100 must be >= this (anti-dead markets)
+MAX_RSI_BUY = 75           # BUY rsi > this  -> skip
+MIN_RSI_SELL = 25          # SELL rsi < this -> skip
+MIN_ADX = 20               # ADX filter (trending markets only)
+BTC_CORR_FILTER = True     # skip if BTC 1h trend is against the signal
 # ========================================================
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATE_FILE = os.path.join(HERE, "state.json")
+SIGNALS_LOG = os.path.join(HERE, "signals_log.json")
 _DERIV_BLOCKED = False
 
 
+# ======================= secrets =======================
 def load_secrets():
-    token, chat = os.getenv("TELEGRAM_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
+    """Load signal bot + report bot credentials."""
     path = os.path.join(HERE, "secrets.json")
-    if (not token or not chat) and os.path.exists(path):
-        with open(path) as f:
-            d = json.load(f)
-        token, chat = token or d.get("TELEGRAM_TOKEN"), chat or d.get("TELEGRAM_CHAT_ID")
-    return token, chat
+    data = {}
+    if os.path.exists(path):
+        try:
+            with open(path) as f:
+                data = json.load(f)
+        except Exception:
+            data = {}
+    sig_token = os.getenv("TELEGRAM_TOKEN") or data.get("TELEGRAM_TOKEN")
+    sig_chat = os.getenv("TELEGRAM_CHAT_ID") or data.get("TELEGRAM_CHAT_ID")
+    rep_token = os.getenv("REPORT_TOKEN") or data.get("REPORT_TOKEN")
+    rep_chat = os.getenv("REPORT_CHAT_ID") or data.get("REPORT_CHAT_ID")
+    if not rep_token or not rep_chat:
+        # fallback: if report bot is not configured, use the signal bot
+        rep_token, rep_chat = sig_token, sig_chat
+    return sig_token, sig_chat, rep_token, rep_chat
 
 
-TOKEN, CHAT_ID = load_secrets()
+TOKEN, CHAT_ID, REPORT_TOKEN, REPORT_CHAT_ID = load_secrets()
 
 
 # ======================= network =======================
-def http_json(url, data=None):
-    req = urllib.request.Request(url, headers={"User-Agent": "signal-bot"})
-    if data is not None:
-        req.data = json.dumps(data).encode()
-        req.add_header("Content-Type", "application/json")
-    with urllib.request.urlopen(req, timeout=20) as r:
-        return json.loads(r.read().decode())
+def http_json(url, data=None, retries=2):
+    """GET/POST JSON with retry + backoff. retries=0 for Telegram (no duplicate sends)."""
+    last = None
+    for attempt in range(retries + 1):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "signal-bot"})
+            if data is not None:
+                req.data = json.dumps(data).encode()
+                req.add_header("Content-Type", "application/json")
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return json.loads(r.read().decode())
+        except Exception as e:
+            last = e
+            if attempt < retries:
+                time.sleep(1 + attempt * 2)
+    raise last
 
 
 def binance(path):
@@ -122,26 +154,31 @@ def get_top_symbols(n=TOP_N):
     return [s for _, s in out[:n]]
 
 
-def send_telegram(text):
-    if not TOKEN or not CHAT_ID:
-        print("[Telegram not configured]\n" + text)
+def send_telegram(text, target="signal"):
+    """Send to the signal bot (default) or the report bot."""
+    if target == "report":
+        token, chat = REPORT_TOKEN, REPORT_CHAT_ID
+    else:
+        token, chat = TOKEN, CHAT_ID
+    if not token or not chat:
+        print(f"[Telegram '{target}' not configured]\n" + text)
         return
     try:
-        http_json(f"https://api.telegram.org/bot{TOKEN}/sendMessage",
-                  {"chat_id": CHAT_ID, "text": text, "parse_mode": "HTML",
-                   "disable_web_page_preview": True})
+        http_json(f"https://api.telegram.org/bot{token}/sendMessage",
+                  {"chat_id": chat, "text": text, "parse_mode": "HTML",
+                   "disable_web_page_preview": True}, retries=0)
     except Exception as e:
-        print("Telegram error:", e)
+        print(f"Telegram '{target}' error:", e)
 
 
-def send_long(blocks, header="", footer=""):
+def send_long(blocks, header="", footer="", target="signal"):
     chunk = header
     for b in blocks:
         if len(chunk) + len(b) + len(footer) > 3700:
-            send_telegram(chunk.strip())
+            send_telegram(chunk.strip(), target=target)
             chunk = ""
         chunk += "\n\n" + b if chunk else b
-    send_telegram((chunk + "\n\n" + footer).strip())
+    send_telegram((chunk + "\n\n" + footer).strip(), target=target)
 
 
 # ======================= maths helpers =======================
@@ -174,6 +211,28 @@ def atr_of(d, n=14):
     trs = [max(h[i] - l[i], abs(h[i] - c[i - 1]), abs(l[i] - c[i - 1]))
            for i in range(len(c) - n, len(c))]
     return sum(trs) / n
+
+
+def adx_of(d, n=14):
+    """Average Directional Index: trend strength (>20 trending, <20 choppy)."""
+    h, l, c = d["h"], d["l"], d["c"]
+    if len(c) < n + 2:
+        return 0.0
+    trs, plus_dm, minus_dm = [], [], []
+    for i in range(1, len(c)):
+        up = h[i] - h[i - 1]
+        down = l[i - 1] - l[i]
+        plus_dm.append(up if (up > down and up > 0) else 0.0)
+        minus_dm.append(down if (down > up and down > 0) else 0.0)
+        trs.append(max(h[i] - l[i], abs(h[i] - c[i - 1]), abs(l[i] - c[i - 1])))
+    atr = sum(trs[-n:]) / n
+    if atr == 0:
+        return 0.0
+    pdi = 100 * sum(plus_dm[-n:]) / n / atr
+    mdi = 100 * sum(minus_dm[-n:]) / n / atr
+    if pdi + mdi == 0:
+        return 0.0
+    return 100 * abs(pdi - mdi) / (pdi + mdi)
 
 
 def pivots(h, l, left=3, right=3):
@@ -221,7 +280,6 @@ def boll(c, n=20, k=2, span=130):
 
 
 # ======================= STAGE 1 components =======================
-# each returns a list of (points, reason). +points = bullish, -points = bearish
 def comp_trend(d):
     c, out = d["c"], []
     e50, e200 = ema(c, 50), ema(c, 200)
@@ -234,7 +292,7 @@ def comp_trend(d):
             out.append((4, "Golden cross (EMA50/200) recently")); break
         if a >= 0 > b:
             out.append((-4, "Death cross (EMA50/200) recently")); break
-    n = 50                                               # trendline = regression channel
+    n = 50
     ys = c[-n:]
     mx, my = (n - 1) / 2, sum(ys) / n
     sxx = sum((x - mx) ** 2 for x in range(n))
@@ -278,7 +336,7 @@ def comp_levels(d, atr):
     n, out = len(c), []
     mid, up, lo, bw = boll(c)
     valid = [b for b in bw[-100:] if b is not None]
-    if len(valid) >= 50 and up[-1] is not None:
+    if len(valid) >= 50 and up[-1] is not None and lo[-1] is not None:
         thr = sorted(valid)[int(len(valid) * 0.2)]
         recent = [b for b in bw[-7:-1] if b is not None]
         if recent and min(recent) <= thr:
@@ -286,9 +344,9 @@ def comp_levels(d, atr):
                 out.append((5, "Bollinger squeeze breakout up"))
             elif c[-1] < lo[-1]:
                 out.append((-5, "Bollinger squeeze breakout down"))
-    if all(up[-i] is not None and c[-i] > up[-i] for i in (1, 2, 3)):
+    if up[-1] is not None and all(up[-i] is not None and c[-i] > up[-i] for i in (1, 2, 3)):
         out.append((3, "Walking the upper Bollinger band"))
-    elif all(lo[-i] is not None and c[-i] < lo[-i] for i in (1, 2, 3)):
+    elif lo[-1] is not None and all(lo[-i] is not None and c[-i] < lo[-i] for i in (1, 2, 3)):
         out.append((-3, "Walking the lower Bollinger band"))
     ph, pl = pivots(h, l, 4, 4)
     res = [p for i, p in ph if i >= n - 150]
@@ -333,9 +391,12 @@ def comp_patterns(d):
         out.append((-4, "Bearish engulfing"))
     lw, uw = min(o2, c2) - l[-1], h[-1] - max(o2, c2)
     if b2 > 0:
-        if lw >= 2 * b2 and uw <= 0.5 * b2 and c[-6] > c[-2]:
+        # "prior trend" measured by EMA9 slope over the last 5 candles
+        c_ema = ema(c, 9)
+        trend_prior = c_ema[-2] - c_ema[-6]
+        if lw >= 2 * b2 and uw <= 0.5 * b2 and trend_prior < 0:
             out.append((3, "Hammer after decline"))
-        elif uw >= 2 * b2 and lw <= 0.5 * b2 and c[-6] < c[-2]:
+        elif uw >= 2 * b2 and lw <= 0.5 * b2 and trend_prior > 0:
             out.append((-3, "Shooting star after rally"))
     big0 = b0 >= 0.5 * (h[-3] - l[-3]) and b0 > 0
     if big0 and c0 < o0 and b1 <= 0.5 * b0 and c2 > o2 and c2 > (o0 + c0) / 2:
@@ -351,7 +412,6 @@ def comp_smc(d, atr):
     ph, pl = pivots(h, l, 3, 3)
     ph = [(i, p) for i, p in ph if i >= n - 120]
     pl = [(i, p) for i, p in pl if i >= n - 120]
-    # liquidity sweep (stop-hunt wick that closes back inside)
     for i in range(n - 1, n - 4, -1):
         lows = [p for j, p in pl if j <= i - 4]
         highs = [p for j, p in ph if j <= i - 4]
@@ -359,7 +419,6 @@ def comp_smc(d, atr):
             out.append((6, "Sell-side liquidity sweep (stops hunted below lows)")); break
         if highs and h[i] > highs[-1] > c[i]:
             out.append((-6, "Buy-side liquidity sweep (stops hunted above highs)")); break
-    # market structure: BOS / CHoCH
     bull_s = bear_s = False
     if len(ph) >= 2 and len(pl) >= 2:
         bull_s = ph[-1][1] > ph[-2][1] and pl[-1][1] > pl[-2][1]
@@ -370,7 +429,6 @@ def comp_smc(d, atr):
     if pl and c[-1] < pl[-1][1] <= min(c[-4:-1]):
         out.append((-5, "Bearish CHoCH/MSS (structure flips down)") if bull_s
                     else (-3, "Bearish BOS (structure low broken)"))
-    # fair value gaps (3-candle imbalance), unfilled, price at the gap
     for i in range(n - 1, max(n - 21, 2), -1):
         if l[i] > h[i - 2]:
             zl, zt = h[i - 2], l[i]
@@ -381,7 +439,6 @@ def comp_smc(d, atr):
             zb, zt = h[i], l[i - 2]
             if (i == n - 1 or max(h[i + 1:]) < zt) and zb - 0.3 * atr <= c[-1] <= zt:
                 out.append((-4, "Price at bearish Fair Value Gap")); break
-    # order blocks: last opposing candle before an impulsive move, now being retested
     for j in range(n - 5, max(n - 31, 0), -1):
         if c[j] < o[j] and max(c[j + 1:j + 4]) > h[j] + 0.8 * atr:
             if l[-1] <= h[j] and c[-1] >= l[j]:
@@ -392,7 +449,6 @@ def comp_smc(d, atr):
             if h[-1] >= l[j] and c[-1] <= h[j]:
                 out.append((-4, "Retesting bearish Order Block"))
             break
-    # premium / discount of the last 60-candle range
     hi, lo = max(h[-60:]), min(l[-60:])
     if hi > lo:
         pos = (c[-1] - lo) / (hi - lo)
@@ -409,18 +465,21 @@ def analyze_full(d):
              "Levels": comp_levels(d, atr), "Flow": comp_flow(d),
              "Patterns": comp_patterns(d), "SMC": comp_smc(d, atr)}
     score = sum(max(-CAPS[k], min(CAPS[k], sum(p for p, _ in v))) for k, v in parts.items())
-    return {"score": score, "parts": parts, "atr": atr, "entry": d["now"], "d": d}
+    return {"score": score, "parts": parts, "atr": atr, "entry": d["now"], "d": d,
+            "adx": adx_of(d)}
 
 
 def trade_levels(d, side, entry, atr):
-    """Structure-based stop (beyond last swing, 0.25 ATR buffer), clamped MIN..MAX ATR."""
+    """Structure-based stop (beyond the NEAREST swing, 0.25 ATR buffer), clamped MIN..MAX ATR."""
     ph, pl = pivots(d["h"], d["l"], 3, 3)
     if side == "BUY":
         lows = [p for _, p in pl if p < entry]
-        dist = entry - (lows[-1] - 0.25 * atr) if lows else MIN_STOP_ATR * atr
+        swing = max(lows) if lows else None
+        dist = entry - (swing - 0.25 * atr) if swing else MIN_STOP_ATR * atr
     else:
         highs = [p for _, p in ph if p > entry]
-        dist = (highs[-1] + 0.25 * atr) - entry if highs else MIN_STOP_ATR * atr
+        swing = min(highs) if highs else None
+        dist = (swing + 0.25 * atr) - entry if swing else MIN_STOP_ATR * atr
     dist = max(MIN_STOP_ATR * atr, min(dist, MAX_STOP_ATR * atr))
     if side == "BUY":
         return entry - dist, entry + RR * dist, dist
@@ -461,8 +520,24 @@ def confirm(sym, side):
         layer_ok[name] = None if not have else agree > oppose
     avail = [v for v in layer_ok.values() if v is not None]
     passed = sum(1 for v in avail if v)
-    ok = bool(avail) and passed >= min(MIN_CONFIRM_LAYERS, len(avail)) and layer_ok.get("Trend") is not False
-    return {"ok": ok, "dirs": dirs, "passed": passed, "avail": len(avail), "side": s}
+    # Trend (12h/4h) and Macro (1d) must both agree (or have no data).
+    ok = (layer_ok.get("Trend") is True
+          and layer_ok.get("Macro") is not False
+          and passed >= min(MIN_CONFIRM_LAYERS, len(avail)))
+    return {"ok": ok, "dirs": dirs, "passed": passed, "avail": len(avail),
+            "side": s, "layer_ok": layer_ok}
+
+
+def btc_agrees(side):
+    """True if BTC 1h trend is on the same side (or neutral)."""
+    try:
+        k = get_klines("BTCUSDT", INTERVAL, limit=120)
+        if len(k["c"]) < 35:
+            return True
+        t = trend_dir(k["c"])
+        return (side == "BUY" and t >= 0) or (side == "SELL" and t <= 0)
+    except Exception:
+        return True
 
 
 def ladder(m):
@@ -501,7 +576,7 @@ def get_derivs(sym):
         out["funding"] = float(http_json(f"{FUTURES_HOST}/fapi/v1/premiumIndex?symbol={sym}")["lastFundingRate"])
     except urllib.error.HTTPError as e:
         if e.code in (451, 403):
-            _DERIV_BLOCKED = True        # region-blocked: stop trying this run
+            _DERIV_BLOCKED = True
         return None
     except Exception:
         return None
@@ -715,6 +790,68 @@ def load_state():
     return st
 
 
+def _clean(o):
+    """Recursively replace NaN/inf so json.dump(allow_nan=False) never crashes."""
+    if isinstance(o, float):
+        if o != o or o in (float("inf"), float("-inf")):
+            return 0.0
+        return o
+    if isinstance(o, dict):
+        return {k: _clean(v) for k, v in o.items()}
+    if isinstance(o, list):
+        return [_clean(v) for v in o]
+    return o
+
+
+# ---- signals_log.json (append-only, never deletes) ----
+def load_signals_log():
+    try:
+        with open(SIGNALS_LOG) as f:
+            d = json.load(f)
+    except Exception:
+        d = {}
+    d.setdefault("version", 1)
+    d.setdefault("signals", [])
+    d.setdefault("index", {})
+    return d
+
+
+def save_signals_log(log):
+    tmp = SIGNALS_LOG + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(_clean(log), f, indent=1, sort_keys=False, allow_nan=False)
+    os.replace(tmp, SIGNALS_LOG)
+
+
+def log_new_signal(t, extra):
+    log = load_signals_log()
+    sid = f"{t['sym']}_{int(t['time'])}_{t['side']}"
+    entry = {"id": sid, "sym": t["sym"], "side": t["side"], "grade": t["grade"],
+             "status": "open", "entry": t["entry"], "sl": t["sl"], "tp": t["tp"],
+             "time": t["time"], "closed_time": None, "exit_price": None,
+             "pnl": None, "mfe": None}
+    entry.update(extra)
+    log["signals"].append(entry)
+    log["index"][sid] = {"sym": t["sym"], "status": "open",
+                         "pnl": None, "time": t["time"]}
+    save_signals_log(log)
+
+
+def log_close_signal(sym, kind, exit_price, pnl, mfe, closed_time):
+    log = load_signals_log()
+    for entry in reversed(log["signals"]):
+        if entry["sym"] == sym and entry["status"] == "open":
+            entry["status"] = kind
+            entry["closed_time"] = int(closed_time)
+            entry["exit_price"] = exit_price
+            entry["pnl"] = round(pnl, 4)
+            entry["mfe"] = round(mfe, 4) if mfe is not None else None
+            log["index"][entry["id"]] = {"sym": sym, "status": kind,
+                                          "pnl": entry["pnl"], "time": entry["time"]}
+            break
+    save_signals_log(log)
+
+
 def check_trade(item):
     sym, t = item
     try:
@@ -724,7 +861,7 @@ def check_trade(item):
         print(f"{sym} result-check error: {e}", flush=True)
         return sym, None
     buy = t["side"] == "BUY"
-    last, mfe = t["entry"], 0.0           # mfe = best move in the signal's favor (%)
+    last, mfe = t["entry"], 0.0
     for r in rows:
         hi, lo, last = float(r[2]), float(r[3]), float(r[4])
         hit_sl = lo <= t["sl"] if buy else hi >= t["sl"]
@@ -741,7 +878,6 @@ def check_trade(item):
 
 
 def check_post(item):
-    """After a stop-out: did price still reach the target within 24h? (= stop was too tight)"""
     i, p = item
     try:
         start = (int(p["t"] // 300) + 1) * 300 * 1000
@@ -769,7 +905,7 @@ def update_post(st):
         st["stats"]["post_n"] = st["stats"].get("post_n", 0) + 1
         if r:
             st["stats"]["fake"] = st["stats"].get("fake", 0) + 1
-    st["post"] = keep
+    st["post"] = keep[-200:]          # cap
 
 
 def update_open_trades(st):
@@ -793,12 +929,14 @@ def update_open_trades(st):
         sd = st["stats"].setdefault("sides", {}).setdefault(t["side"], {"tp": 0, "sl": 0, "exp": 0})
         sd[kind] += 1
         if kind == "sl":
-            st.setdefault("post", []).append({"sym": sym, "side": t["side"], "tp": t["tp"], "t": time.time()})
+            st.setdefault("post", []).append({"sym": sym, "side": t["side"],
+                                              "tp": t["tp"], "t": time.time()})
         hist = st.setdefault("history", [])
         hist.append({"sym": sym, "side": t["side"], "grade": t.get("grade"), "result": kind,
                      "pnl": round(pnl, 3), "mfe": round(mfe, 3), "opened": int(t["time"]),
                      "closed": int(time.time()), **(t.get("feat") or {})})
-        del hist[:-1000]                               # keep the last 1000 trades
+        del hist[:-10000]                       # keep the last 10000 trades (was 1000)
+        log_close_signal(sym, kind, exit_p, pnl, mfe, time.time())
         blocks.append(result_block(t, kind, exit_p, pnl, mfe))
         print(f"{sym} closed: {kind} {pnl:+.2f}%", flush=True)
     if blocks:
@@ -811,7 +949,7 @@ def update_open_trades(st):
 def stage1(sym):
     try:
         k = get_klines(sym, INTERVAL)
-        if len(k["c"]) < 210:
+        if len(k["c"]) < 300:
             return sym, None
         return sym, analyze_full(k)
     except Exception as e:
@@ -851,7 +989,7 @@ def main():
     closed_now = update_open_trades(st)
     update_post(st)
 
-    if time.time() - st.get("macro", {}).get("t", 0) > 3 * 3600:     # refresh slow macro data
+    if time.time() - st.get("macro", {}).get("t", 0) > 3 * 3600:
         mac = fetch_macro()
         mac["t"] = time.time()
         st["macro"] = mac
@@ -880,7 +1018,25 @@ def main():
             if sym in old_sig:
                 new_sig[sym] = old_sig[sym]
             continue
-        sl, tp, dist = trade_levels(r["d"], side, r["entry"], r["atr"])
+
+        # ---------------- new strategy filters ----------------
+        d = r["d"]
+        rsi_val = rsi(d["c"])[-1]
+        atr_pct = r["atr"] / r["entry"] * 100
+        avg_vol = sum(d["v"][-21:-1]) / 20
+        vol_ok = avg_vol > 0 and d["v"][-1] >= MIN_VOLUME_RATIO * avg_vol
+        atr_ok = atr_pct >= MIN_ATR_PCT
+        rsi_ok = not ((side == "BUY" and rsi_val > MAX_RSI_BUY) or
+                      (side == "SELL" and rsi_val < MIN_RSI_SELL))
+        adx_ok = r.get("adx", 0) >= MIN_ADX
+        btc_ok = btc_agrees(side) if BTC_CORR_FILTER else True
+        if not (vol_ok and atr_ok and rsi_ok and adx_ok and btc_ok):
+            print(f"{sym} {side} skipped (filters): vol={vol_ok} atr={atr_ok} "
+                  f"rsi={rsi_ok} adx={adx_ok} btc={btc_ok}", flush=True)
+            continue
+        # ------------------------------------------------------
+
+        sl, tp, dist = trade_levels(d, side, r["entry"], r["atr"])
         if dist / r["entry"] * 100 > MAX_SL_PCT:
             skipped_vol += 1
             print(f"{sym} {side} skipped: stop {dist / r['entry'] * 100:.1f}% > {MAX_SL_PCT:g}%", flush=True)
@@ -899,6 +1055,8 @@ def main():
         grade = "GREAT" if abs(total) >= GREAT_SCORE else "GOOD" if abs(total) >= GOOD_SCORE else None
         aligned = total * fin["side_sign"] > 0
         ok = mtf["ok"] and aligned and grade is not None
+        if ok and ALERT_ONLY_GREAT and grade != "GREAT":
+            ok = False
         print(f"{cand['sym']} {cand['side']} stage1={cand['c1']['score']} final={total} "
               f"layers={mtf['passed']}/{mtf['avail']} -> {grade if ok else 'rejected'}", flush=True)
         if ok:
@@ -912,17 +1070,40 @@ def main():
 
     blocks = []
     for c in sent_now:
-        t = {"sym": c["sym"], "side": c["side"], "entry": c["c1"]["entry"], "sl": c["sl"], "tp": c["tp"],
-             "grade": c["grade"], "time": time.time(), "fin": c["fin"], "mtf": c["mtf"]}
+        t = {"sym": c["sym"], "side": c["side"], "entry": c["c1"]["entry"],
+             "sl": c["sl"], "tp": c["tp"], "grade": c["grade"], "time": time.time(),
+             "fin": c["fin"], "mtf": c["mtf"]}
         sgn = c["fin"]["side_sign"]
         feat = {"score": abs(c["fin"]["total"]), "s1": abs(c["c1"]["score"]),
                 "parts": {k: v * sgn for k, v in c["fin"]["capped"].items()},
                 "layers": c["mtf"]["passed"], "layers_avail": c["mtf"]["avail"],
                 "killzone": 1 if c["fin"]["kz"] else 0, "hour": time.gmtime().tm_hour,
-                "stop_pct": round(abs(c["sl"] - c["c1"]["entry"]) / c["c1"]["entry"] * 100, 3)}
+                "stop_pct": round(abs(c["sl"] - c["c1"]["entry"]) / c["c1"]["entry"] * 100, 3),
+                "adx": round(c["c1"].get("adx", 0.0), 2),
+                "btc_agree": btc_agrees(c["side"])}
         st["open"][c["sym"]] = {k: t[k] for k in ("sym", "side", "entry", "sl", "tp", "time", "grade")}
         st["open"][c["sym"]]["feat"] = feat
         new_sig[c["sym"]] = c["side"]
+
+        # ---- append to signals_log.json (never deleted) ----
+        log_new_signal(t, extra={
+            "score": abs(c["fin"]["total"]),
+            "stage1_score": abs(c["c1"]["score"]),
+            "parts": {k: v * sgn for k, v in c["fin"]["capped"].items()},
+            "mtf_layers": dict(c["mtf"].get("layer_ok", {})),
+            "layers_passed": c["mtf"]["passed"],
+            "layers_avail": c["mtf"]["avail"],
+            "killzone": 1 if c["fin"]["kz"] else 0,
+            "hour": time.gmtime().tm_hour,
+            "stop_pct": feat["stop_pct"],
+            "adx": feat["adx"],
+            "btc_agree": feat["btc_agree"],
+            "reasons": [x[2] for x in sorted([i for i in c["fin"]["items"] if i[1] > 0],
+                                              key=lambda x: -x[1])[:6]],
+            "against": [x[2] for x in sorted([i for i in c["fin"]["items"] if i[1] < 0],
+                                              key=lambda x: x[1])[:2]],
+            "notes": c["fin"]["notes"],
+        })
         blocks.append(signal_block(t))
 
     if blocks:
@@ -941,13 +1122,14 @@ def main():
     st["closed_hour"] = st.get("closed_hour", 0) + closed_now
     if STATUS_EVERY_MIN and time.time() - st.get("last_status", 0) >= STATUS_EVERY_MIN * 60:
         send_telegram(status_message(st, len(symbols), len(cands), len(blocks),
-                                     near[1] if near else None, err_syms, skipped_vol))
+                                     near[1] if near else None, err_syms, skipped_vol),
+                      target="report")
         st["last_status"] = time.time()
         st["runs"] = st["sent_hour"] = st["closed_hour"] = 0
     print(f"strong setups: {len(cands)}, graded: {len(final)}, sent: {len(blocks)}, "
           f"open: {len(st['open'])}, volatile-skipped: {skipped_vol}, errors: {errors} {err_syms}", flush=True)
     with open(STATE_FILE, "w") as f:
-        json.dump(st, f, indent=1, sort_keys=True)
+        json.dump(_clean(st), f, indent=1, sort_keys=True, allow_nan=False)
     if errors > len(symbols) // 2:
         sys.exit(1)
 
