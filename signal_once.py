@@ -26,7 +26,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 # ======================= settings =======================
-TOP_N = 100               # top coins by 24h USDT volume
+TOP_N = 1000               # top coins by 24h USDT volume
 INTERVAL = "1h"           # setup timeframe
 PRE_SCORE = 25            # stage-1 score needed to earn the deep check (max 88)
 GOOD_SCORE = 40           # final score for a GOOD signal  (max 100)
