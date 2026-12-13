@@ -34,6 +34,33 @@
    "time": 1797148922.6049733,
    "tp": 123.7342857142857
   },
+  "ASMLBUSDT": {
+   "entry": 1323.23,
+   "feat": {
+    "hour": 8,
+    "killzone": 1,
+    "layers": 4,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 8,
+     "Levels": 8,
+     "Macro": 2,
+     "Momentum": -2,
+     "Patterns": 0,
+     "SMC": -3,
+     "Trend": 16
+    },
+    "s1": 27,
+    "score": 40,
+    "stop_pct": 0.356
+   },
+   "grade": "GOOD",
+   "side": "BUY",
+   "sl": 1318.5157142857142,
+   "sym": "ASMLBUSDT",
+   "time": 1797151902.8400435,
+   "tp": 1332.6585714285716
+  },
   "BICOUSDT": {
    "entry": 0.00745,
    "feat": {
@@ -467,10 +494,11 @@
    "tp": 0.0006953571428571429
   }
  },
- "runs": 11,
- "sent_hour": 11,
+ "runs": 12,
+ "sent_hour": 12,
  "signals": {
   "ANTBUSDT": "BUY",
+  "ASMLBUSDT": "BUY",
   "BICOUSDT": "SELL",
   "CHIPUSDT": "SELL",
   "COINBUSDT": "BUY",
