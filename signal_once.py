@@ -36,6 +36,8 @@ MAX_ALERTS = 15           # max new signals per run
 MAX_DEEP = 30             # max candidates given the deep check per run
 MAX_SL_PCT = 4.0          # skip setups whose stop would be wider than this %
 RR = 2.0                  # reward : risk
+MIN_STOP_ATR = 1.5        # stop is never tighter than this many ATR (hourly noise)
+MAX_STOP_ATR = 3.0        # ...nor wider than this
 EXPIRE_HOURS = 72
 STATUS_EVERY_MIN = 60     # 'bot is alive' message (0 = never)
 WORKERS = 8
@@ -411,15 +413,15 @@ def analyze_full(d):
 
 
 def trade_levels(d, side, entry, atr):
-    """Structure-based stop (beyond last swing, 0.25 ATR buffer), clamped 1..2.5 ATR."""
+    """Structure-based stop (beyond last swing, 0.25 ATR buffer), clamped MIN..MAX ATR."""
     ph, pl = pivots(d["h"], d["l"], 3, 3)
     if side == "BUY":
         lows = [p for _, p in pl if p < entry]
-        dist = entry - (lows[-1] - 0.25 * atr) if lows else 1.5 * atr
+        dist = entry - (lows[-1] - 0.25 * atr) if lows else MIN_STOP_ATR * atr
     else:
         highs = [p for _, p in ph if p > entry]
-        dist = (highs[-1] + 0.25 * atr) - entry if highs else 1.5 * atr
-    dist = max(1.0 * atr, min(dist, 2.5 * atr))
+        dist = (highs[-1] + 0.25 * atr) - entry if highs else MIN_STOP_ATR * atr
+    dist = max(MIN_STOP_ATR * atr, min(dist, MAX_STOP_ATR * atr))
     if side == "BUY":
         return entry - dist, entry + RR * dist, dist
     return entry + dist, entry - RR * dist, dist
@@ -640,6 +642,14 @@ def record_line(stats):
     wr = f" · Win rate {stats['tp'] / decided * 100:.0f}%" if decided else ""
     txt = (f"📊 <b>Record:</b> ✅ {stats['tp']}  ❌ {stats['sl']}  ⌛ {stats['exp']}{wr}\n"
            f"💼 Net P/L (sum of trades): <b>{stats['pnl']:+.2f}%</b>")
+    if stats.get("post_n"):
+        txt += (f"\n🔄 Fake-outs: {stats.get('fake', 0)} of {stats['post_n']} stopped trades "
+                f"still reached the target within 24h")
+    sides = stats.get("sides", {})
+    if sides:
+        txt += "\n" + " | ".join(
+            f"{'🟢' if k == 'BUY' else '🔴'} {k}: ✅ {v['tp']}  ❌ {v['sl']}  ⌛ {v['exp']}"
+            for k, v in sorted(sides.items()))
     for g, icon in (("GREAT", "🏆"), ("GOOD", "✅")):
         gs = stats.get("grades", {}).get(g)
         if gs and (gs["tp"] + gs["sl"] + gs["exp"]):
@@ -675,7 +685,7 @@ def signal_block(t):
     return txt
 
 
-def result_block(t, kind, exit_price, pnl):
+def result_block(t, kind, exit_price, pnl, mfe=None):
     tag = f"{t['side']}" + (f" · {t['grade']}" if t.get("grade") else "")
     if kind == "tp":
         head = f"✅ <b>TARGET HIT · {pair(t['sym'])}</b> ({tag})"
@@ -686,7 +696,8 @@ def result_block(t, kind, exit_price, pnl):
     return (f"{head}\n➡️ Entry: <code>{fmt(t['entry'])}</code>\n"
             f"⬅️ Exit: <code>{fmt(exit_price)}</code>\n"
             f"📈 Result: <b>{pnl:+.2f}%</b>\n"
-            f"⏱ Duration: {dur(time.time() - t['time'])}")
+            + (f"🏔 Best move in your favor before exit: {mfe:+.2f}%\n" if mfe is not None else "")
+            + f"⏱ Duration: {dur(time.time() - t['time'])}")
 
 
 # ======================= state & trade tracking =======================
@@ -713,18 +724,52 @@ def check_trade(item):
         print(f"{sym} result-check error: {e}", flush=True)
         return sym, None
     buy = t["side"] == "BUY"
-    last = t["entry"]
+    last, mfe = t["entry"], 0.0           # mfe = best move in the signal's favor (%)
     for r in rows:
         hi, lo, last = float(r[2]), float(r[3]), float(r[4])
         hit_sl = lo <= t["sl"] if buy else hi >= t["sl"]
         hit_tp = hi >= t["tp"] if buy else lo <= t["tp"]
+        fav = (hi - t["entry"]) / t["entry"] * 100 if buy else (t["entry"] - lo) / t["entry"] * 100
         if hit_sl:
-            return sym, ("sl", t["sl"])
+            return sym, ("sl", t["sl"], mfe)
+        mfe = max(mfe, fav)
         if hit_tp:
-            return sym, ("tp", t["tp"])
+            return sym, ("tp", t["tp"], mfe)
     if time.time() - t["time"] > EXPIRE_HOURS * 3600:
-        return sym, ("exp", last)
+        return sym, ("exp", last, mfe)
     return sym, None
+
+
+def check_post(item):
+    """After a stop-out: did price still reach the target within 24h? (= stop was too tight)"""
+    i, p = item
+    try:
+        start = (int(p["t"] // 300) + 1) * 300 * 1000
+        rows = binance(f"/api/v3/klines?symbol={p['sym']}&interval=5m&startTime={start}&limit=1000")
+    except Exception:
+        return i, None
+    buy = p["side"] == "BUY"
+    for r in rows:
+        if (buy and float(r[2]) >= p["tp"]) or (not buy and float(r[3]) <= p["tp"]):
+            return i, True
+    return i, (False if time.time() - p["t"] > 24 * 3600 else None)
+
+
+def update_post(st):
+    post = st.get("post", [])
+    if not post:
+        return
+    with ThreadPoolExecutor(max_workers=WORKERS) as ex:
+        res = list(ex.map(check_post, list(enumerate(post))))
+    keep = []
+    for p, (_, r) in zip(post, res):
+        if r is None:
+            keep.append(p)
+            continue
+        st["stats"]["post_n"] = st["stats"].get("post_n", 0) + 1
+        if r:
+            st["stats"]["fake"] = st["stats"].get("fake", 0) + 1
+    st["post"] = keep
 
 
 def update_open_trades(st):
@@ -737,7 +782,7 @@ def update_open_trades(st):
     for sym, res in outcomes:
         if not res:
             continue
-        kind, exit_p = res
+        kind, exit_p, mfe = res
         t = st["open"].pop(sym)
         pnl = pct(exit_p, t["entry"]) if t["side"] == "BUY" else pct(t["entry"], exit_p)
         st["stats"][kind] += 1
@@ -745,7 +790,16 @@ def update_open_trades(st):
         if t.get("grade"):
             g = st["stats"]["grades"].setdefault(t["grade"], {"tp": 0, "sl": 0, "exp": 0})
             g[kind] += 1
-        blocks.append(result_block(t, kind, exit_p, pnl))
+        sd = st["stats"].setdefault("sides", {}).setdefault(t["side"], {"tp": 0, "sl": 0, "exp": 0})
+        sd[kind] += 1
+        if kind == "sl":
+            st.setdefault("post", []).append({"sym": sym, "side": t["side"], "tp": t["tp"], "t": time.time()})
+        hist = st.setdefault("history", [])
+        hist.append({"sym": sym, "side": t["side"], "grade": t.get("grade"), "result": kind,
+                     "pnl": round(pnl, 3), "mfe": round(mfe, 3), "opened": int(t["time"]),
+                     "closed": int(time.time()), **(t.get("feat") or {})})
+        del hist[:-1000]                               # keep the last 1000 trades
+        blocks.append(result_block(t, kind, exit_p, pnl, mfe))
         print(f"{sym} closed: {kind} {pnl:+.2f}%", flush=True)
     if blocks:
         send_long(blocks, header=f"📣 <b>Trade results</b> · {len(blocks)} closed",
@@ -795,6 +849,7 @@ def status_message(st, scanned, n_pre, n_sent, near, err_syms, skipped_vol):
 def main():
     st = load_state()
     closed_now = update_open_trades(st)
+    update_post(st)
 
     if time.time() - st.get("macro", {}).get("t", 0) > 3 * 3600:     # refresh slow macro data
         mac = fetch_macro()
@@ -859,7 +914,14 @@ def main():
     for c in sent_now:
         t = {"sym": c["sym"], "side": c["side"], "entry": c["c1"]["entry"], "sl": c["sl"], "tp": c["tp"],
              "grade": c["grade"], "time": time.time(), "fin": c["fin"], "mtf": c["mtf"]}
+        sgn = c["fin"]["side_sign"]
+        feat = {"score": abs(c["fin"]["total"]), "s1": abs(c["c1"]["score"]),
+                "parts": {k: v * sgn for k, v in c["fin"]["capped"].items()},
+                "layers": c["mtf"]["passed"], "layers_avail": c["mtf"]["avail"],
+                "killzone": 1 if c["fin"]["kz"] else 0, "hour": time.gmtime().tm_hour,
+                "stop_pct": round(abs(c["sl"] - c["c1"]["entry"]) / c["c1"]["entry"] * 100, 3)}
         st["open"][c["sym"]] = {k: t[k] for k in ("sym", "side", "entry", "sl", "tp", "time", "grade")}
+        st["open"][c["sym"]]["feat"] = feat
         new_sig[c["sym"]] = c["side"]
         blocks.append(signal_block(t))
 
