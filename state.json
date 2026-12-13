@@ -34,6 +34,33 @@
    "time": 1797176527.0429578,
    "tp": 0.006959999999999999
   },
+  "NMRUSDT": {
+   "entry": 8.09,
+   "feat": {
+    "hour": 15,
+    "killzone": 0,
+    "layers": 3,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 11,
+     "Levels": 5,
+     "Macro": 2,
+     "Momentum": 5,
+     "Patterns": 0,
+     "SMC": 0,
+     "Trend": 12
+    },
+    "s1": 30,
+    "score": 41,
+    "stop_pct": 3.258
+   },
+   "grade": "GOOD",
+   "side": "BUY",
+   "sl": 7.826428571428572,
+   "sym": "NMRUSDT",
+   "time": 1797176808.7739174,
+   "tp": 8.617142857142856
+  },
   "PYPLBUSDT": {
    "entry": 55.62,
    "feat": {
@@ -116,10 +143,11 @@
    "tp": 0.061485714285714296
   }
  },
- "runs": 0,
- "sent_hour": 0,
+ "runs": 1,
+ "sent_hour": 1,
  "signals": {
   "BICOUSDT": "SELL",
+  "NMRUSDT": "BUY",
   "PYPLBUSDT": "SELL",
   "TENCENTBUSDT": "BUY",
   "ZRXUSDT": "SELL"
