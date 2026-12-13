@@ -1,6 +1,6 @@
 {
  "closed_hour": 0,
- "last_status": 1797130857.495499,
+ "last_status": 1797134736.9575047,
  "macro": {
   "epu_z": 0.586801494349619,
   "fng": 7,
@@ -62,8 +62,8 @@
    "tp": 0.19867857142857143
   }
  },
- "runs": 12,
- "sent_hour": 2,
+ "runs": 0,
+ "sent_hour": 0,
  "signals": {
   "WLDUSDT": "SELL"
  },
