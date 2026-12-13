@@ -1,6 +1,6 @@
 {
  "closed_hour": 0,
- "last_status": 1797188143.5267332,
+ "last_status": 1797192060.6947317,
  "macro": {
   "epu_z": 0.586801494349619,
   "fng": 7,
@@ -61,6 +61,34 @@
    "sym": "BICOUSDT",
    "time": 1797176527.0429578,
    "tp": 0.006959999999999999
+  },
+  "KAIAUSDT": {
+   "entry": 0.0256,
+   "feat": {
+    "hour": 20,
+    "killzone": 0,
+    "layers": 4,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 7,
+     "Levels": 0,
+     "Macro": 2,
+     "Momentum": 2,
+     "Patterns": 0,
+     "Regime": 1,
+     "SMC": 3,
+     "Trend": 20
+    },
+    "s1": 29,
+    "score": 43,
+    "stop_pct": 3.976
+   },
+   "grade": "GOOD",
+   "side": "BUY",
+   "sl": 0.024582142857142858,
+   "sym": "KAIAUSDT",
+   "time": 1797192059.9872587,
+   "tp": 0.027635714285714288
   },
   "MUBARAKUSDT": {
    "entry": 0.02697,
@@ -226,10 +254,10 @@
    "tp": 0.061485714285714296
   }
  },
- "runs": 12,
+ "runs": 0,
  "sent_hour": 0,
  "signals": {
-  "AAVEUSDT": "BUY"
+  "KAIAUSDT": "BUY"
  },
  "stats": {
   "exp": 0,
