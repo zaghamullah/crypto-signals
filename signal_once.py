@@ -26,7 +26,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 # ======================= settings =======================
-TOP_N = 100               # top coins by 24h USDT volume
+TOP_N = 1000               # top coins by 24h USDT volume
 INTERVAL = "1h"           # setup timeframe
 PRE_SCORE = 25            # stage-1 score needed to earn the deep check (max 88)
 GOOD_SCORE = 40           # final score for a GOOD signal  (max 100)
@@ -846,21 +846,6 @@ def status_message(st, scanned, n_pre, n_sent, near, err_syms, skipped_vol):
             + (f"\n\n{rec}" if rec else ""))
 
 
-def write_dashboard(st, coins, rated, macro):
-    """Small JSON snapshot for the web dashboard (never allowed to break the bot)."""
-    try:
-        out = {"t": int(time.time()), "interval": INTERVAL, "macro": macro or {},
-               "limits": {"pre": PRE_SCORE, "good": GOOD_SCORE, "great": GREAT_SCORE}, "caps": CAPS,
-               "stats": st["stats"], "history": st.get("history", [])[-60:],
-               "open": [{**{k: v for k, v in t.items() if k != "feat"}, "score": (t.get("feat") or {}).get("score")}
-                        for t in st["open"].values()],
-               "coins": coins, "rated": rated}
-        with open(os.path.join(HERE, "dashboard.json"), "w") as f:
-            json.dump(out, f, separators=(",", ":"))
-    except Exception as e:
-        print("dashboard error:", e, flush=True)
-
-
 def main():
     st = load_state()
     closed_now = update_open_trades(st)
@@ -877,10 +862,6 @@ def main():
     with ThreadPoolExecutor(max_workers=WORKERS) as ex:
         results = list(ex.map(stage1, symbols))
 
-    coins = [{"s": sym, "p": r["entry"], "sc": r["score"],
-              "pt": {k: max(-CAPS[k], min(CAPS[k], sum(p for p, _ in v))) for k, v in r["parts"].items()}}
-             for sym, r in results if isinstance(r, dict)]
-    rated = []
     old_sig, new_sig, cands, errors = st["signals"], {}, [], 0
     err_syms, skipped_vol = [], 0
     for sym, r in results:
@@ -911,32 +892,15 @@ def main():
     with ThreadPoolExecutor(max_workers=WORKERS) as ex:
         deeps = list(ex.map(deep_check, deep))
 
-    final, near, board = [], None, []
+    final, near = [], None
     for cand, (mtf, ob, dv) in zip(deep, deeps):
         fin = finalize(cand["c1"], mtf, ob, dv, macro)
         total = fin["total"]
         grade = "GREAT" if abs(total) >= GREAT_SCORE else "GOOD" if abs(total) >= GOOD_SCORE else None
         aligned = total * fin["side_sign"] > 0
         ok = mtf["ok"] and aligned and grade is not None
-        sg = fin["side_sign"]
-        pros = sorted([i for i in fin["items"] if i[1] > 0], key=lambda x: -x[1])[:6]
-        cons = sorted([i for i in fin["items"] if i[1] < 0], key=lambda x: x[1])[:2]
-        board.append({"sym": cand["sym"], "side": cand["side"], "score": abs(total), "grade": grade if ok else None,
-                      "layers": mtf["passed"], "avail": mtf["avail"],
-                      "tf": {k: (None if v is None else v * sg) for k, v in mtf["dirs"].items()},
-                      "parts": {k: v * sg for k, v in fin["capped"].items()},
-                      "why": [x[2] for x in pros], "against": [x[2] for x in cons], "notes": fin["notes"],
-                      "entry": cand["c1"]["entry"], "sl": cand["sl"], "tp": cand["tp"]})
         print(f"{cand['sym']} {cand['side']} stage1={cand['c1']['score']} final={total} "
               f"layers={mtf['passed']}/{mtf['avail']} -> {grade if ok else 'rejected'}", flush=True)
-        sg = fin["side_sign"]
-        rated.append({"sym": cand["sym"], "side": cand["side"], "total": abs(total), "grade": grade if ok else None,
-                      "ok": ok, "layers": mtf["passed"], "avail": mtf["avail"], "dirs": mtf["dirs"],
-                      "entry": cand["c1"]["entry"], "sl": cand["sl"], "tp": cand["tp"],
-                      "pt": {k: v * sg for k, v in fin["capped"].items()}, "mtf_pts": fin["mtf_pts"] * sg,
-                      "why": [x[2] for x in sorted([i for i in fin["items"] if i[1] > 0], key=lambda x: -x[1])[:6]],
-                      "against": [x[2] for x in sorted([i for i in fin["items"] if i[1] < 0], key=lambda x: x[1])[:3]],
-                      "notes": fin["notes"]})
         if ok:
             cand.update({"fin": fin, "mtf": mtf, "grade": grade})
             final.append(cand)
@@ -975,23 +939,13 @@ def main():
     st["runs"] = st.get("runs", 0) + 1
     st["sent_hour"] = st.get("sent_hour", 0) + len(blocks)
     st["closed_hour"] = st.get("closed_hour", 0) + closed_now
-    force = os.getenv("SEND_STATUS", "").lower() == "true"       # manual run with the status box ticked
-    due = STATUS_EVERY_MIN and time.time() - st.get("last_status", 0) >= STATUS_EVERY_MIN * 60
-    if force or due:
+    if STATUS_EVERY_MIN and time.time() - st.get("last_status", 0) >= STATUS_EVERY_MIN * 60:
         send_telegram(status_message(st, len(symbols), len(cands), len(blocks),
                                      near[1] if near else None, err_syms, skipped_vol))
-        if not force:                                             # a forced status doesn't reset the hourly timer
-            st["last_status"] = time.time()
-            st["runs"] = st["sent_hour"] = st["closed_hour"] = 0
+        st["last_status"] = time.time()
+        st["runs"] = st["sent_hour"] = st["closed_hour"] = 0
     print(f"strong setups: {len(cands)}, graded: {len(final)}, sent: {len(blocks)}, "
           f"open: {len(st['open'])}, volatile-skipped: {skipped_vol}, errors: {errors} {err_syms}", flush=True)
-    board.sort(key=lambda x: -x["score"])
-    with open(os.path.join(HERE, "dashboard.json"), "w") as f:      # data for the web dashboard
-        json.dump({"updated": int(time.time()), "interval": INTERVAL, "scanned": len(symbols), "caps": CAPS,
-                   "macro": {k: (st.get("macro") or {}).get(k) for k in ("fng", "epu_z")},
-                   "good": GOOD_SCORE, "great": GREAT_SCORE, "board": board[:25], "open": st["open"],
-                   "stats": st["stats"], "history": st.get("history", [])[-40:]}, f, separators=(",", ":"))
-    write_dashboard(st, coins, rated, macro)
     with open(STATE_FILE, "w") as f:
         json.dump(st, f, indent=1, sort_keys=True)
     if errors > len(symbols) // 2:
