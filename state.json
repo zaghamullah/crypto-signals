@@ -304,6 +304,33 @@
    "time": 1797149206.9163344,
    "tp": 92.48285714285716
   },
+  "TOWNSUSDT": {
+   "entry": 0.00064,
+   "feat": {
+    "hour": 8,
+    "killzone": 1,
+    "layers": 5,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 7,
+     "Levels": 5,
+     "Macro": -2,
+     "Momentum": 2,
+     "Patterns": 0,
+     "SMC": 6,
+     "Trend": 12
+    },
+    "s1": 29,
+    "score": 43,
+    "stop_pct": 2.257
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 0.0006544464285714286,
+   "sym": "TOWNSUSDT",
+   "time": 1797149504.3031542,
+   "tp": 0.000611107142857143
+  },
   "VTHOUSDT": {
    "entry": 0.000341,
    "feat": {
@@ -386,8 +413,8 @@
    "tp": 0.0006953571428571429
   }
  },
- "runs": 3,
- "sent_hour": 8,
+ "runs": 4,
+ "sent_hour": 9,
  "signals": {
   "ANTBUSDT": "BUY",
   "BICOUSDT": "SELL",
@@ -398,6 +425,7 @@
   "KSTRBUSDT": "BUY",
   "MRVLBUSDT": "BUY",
   "PDDBUSDT": "BUY",
+  "TOWNSUSDT": "SELL",
   "XLMUSDT": "BUY",
   "ZILUSDT": "SELL"
  },
