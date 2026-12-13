@@ -34,6 +34,34 @@
    "time": 1797176527.0429578,
    "tp": 0.006959999999999999
   },
+  "MUBARAKUSDT": {
+   "entry": 0.02697,
+   "feat": {
+    "hour": 18,
+    "killzone": 0,
+    "layers": 4,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 7,
+     "Levels": 5,
+     "Macro": 2,
+     "Momentum": 2,
+     "Patterns": 4,
+     "Regime": 1,
+     "SMC": 0,
+     "Trend": 12
+    },
+    "s1": 27,
+    "score": 41,
+    "stop_pct": 3.385
+   },
+   "grade": "GOOD",
+   "side": "BUY",
+   "sl": 0.02605714285714286,
+   "sym": "MUBARAKUSDT",
+   "time": 1797184865.9842277,
+   "tp": 0.028795714285714286
+  },
   "NMRUSDT": {
    "entry": 8.09,
    "feat": {
@@ -170,10 +198,10 @@
    "tp": 0.061485714285714296
   }
  },
- "runs": 1,
- "sent_hour": 0,
+ "runs": 2,
+ "sent_hour": 1,
  "signals": {
-  "UUSDT": "BUY"
+  "MUBARAKUSDT": "BUY"
  },
  "stats": {
   "exp": 0,
