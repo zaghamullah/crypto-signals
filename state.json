@@ -169,6 +169,33 @@
    "time": 1797149206.9164617,
    "tp": 0.007229285714285714
   },
+  "BIOUSDT": {
+   "entry": 0.01222,
+   "feat": {
+    "hour": 9,
+    "killzone": 1,
+    "layers": 5,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 8,
+     "Levels": 10,
+     "Macro": -2,
+     "Momentum": 2,
+     "Patterns": 0,
+     "SMC": -2,
+     "Trend": 12
+    },
+    "s1": 30,
+    "score": 41,
+    "stop_pct": 2.56
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 0.012532857142857144,
+   "sym": "BIOUSDT",
+   "time": 1797152837.88357,
+   "tp": 0.011594285714285711
+  },
   "BOTBUSDT": {
    "entry": 18.4,
    "feat": {
@@ -331,6 +358,33 @@
    "time": 1797152570.4502964,
    "tp": 0.29657142857142854
   },
+  "GMEBUSDT": {
+   "entry": 21.03,
+   "feat": {
+    "hour": 9,
+    "killzone": 1,
+    "layers": 4,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 4,
+     "Levels": 3,
+     "Macro": -2,
+     "Momentum": -2,
+     "Patterns": 7,
+     "SMC": 7,
+     "Trend": 12
+    },
+    "s1": 31,
+    "score": 40,
+    "stop_pct": 0.326
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 21.09857142857143,
+   "sym": "GMEBUSDT",
+   "time": 1797152837.8837733,
+   "tp": 20.892857142857146
+  },
   "GNOUSDT": {
    "entry": 72.5,
    "feat": {
@@ -384,6 +438,33 @@
    "sym": "IMXUSDT",
    "time": 1797152570.4506042,
    "tp": 0.06855357142857142
+  },
+  "INJUSDT": {
+   "entry": 4.888,
+   "feat": {
+    "hour": 9,
+    "killzone": 1,
+    "layers": 5,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 4,
+     "Levels": 5,
+     "Macro": -2,
+     "Momentum": 2,
+     "Patterns": 0,
+     "SMC": 6,
+     "Trend": 12
+    },
+    "s1": 29,
+    "score": 40,
+    "stop_pct": 1.541
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 4.963321428571429,
+   "sym": "INJUSDT",
+   "time": 1797152837.8836925,
+   "tp": 4.737357142857143
   },
   "JSTUSDT": {
    "entry": 0.15376,
@@ -751,17 +832,20 @@
    "tp": 0.0003335
   }
  ],
- "runs": 1,
- "sent_hour": 9,
+ "runs": 2,
+ "sent_hour": 12,
  "signals": {
   "BEAMXUSDT": "BUY",
   "BICOUSDT": "SELL",
+  "BIOUSDT": "SELL",
   "BOTBUSDT": "SELL",
   "CELRUSDT": "SELL",
   "CHIPUSDT": "SELL",
   "DOLOUSDT": "SELL",
   "ENSOUSDT": "SELL",
+  "GMEBUSDT": "SELL",
   "IMXUSDT": "SELL",
+  "INJUSDT": "SELL",
   "JSTUSDT": "BUY",
   "MEMEUSDT": "SELL",
   "MRVLBUSDT": "BUY",
