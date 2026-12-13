@@ -1,6 +1,6 @@
 {
  "closed_hour": 0,
- "last_status": 1797140740.5468059,
+ "last_status": 1797144647.4221268,
  "macro": {
   "epu_z": 0.586801494349619,
   "fng": 7,
@@ -35,8 +35,8 @@
    "tp": 0.15985714285714286
   }
  },
- "runs": 13,
- "sent_hour": 1,
+ "runs": 0,
+ "sent_hour": 0,
  "signals": {
   "JSTUSDT": "BUY"
  },
