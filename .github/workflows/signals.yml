@@ -6,7 +6,7 @@ on:
   workflow_dispatch:          # lets you press "Run workflow" manually
 
 permissions:
-  contents: write             # needed to save state.json
+  contents: write             # needed to save state.json and signals_log.json
 
 concurrency:
   group: signals
@@ -15,27 +15,47 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15       # was 10 - 250 coins need headroom
+
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0      # needed for rebase
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
       - name: Check signals
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          REPORT_TOKEN: ${{ secrets.REPORT_TOKEN }}
+          REPORT_CHAT_ID: ${{ secrets.REPORT_CHAT_ID }}
         run: python signal_once.py
+
+      - name: Backup state
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: state-${{ github.run_id }}
+          path: |
+            state.json
+            signals_log.json
+          retention-days: 7
+          if-no-files-found: ignore
+
       - name: Save state
         if: always()
         run: |
           git config user.name "signal-bot"
           git config user.email "signal-bot@users.noreply.github.com"
-          git add state.json || true
-          git diff --cached --quiet && exit 0
-          git commit -m "update state"
+          git add state.json signals_log.json || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "update state [skip ci]"
           for i in 1 2 3 4 5; do
-            git pull --rebase -X theirs origin main && git push && exit 0
+            if git pull --rebase origin main && git push; then exit 0; fi
             sleep 4
           done
-          exit 1
+          echo "::warning::state push failed after 5 attempts"
+          exit 0              # workflow fail mat karo - next run retry karega
