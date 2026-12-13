@@ -51,12 +51,21 @@
    "sym": "SOLUSDT",
    "time": 1797102056.6143236,
    "tp": 55.635714285714286
+  },
+  "WLDUSDT": {
+   "entry": 0.2021,
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 0.2038107142857143,
+   "sym": "WLDUSDT",
+   "time": 1797134454.4035144,
+   "tp": 0.19867857142857143
   }
  },
- "runs": 11,
- "sent_hour": 1,
+ "runs": 12,
+ "sent_hour": 2,
  "signals": {
-  "ATUSDT": "BUY"
+  "WLDUSDT": "SELL"
  },
  "stats": {
   "exp": 0,
