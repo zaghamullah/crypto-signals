@@ -35,6 +35,34 @@
    "time": 1797185137.8426332,
    "tp": 94.0
   },
+  "ALGOUSDT": {
+   "entry": 0.094,
+   "feat": {
+    "hour": 21,
+    "killzone": 0,
+    "layers": 3,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 0,
+     "Levels": 3,
+     "Macro": -2,
+     "Momentum": 2,
+     "Patterns": 4,
+     "Regime": 9,
+     "SMC": 3,
+     "Trend": 16
+    },
+    "s1": 28,
+    "score": 41,
+    "stop_pct": 2.325
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 0.09618571428571429,
+   "sym": "ALGOUSDT",
+   "time": 1797196541.53737,
+   "tp": 0.08962857142857142
+  },
   "BICOUSDT": {
    "entry": 0.00729,
    "feat": {
@@ -254,9 +282,10 @@
    "tp": 0.061485714285714296
   }
  },
- "runs": 1,
- "sent_hour": 0,
+ "runs": 2,
+ "sent_hour": 1,
  "signals": {
+  "ALGOUSDT": "SELL",
   "KAIAUSDT": "BUY"
  },
  "stats": {
