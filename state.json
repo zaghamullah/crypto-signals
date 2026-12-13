@@ -1,6 +1,6 @@
 {
  "closed_hour": 0,
- "last_status": 1797134736.9575047,
+ "last_status": 1797138350.0846725,
  "macro": {
   "epu_z": 0.586801494349619,
   "fng": 7,
@@ -43,15 +43,6 @@
    "time": 1797127259.6752563,
    "tp": 0.3239285714285714
   },
-  "SOLUSDT": {
-   "entry": 57.4,
-   "grade": "GOOD",
-   "side": "SELL",
-   "sl": 58.28214285714286,
-   "sym": "SOLUSDT",
-   "time": 1797102056.6143236,
-   "tp": 55.635714285714286
-  },
   "SPKUSDT": {
    "entry": 0.01292,
    "grade": "GOOD",
@@ -60,33 +51,22 @@
    "sym": "SPKUSDT",
    "time": 1797138053.8358557,
    "tp": 0.013839642857142856
-  },
-  "WLDUSDT": {
-   "entry": 0.2021,
-   "grade": "GOOD",
-   "side": "SELL",
-   "sl": 0.2038107142857143,
-   "sym": "WLDUSDT",
-   "time": 1797134454.4035144,
-   "tp": 0.19867857142857143
   }
  },
- "runs": 11,
- "sent_hour": 1,
- "signals": {
-  "SPKUSDT": "BUY"
- },
+ "runs": 0,
+ "sent_hour": 0,
+ "signals": {},
  "stats": {
   "exp": 0,
   "grades": {
    "GOOD": {
     "exp": 0,
-    "sl": 3,
+    "sl": 5,
     "tp": 1
    }
   },
-  "pnl": -4.6996,
-  "sl": 8,
+  "pnl": -7.0526,
+  "sl": 10,
   "tp": 2
  }
 }
