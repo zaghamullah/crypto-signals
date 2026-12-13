@@ -1,12 +1,66 @@
 {
  "closed_hour": 0,
- "last_status": 1797144647.4221268,
+ "last_status": 1797148416.2309744,
  "macro": {
   "epu_z": 0.586801494349619,
   "fng": 7,
   "t": 1797140724.35496
  },
  "open": {
+  "CHIPUSDT": {
+   "entry": 0.01925,
+   "feat": {
+    "hour": 7,
+    "killzone": 1,
+    "layers": 3,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 8,
+     "Levels": 3,
+     "Macro": -2,
+     "Momentum": 5,
+     "Patterns": 4,
+     "SMC": 13,
+     "Trend": 12
+    },
+    "s1": 45,
+    "score": 52,
+    "stop_pct": 2.082
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 0.019650714285714285,
+   "sym": "CHIPUSDT",
+   "time": 1797148414.8725724,
+   "tp": 0.01844857142857143
+  },
+  "GMTUSDT": {
+   "entry": 0.00426,
+   "feat": {
+    "hour": 7,
+    "killzone": 1,
+    "layers": 5,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 1,
+     "Levels": 3,
+     "Macro": -2,
+     "Momentum": 2,
+     "Patterns": 4,
+     "SMC": 7,
+     "Trend": 12
+    },
+    "s1": 32,
+    "score": 40,
+    "stop_pct": 1.132
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 0.004308214285714286,
+   "sym": "GMTUSDT",
+   "time": 1797148414.8728294,
+   "tp": 0.004163571428571428
+  },
   "JSTUSDT": {
    "entry": 0.15376,
    "feat": {
@@ -33,12 +87,98 @@
    "sym": "JSTUSDT",
    "time": 1797142842.436411,
    "tp": 0.15985714285714286
+  },
+  "KSTRBUSDT": {
+   "entry": 19.7,
+   "feat": {
+    "hour": 7,
+    "killzone": 1,
+    "layers": 5,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 7,
+     "Levels": 5,
+     "Macro": 2,
+     "Momentum": 5,
+     "Patterns": 0,
+     "SMC": -3,
+     "Trend": 16
+    },
+    "s1": 27,
+    "score": 45,
+    "stop_pct": 0.457
+   },
+   "grade": "GOOD",
+   "side": "BUY",
+   "sl": 19.609999999999996,
+   "sym": "KSTRBUSDT",
+   "time": 1797148414.8727498,
+   "tp": 19.880000000000006
+  },
+  "MRVLBUSDT": {
+   "entry": 151.28,
+   "feat": {
+    "hour": 7,
+    "killzone": 1,
+    "layers": 4,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 4,
+     "Levels": 10,
+     "Macro": 2,
+     "Momentum": 5,
+     "Patterns": 0,
+     "SMC": -3,
+     "Trend": 20
+    },
+    "s1": 36,
+    "score": 49,
+    "stop_pct": 0.643
+   },
+   "grade": "GOOD",
+   "side": "BUY",
+   "sl": 150.30714285714285,
+   "sym": "MRVLBUSDT",
+   "time": 1797148414.8726885,
+   "tp": 153.22571428571428
+  },
+  "VTHOUSDT": {
+   "entry": 0.000341,
+   "feat": {
+    "hour": 7,
+    "killzone": 1,
+    "layers": 3,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 8,
+     "Levels": 3,
+     "Macro": -2,
+     "Momentum": -1,
+     "Patterns": 4,
+     "SMC": 10,
+     "Trend": 12
+    },
+    "s1": 36,
+    "score": 43,
+    "stop_pct": 1.1
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 0.00034475,
+   "sym": "VTHOUSDT",
+   "time": 1797148414.8727913,
+   "tp": 0.0003335
   }
  },
- "runs": 12,
+ "runs": 0,
  "sent_hour": 0,
  "signals": {
-  "JSTUSDT": "BUY"
+  "CHIPUSDT": "SELL",
+  "GMTUSDT": "SELL",
+  "JSTUSDT": "BUY",
+  "KSTRBUSDT": "BUY",
+  "MRVLBUSDT": "BUY",
+  "VTHOUSDT": "SELL"
  },
  "stats": {
   "exp": 0,
