@@ -64,12 +64,13 @@ ul{margin:4px 0;padding-left:18px}li{margin:2px 0}
 <h1>JTech Crypto Signals</h1>
 <p class="sub" id="upd">Loading…</p>
 <div class="chips" id="chips"></div>
+<p class="sub"><a href="live.html" style="color:var(--pos);font-weight:600">Open the live analyzer</a></p>
 </header>
 <main id="app"></main>
 <div id="sh" hidden><main id="shm"></main></div>
 <script>
-const REPO="zaghamullah/crypto-signals",BR="main";
-const URLS=[`https://raw.githubusercontent.com/${REPO}/${BR}/dashboard.json`,"dashboard.json"];
+const REPO="zaghamullah/crypto-signals",BR="data";
+const URLS=[`https://raw.githubusercontent.com/${REPO}/${BR}/dashboard.json`];
 let D,tab="sig",tf="1h",cur=null;
 const $=q=>document.querySelector(q);
 const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
