@@ -25,6 +25,15 @@
    "time": 1797123656.0651832,
    "tp": 0.1594932142857143
   },
+  "SANTOSUSDT": {
+   "entry": 0.3,
+   "grade": "GOOD",
+   "side": "BUY",
+   "sl": 0.2880357142857143,
+   "sym": "SANTOSUSDT",
+   "time": 1797127259.6752563,
+   "tp": 0.3239285714285714
+  },
   "SOLUSDT": {
    "entry": 57.4,
    "grade": "GOOD",
@@ -35,11 +44,10 @@
    "tp": 55.635714285714286
   }
  },
- "runs": 0,
- "sent_hour": 0,
+ "runs": 1,
+ "sent_hour": 1,
  "signals": {
-  "AEROUSDT": "BUY",
-  "JSTUSDT": "BUY"
+  "SANTOSUSDT": "BUY"
  },
  "stats": {
   "exp": 0,
