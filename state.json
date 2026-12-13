@@ -61,6 +61,33 @@
   "t": 1797151525.007371
  },
  "open": {
+  "AIXBTUSDT": {
+   "entry": 0.00992,
+   "feat": {
+    "hour": 9,
+    "killzone": 1,
+    "layers": 5,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 8,
+     "Levels": 5,
+     "Macro": -2,
+     "Momentum": 2,
+     "Patterns": 0,
+     "SMC": 3,
+     "Trend": 12
+    },
+    "s1": 30,
+    "score": 41,
+    "stop_pct": 1.795
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 0.010098035714285714,
+   "sym": "AIXBTUSDT",
+   "time": 1797153108.0395937,
+   "tp": 0.009563928571428572
+  },
   "ANTBUSDT": {
    "entry": 121.24,
    "feat": {
@@ -832,9 +859,10 @@
    "tp": 0.0003335
   }
  ],
- "runs": 2,
- "sent_hour": 12,
+ "runs": 3,
+ "sent_hour": 13,
  "signals": {
+  "AIXBTUSDT": "SELL",
   "BEAMXUSDT": "BUY",
   "BICOUSDT": "SELL",
   "BIOUSDT": "SELL",
