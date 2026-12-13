@@ -54,11 +54,14 @@ LAYERS = [
     ("Seconds", [("1s", 300)]),
 ]
 CAPS = {"Trend": 20, "Momentum": 15, "Levels": 15, "Flow": 15,
-        "Patterns": 8, "SMC": 20, "Macro": 12}
+        "Patterns": 8, "SMC": 20, "Macro": 12, "Regime": 10}
 # ========================================================
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-STATE_FILE = os.path.join(HERE, "state.json")
+DATA_DIR = os.getenv("DATA_DIR") or HERE            # where state.json / dashboard.json live (the 'data' branch)
+if not os.path.isabs(DATA_DIR):
+    DATA_DIR = os.path.join(HERE, DATA_DIR)
+STATE_FILE = os.path.join(DATA_DIR, "state.json")
 _DERIV_BLOCKED = False
 
 
@@ -545,7 +548,21 @@ def in_killzone():
     return any(a <= hr < b for a, b in KILLZONES_UTC)
 
 
-def finalize(c1, mtf, ob, deriv, macro):
+def adx_last(d, n=14):
+    h, l, c = d["h"], d["l"], d["c"]
+    k, t, p, m, a = 1 / n, 0.0, 0.0, 0.0, 0.0
+    for i in range(1, len(c)):
+        u, dn = h[i] - h[i - 1], l[i - 1] - l[i]
+        x = max(h[i] - l[i], abs(h[i] - c[i - 1]), abs(l[i] - c[i - 1]))
+        t = t * (1 - k) + x * k
+        p = p * (1 - k) + (u if u > dn and u > 0 else 0) * k
+        m = m * (1 - k) + (dn if dn > u and dn > 0 else 0) * k
+        pp, mm = (100 * p / t, 100 * m / t) if t else (0, 0)
+        a = a * (1 - k) + (100 * abs(pp - mm) / (pp + mm) if pp + mm else 0) * k
+    return a
+
+
+def finalize(c1, mtf, ob, deriv, macro, ctx=None, sym=""):
     """Combine stage-1 parts with stage-2 evidence -> signed total, breakdown, reasons."""
     s = 1 if c1["score"] > 0 else -1
     parts = {k: list(v) for k, v in c1["parts"].items()}
@@ -590,6 +607,17 @@ def finalize(c1, mtf, ob, deriv, macro):
             if macro["epu_z"] >= 1.5:
                 m.append((-2, "High economic policy uncertainty (risk-off)"))
     parts["Macro"] = m
+    reg, adx = [], adx_last(c1["d"])                  # market regime + BTC filter + relative strength
+    if adx < 18:
+        reg.append((-6 * s, f"Range market (ADX {adx:.0f}): trend signals less reliable"))
+    elif adx >= 25:
+        reg.append((3 * s, f"Strong trend (ADX {adx:.0f})"))
+    if ctx and sym != "BTCUSDT":
+        ok = ctx["btc_dir"] == s
+        reg.append((3 * s if ok else -5 * s, "BTC trend supports this direction" if ok else "BTC trend works against this direction"))
+        rs = c1["d"]["c"][-1] / c1["d"]["c"][-25] - 1 - ctx["btc_ret"]
+        reg.append((3 * s if rs * s > 0 else -3 * s, f"Relative strength vs BTC {rs * 100:+.1f}% (24 candles)"))
+    parts["Regime"] = reg
     capped = {k: max(-CAPS[k], min(CAPS[k], sum(p for p, _ in v))) for k, v in parts.items()}
     mtf_pts = s * min(10, 2 * mtf["passed"])
     kz = s * 3 if in_killzone() else 0
@@ -855,7 +883,7 @@ def write_dashboard(st, coins, rated, macro):
                "open": [{**{k: v for k, v in t.items() if k != "feat"}, "score": (t.get("feat") or {}).get("score")}
                         for t in st["open"].values()],
                "coins": coins, "rated": rated}
-        with open(os.path.join(HERE, "dashboard.json"), "w") as f:
+        with open(os.path.join(DATA_DIR, "dashboard.json"), "w") as f:
             json.dump(out, f, separators=(",", ":"))
     except Exception as e:
         print("dashboard error:", e, flush=True)
@@ -906,6 +934,11 @@ def main():
             continue
         cands.append({"sym": sym, "side": side, "c1": r, "sl": sl, "tp": tp})
 
+    ctx = None
+    btc = next((r for s_, r in results if s_ == "BTCUSDT" and isinstance(r, dict)), None)
+    if btc:
+        bc = btc["d"]["c"]
+        ctx = {"btc_dir": 1 if ema(bc, 50)[-1] > ema(bc, 200)[-1] else -1, "btc_ret": bc[-1] / bc[-25] - 1}
     cands.sort(key=lambda x: -abs(x["c1"]["score"]))
     deep = cands[:MAX_DEEP]
     with ThreadPoolExecutor(max_workers=WORKERS) as ex:
@@ -913,7 +946,7 @@ def main():
 
     final, near, board = [], None, []
     for cand, (mtf, ob, dv) in zip(deep, deeps):
-        fin = finalize(cand["c1"], mtf, ob, dv, macro)
+        fin = finalize(cand["c1"], mtf, ob, dv, macro, ctx, cand["sym"])
         total = fin["total"]
         grade = "GREAT" if abs(total) >= GREAT_SCORE else "GOOD" if abs(total) >= GOOD_SCORE else None
         aligned = total * fin["side_sign"] > 0
@@ -986,7 +1019,7 @@ def main():
     print(f"strong setups: {len(cands)}, graded: {len(final)}, sent: {len(blocks)}, "
           f"open: {len(st['open'])}, volatile-skipped: {skipped_vol}, errors: {errors} {err_syms}", flush=True)
     board.sort(key=lambda x: -x["score"])
-    with open(os.path.join(HERE, "dashboard.json"), "w") as f:      # data for the web dashboard
+    with open(os.path.join(DATA_DIR, "dashboard.json"), "w") as f:      # data for the web dashboard
         json.dump({"updated": int(time.time()), "interval": INTERVAL, "scanned": len(symbols), "caps": CAPS,
                    "macro": {k: (st.get("macro") or {}).get(k) for k in ("fng", "epu_z")},
                    "good": GOOD_SCORE, "great": GREAT_SCORE, "board": board[:25], "open": st["open"],
