@@ -115,6 +115,33 @@
    "time": 1797176527.0427148,
    "tp": 45.71142857142858
   },
+  "UUSDT": {
+   "entry": 1.0007,
+   "feat": {
+    "hour": 16,
+    "killzone": 0,
+    "layers": 5,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 8,
+     "Levels": 10,
+     "Macro": 2,
+     "Momentum": 2,
+     "Patterns": 0,
+     "SMC": 3,
+     "Trend": 12
+    },
+    "s1": 35,
+    "score": 47,
+    "stop_pct": 0.033
+   },
+   "grade": "GOOD",
+   "side": "BUY",
+   "sl": 1.0003714285714285,
+   "sym": "UUSDT",
+   "time": 1797177657.9221623,
+   "tp": 1.0013571428571428
+  },
   "ZRXUSDT": {
    "entry": 0.0638,
    "feat": {
@@ -143,9 +170,11 @@
    "tp": 0.061485714285714296
   }
  },
- "runs": 3,
- "sent_hour": 1,
- "signals": {},
+ "runs": 4,
+ "sent_hour": 2,
+ "signals": {
+  "UUSDT": "BUY"
+ },
  "stats": {
   "exp": 0,
   "grades": {},
