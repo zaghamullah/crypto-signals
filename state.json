@@ -7,6 +7,24 @@
   "t": 1797115232.9518368
  },
  "open": {
+  "AEROUSDT": {
+   "entry": 0.3448,
+   "grade": "GOOD",
+   "side": "BUY",
+   "sl": 0.33424642857142856,
+   "sym": "AEROUSDT",
+   "time": 1797123656.0650942,
+   "tp": 0.3659071428571429
+  },
+  "JSTUSDT": {
+   "entry": 0.1529,
+   "grade": "GOOD",
+   "side": "BUY",
+   "sl": 0.14960339285714286,
+   "sym": "JSTUSDT",
+   "time": 1797123656.0651832,
+   "tp": 0.1594932142857143
+  },
   "SOLUSDT": {
    "entry": 57.4,
    "grade": "GOOD",
@@ -17,9 +35,12 @@
    "tp": 55.635714285714286
   }
  },
- "runs": 1,
- "sent_hour": 0,
- "signals": {},
+ "runs": 2,
+ "sent_hour": 2,
+ "signals": {
+  "AEROUSDT": "BUY",
+  "JSTUSDT": "BUY"
+ },
  "stats": {
   "exp": 0,
   "grades": {
