@@ -277,6 +277,33 @@
    "time": 1797148414.8726885,
    "tp": 153.22571428571428
   },
+  "MUBUSDT": {
+   "entry": 775.38,
+   "feat": {
+    "hour": 8,
+    "killzone": 1,
+    "layers": 5,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 8,
+     "Levels": 8,
+     "Macro": 2,
+     "Momentum": -4,
+     "Patterns": 0,
+     "SMC": -3,
+     "Trend": 16
+    },
+    "s1": 25,
+    "score": 40,
+    "stop_pct": 0.827
+   },
+   "grade": "GOOD",
+   "side": "BUY",
+   "sl": 768.9664285714285,
+   "sym": "MUBUSDT",
+   "time": 1797149818.9570158,
+   "tp": 788.207142857143
+  },
   "PDDBUSDT": {
    "entry": 91.75,
    "feat": {
@@ -303,6 +330,33 @@
    "sym": "PDDBUSDT",
    "time": 1797149206.9163344,
    "tp": 92.48285714285716
+  },
+  "SKDDBUSDT": {
+   "entry": 7.19,
+   "feat": {
+    "hour": 8,
+    "killzone": 1,
+    "layers": 5,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 8,
+     "Levels": 8,
+     "Macro": -2,
+     "Momentum": 5,
+     "Patterns": 0,
+     "SMC": -3,
+     "Trend": 12
+    },
+    "s1": 30,
+    "score": 41,
+    "stop_pct": 1.58
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 7.303571428571429,
+   "sym": "SKDDBUSDT",
+   "time": 1797149818.9568944,
+   "tp": 6.962857142857144
   },
   "TOWNSUSDT": {
    "entry": 0.00064,
@@ -413,8 +467,8 @@
    "tp": 0.0006953571428571429
   }
  },
- "runs": 4,
- "sent_hour": 9,
+ "runs": 5,
+ "sent_hour": 11,
  "signals": {
   "ANTBUSDT": "BUY",
   "BICOUSDT": "SELL",
@@ -424,7 +478,9 @@
   "JSTUSDT": "BUY",
   "KSTRBUSDT": "BUY",
   "MRVLBUSDT": "BUY",
+  "MUBUSDT": "BUY",
   "PDDBUSDT": "BUY",
+  "SKDDBUSDT": "SELL",
   "TOWNSUSDT": "SELL",
   "XLMUSDT": "BUY",
   "ZILUSDT": "SELL"
