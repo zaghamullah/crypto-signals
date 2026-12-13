@@ -1,6 +1,6 @@
 {
  "closed_hour": 0,
- "last_status": 1797123053.8497345,
+ "last_status": 1797126942.8079026,
  "macro": {
   "epu_z": 0.586801494349619,
   "fng": 7,
@@ -35,8 +35,8 @@
    "tp": 55.635714285714286
   }
  },
- "runs": 12,
- "sent_hour": 2,
+ "runs": 0,
+ "sent_hour": 0,
  "signals": {
   "AEROUSDT": "BUY",
   "JSTUSDT": "BUY"
