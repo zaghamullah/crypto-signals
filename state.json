@@ -16,6 +16,15 @@
    "time": 1797123656.0650942,
    "tp": 0.3659071428571429
   },
+  "ATUSDT": {
+   "entry": 0.15,
+   "grade": "GOOD",
+   "side": "BUY",
+   "sl": 0.14401785714285714,
+   "sym": "ATUSDT",
+   "time": 1797132657.3390317,
+   "tp": 0.1619642857142857
+  },
   "JSTUSDT": {
    "entry": 0.1529,
    "grade": "GOOD",
@@ -44,9 +53,11 @@
    "tp": 55.635714285714286
   }
  },
- "runs": 5,
- "sent_hour": 0,
- "signals": {},
+ "runs": 6,
+ "sent_hour": 1,
+ "signals": {
+  "ATUSDT": "BUY"
+ },
  "stats": {
   "exp": 0,
   "grades": {
