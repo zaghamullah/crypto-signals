@@ -1,6 +1,34 @@
 {
  "closed_hour": 0,
- "last_status": 1797148416.2309744,
+ "history": [
+  {
+   "closed": 1797152120,
+   "grade": "GOOD",
+   "hour": 7,
+   "killzone": 1,
+   "layers": 5,
+   "layers_avail": 5,
+   "mfe": 0.0,
+   "opened": 1797148414,
+   "parts": {
+    "Flow": 1,
+    "Levels": 3,
+    "Macro": -2,
+    "Momentum": 2,
+    "Patterns": 4,
+    "SMC": 7,
+    "Trend": 12
+   },
+   "pnl": -1.119,
+   "result": "sl",
+   "s1": 32,
+   "score": 40,
+   "side": "SELL",
+   "stop_pct": 1.132,
+   "sym": "GMTUSDT"
+  }
+ ],
+ "last_status": 1797152238.725729,
  "macro": {
   "epu_z": 0.586801494349619,
   "fng": 7,
@@ -141,33 +169,6 @@
    "sym": "COINBUSDT",
    "time": 1797148922.6048107,
    "tp": 103.4842857142857
-  },
-  "GMTUSDT": {
-   "entry": 0.00426,
-   "feat": {
-    "hour": 7,
-    "killzone": 1,
-    "layers": 5,
-    "layers_avail": 5,
-    "parts": {
-     "Flow": 1,
-     "Levels": 3,
-     "Macro": -2,
-     "Momentum": 2,
-     "Patterns": 4,
-     "SMC": 7,
-     "Trend": 12
-    },
-    "s1": 32,
-    "score": 40,
-    "stop_pct": 1.132
-   },
-   "grade": "GOOD",
-   "side": "SELL",
-   "sl": 0.004308214285714286,
-   "sym": "GMTUSDT",
-   "time": 1797148414.8728294,
-   "tp": 0.004163571428571428
   },
   "GNOUSDT": {
    "entry": 72.5,
@@ -494,8 +495,16 @@
    "tp": 0.0006953571428571429
   }
  },
- "runs": 12,
- "sent_hour": 12,
+ "post": [
+  {
+   "side": "SELL",
+   "sym": "GMTUSDT",
+   "t": 1797152120.0157788,
+   "tp": 0.004163571428571428
+  }
+ ],
+ "runs": 0,
+ "sent_hour": 0,
  "signals": {
   "ANTBUSDT": "BUY",
   "ASMLBUSDT": "BUY",
@@ -515,9 +524,22 @@
  },
  "stats": {
   "exp": 0,
-  "grades": {},
-  "pnl": 0.0,
-  "sl": 0,
+  "grades": {
+   "GOOD": {
+    "exp": 0,
+    "sl": 1,
+    "tp": 0
+   }
+  },
+  "pnl": -1.1191,
+  "sides": {
+   "SELL": {
+    "exp": 0,
+    "sl": 1,
+    "tp": 0
+   }
+  },
+  "sl": 1,
   "tp": 0
  }
 }
