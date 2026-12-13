@@ -1,6 +1,6 @@
 {
  "closed_hour": 0,
- "last_status": 1797126942.8079026,
+ "last_status": 1797130857.495499,
  "macro": {
   "epu_z": 0.586801494349619,
   "fng": 7,
@@ -44,11 +44,9 @@
    "tp": 55.635714285714286
   }
  },
- "runs": 12,
- "sent_hour": 1,
- "signals": {
-  "SANTOSUSDT": "BUY"
- },
+ "runs": 0,
+ "sent_hour": 0,
+ "signals": {},
  "stats": {
   "exp": 0,
   "grades": {
