@@ -1,6 +1,6 @@
 {
  "closed_hour": 0,
- "last_status": 1797184247.4034057,
+ "last_status": 1797188143.5267332,
  "macro": {
   "epu_z": 0.586801494349619,
   "fng": 7,
@@ -226,8 +226,8 @@
    "tp": 0.061485714285714296
   }
  },
- "runs": 12,
- "sent_hour": 2,
+ "runs": 0,
+ "sent_hour": 0,
  "signals": {
   "AAVEUSDT": "BUY",
   "MUBARAKUSDT": "BUY"
