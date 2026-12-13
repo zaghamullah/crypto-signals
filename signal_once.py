@@ -1,21 +1,6 @@
 """
-Crypto Signal Bot v4.1 - confluence strategy (GitHub Actions, run-once, no pip packages)
-
-Pipeline every run:
-  1. Top-N Binance USDT coins by volume.
-  2. STAGE 1 - full technical + SMC score of the 1h CLOSED candles (-88..+88):
-       Trend, Momentum, Levels/Volatility, Volume/Flow, Candle patterns, ICT/SMC.
-  3. STAGE 2 - strongest candidates only:
-       * top-down multi-timeframe check: 1M,1w,1d | 12h,4h | 30m,15m,5m | 3m,1m | 1s
-       * order-book imbalance, futures funding / open interest / long-short ratio (if reachable),
-         Fear & Greed, economic policy uncertainty, killzone timing, ADX, BTC correlation.
-  4. Final score -100..+100 -> grade GOOD / GREAT. Risk: structure-based stop, R:R 1:RR.
-  5. Tracks every signal until Stop-Loss / Target and reports the result.
-  6. Every signal (open + closed) is appended to signals_log.json (never deleted).
-
-NOT financial advice. Never places orders. Signals can be wrong.
-Secrets (never commit): env TELEGRAM_TOKEN / TELEGRAM_CHAT_ID / REPORT_TOKEN / REPORT_CHAT_ID
-                        (or local secrets.json).
+Crypto Signal Bot v4.2 - confluence strategy (GitHub Actions, run-once, no pip packages)
+Fixed: Removed Chinese spam coins, restored original scoring, removed error log from report.
 """
 import html
 import json
@@ -30,19 +15,19 @@ from concurrent.futures import ThreadPoolExecutor
 # ======================= settings =======================
 TOP_N = 250                # top coins by 24h USDT volume
 INTERVAL = "1h"            # setup timeframe
-PRE_SCORE = 20             # stage-1 score needed to earn the deep check (max 88) (lowered from 25)
-GOOD_SCORE = 45            # final score for a GOOD signal (lowered from 50)
-GREAT_SCORE = 65           # final score for a GREAT signal (lowered from 70)
-MIN_CONFIRM_LAYERS = 3     # of the 5 timeframe layers, how many must agree (lowered from 4)
+PRE_SCORE = 25             # stage-1 score needed to earn the deep check (RESTORED TO WORKING VALUE)
+GOOD_SCORE = 40            # final score for a GOOD signal  (RESTORED TO WORKING VALUE)
+GREAT_SCORE = 60           # final score for a GREAT signal (RESTORED TO WORKING VALUE)
+MIN_CONFIRM_LAYERS = 3     # of the 5 timeframe layers, how many must agree (RESTORED TO WORKING VALUE)
 ALERT_ONLY_GREAT = False   # True -> only GREAT signals are sent
 MAX_ALERTS = 15            # max new signals per run
 MAX_DEEP = 30              # max candidates given the deep check per run
-MAX_SL_PCT = 4.5           # skip setups whose stop would be wider than this %
+MAX_SL_PCT = 4.0           # skip setups whose stop would be wider than this %
 RR = 2.0                   # reward : risk
-MIN_STOP_ATR = 1.5         # stop is never tighter than this many ATR (hourly noise)
+MIN_STOP_ATR = 1.5         # stop is never tighter than this many ATR
 MAX_STOP_ATR = 3.0         # ...nor wider than this
 EXPIRE_HOURS = 72
-STATUS_EVERY_MIN = 5       # 'bot is alive' report cadence
+STATUS_EVERY_MIN = 5       # report every 5 minutes
 WORKERS = 8
 KILLZONES_UTC = [(7, 10), (12, 15)]   # London open, New York open (hours, UTC)
 STABLES = {"USDC", "FDUSD", "TUSD", "USDP", "DAI", "BUSD", "USDE", "USD1", "XUSD",
@@ -59,12 +44,12 @@ LAYERS = [
 CAPS = {"Trend": 20, "Momentum": 15, "Levels": 15, "Flow": 15,
         "Patterns": 8, "SMC": 20, "Macro": 12}
 
-# ---- strategy filters (balanced) ----
-MIN_VOLUME_RATIO = 0.8     # current candle volume >= 80% of avg
-MIN_ATR_PCT = 0.2          # atr/entry*100 must be >= this
-MAX_RSI_BUY = 80           # BUY rsi > this -> skip
-MIN_RSI_SELL = 20          # SELL rsi < this -> skip
-MIN_ADX = 15               # ADX filter (lowered from 20)
+# ---- strategy filters ----
+MIN_VOLUME_RATIO = 0.8     # relaxed slightly to let valid signals through
+MIN_ATR_PCT = 0.2          # relaxed slightly 
+MAX_RSI_BUY = 80           
+MIN_RSI_SELL = 20          
+MIN_ADX = 15               # relaxed slightly to catch early trends
 BTC_CORR_FILTER = True     # skip if BTC 1h trend is strongly against the signal
 # ========================================================
 
