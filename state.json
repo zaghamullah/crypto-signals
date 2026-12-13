@@ -34,6 +34,33 @@
    "time": 1797148922.6049733,
    "tp": 123.7342857142857
   },
+  "BICOUSDT": {
+   "entry": 0.00745,
+   "feat": {
+    "hour": 8,
+    "killzone": 1,
+    "layers": 4,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 0,
+     "Levels": 3,
+     "Macro": -2,
+     "Momentum": 2,
+     "Patterns": 0,
+     "SMC": 10,
+     "Trend": 16
+    },
+    "s1": 31,
+    "score": 40,
+    "stop_pct": 1.481
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 0.007560357142857143,
+   "sym": "BICOUSDT",
+   "time": 1797149206.9164617,
+   "tp": 0.007229285714285714
+  },
   "CHIPUSDT": {
    "entry": 0.01925,
    "feat": {
@@ -250,6 +277,33 @@
    "time": 1797148414.8726885,
    "tp": 153.22571428571428
   },
+  "PDDBUSDT": {
+   "entry": 91.75,
+   "feat": {
+    "hour": 8,
+    "killzone": 1,
+    "layers": 3,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 7,
+     "Levels": 0,
+     "Macro": 2,
+     "Momentum": 10,
+     "Patterns": 0,
+     "SMC": 1,
+     "Trend": 12
+    },
+    "s1": 27,
+    "score": 41,
+    "stop_pct": 0.399
+   },
+   "grade": "GOOD",
+   "side": "BUY",
+   "sl": 91.38357142857141,
+   "sym": "PDDBUSDT",
+   "time": 1797149206.9163344,
+   "tp": 92.48285714285716
+  },
   "VTHOUSDT": {
    "entry": 0.000341,
    "feat": {
@@ -276,6 +330,33 @@
    "sym": "VTHOUSDT",
    "time": 1797148414.8727913,
    "tp": 0.0003335
+  },
+  "XLMUSDT": {
+   "entry": 0.1263,
+   "feat": {
+    "hour": 8,
+    "killzone": 1,
+    "layers": 4,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 0,
+     "Levels": 13,
+     "Macro": 2,
+     "Momentum": 5,
+     "Patterns": 0,
+     "SMC": -3,
+     "Trend": 12
+    },
+    "s1": 27,
+    "score": 40,
+    "stop_pct": 2.189
+   },
+   "grade": "GOOD",
+   "side": "BUY",
+   "sl": 0.12353571428571428,
+   "sym": "XLMUSDT",
+   "time": 1797149206.9165158,
+   "tp": 0.13182857142857143
   },
   "ZILUSDT": {
    "entry": 0.000717,
@@ -305,16 +386,19 @@
    "tp": 0.0006953571428571429
   }
  },
- "runs": 2,
- "sent_hour": 5,
+ "runs": 3,
+ "sent_hour": 8,
  "signals": {
   "ANTBUSDT": "BUY",
+  "BICOUSDT": "SELL",
   "CHIPUSDT": "SELL",
   "COINBUSDT": "BUY",
   "GNOUSDT": "SELL",
   "JSTUSDT": "BUY",
   "KSTRBUSDT": "BUY",
   "MRVLBUSDT": "BUY",
+  "PDDBUSDT": "BUY",
+  "XLMUSDT": "BUY",
   "ZILUSDT": "SELL"
  },
  "stats": {
