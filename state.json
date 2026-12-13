@@ -52,6 +52,15 @@
    "time": 1797102056.6143236,
    "tp": 55.635714285714286
   },
+  "SPKUSDT": {
+   "entry": 0.01292,
+   "grade": "GOOD",
+   "side": "BUY",
+   "sl": 0.01246017857142857,
+   "sym": "SPKUSDT",
+   "time": 1797138053.8358557,
+   "tp": 0.013839642857142856
+  },
   "WLDUSDT": {
    "entry": 0.2021,
    "grade": "GOOD",
@@ -62,10 +71,10 @@
    "tp": 0.19867857142857143
   }
  },
- "runs": 10,
- "sent_hour": 0,
+ "runs": 11,
+ "sent_hour": 1,
  "signals": {
-  "WLDUSDT": "SELL"
+  "SPKUSDT": "BUY"
  },
  "stats": {
   "exp": 0,
