@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live analyzer · JTech</title>
+<style>
+:root{--bg:#edf0f3;--pn:#fff;--ink:#16202e;--mut:#667385;--ln:#d5dbe3;--pos:#0e8a86;--neg:#c2432f;--gold:#a8741a}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1620;--pn:#17212e;--ink:#e8edf3;--mut:#93a1b3;--ln:#263344;--pos:#35c4be;--neg:#f0705b;--gold:#e3b04b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;padding:env(safe-area-inset-top) 0 40px}
+main{max-width:720px;margin:0 auto;padding:14px}
+h1{font:700 21px/1.2 Georgia,serif;margin:0 0 2px}a{color:var(--pos)}
+h2{font-size:14px;margin:16px 0 6px;color:var(--mut);font-weight:600}
+.sub,.note{color:var(--mut);font-size:12.5px}
+.bx{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;margin:8px 0}
+.q{display:flex;gap:6px;flex-wrap:wrap}
+input,select,button{font:inherit;color:var(--ink);background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:8px 10px}
+input[type=text]{flex:1;min-width:110px;text-transform:uppercase}
+input[type=number]{width:92px}
+button{cursor:pointer;font-weight:600}button.go{background:var(--ink);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{border:1px solid var(--ln);border-radius:99px;padding:2px 10px;font-size:12.5px}
+.ok{color:var(--pos);border-color:var(--pos)}.bad{color:var(--neg);border-color:var(--neg)}
+.ps{color:var(--pos)}.nt{color:var(--neg)}
+.v{display:flex;justify-content:space-between;align-items:center}
+.v b{font:700 30px/1 Georgia,serif}.v small{display:block;color:var(--mut);font-size:12.5px;margin-top:4px}
+.m{display:grid;grid-template-columns:92px 1fr 48px;align-items:center;gap:8px;margin:7px 0;font-size:13.5px}
+.mb{position:relative;height:12px;background:var(--ln);border-radius:6px}
+.mb:after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--mut)}
+.mb i{position:absolute;top:0;height:100%}.mb i.pos{background:var(--pos);border-radius:0 6px 6px 0}.mb i.neg{background:var(--neg);border-radius:6px 0 0 6px}
+.m b{text-align:right}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.g div{border:1px solid var(--ln);border-radius:8px;padding:7px 9px;font-size:12px;color:var(--mut)}.g b{display:block;color:var(--ink);font-size:14px}
+canvas{width:100%;height:250px;background:var(--pn);border:1px solid var(--ln);border-radius:8px;display:block;margin-top:8px}
+label{display:block;margin:4px 0;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Live analyzer</h1>
+<p class="sub">Runs in your browser on live Binance data. <a href="./">Back to the bot dashboard</a></p>
+<div class="bx">
+ <div class="q"><input id="sym" type="text" value="BTCUSDT" aria-label="Pair"><select id="tf"><option>15m</option><option selected>1h</option><option>4h</option><option>1d</option></select><button class="go" id="go">Analyze</button></div>
+ <div class="q" style="margin-top:6px"><button data-c="BTCUSDT">BTC</button><button data-c="ETHUSDT">ETH</button><button data-c="SOLUSDT">SOL</button><button data-c="BNBUSDT">BNB</button></div>
+ <details style="margin-top:10px"><summary>Settings</summary>
+  <label><input type="checkbox" id="fut"> Futures: funding, open interest, long/short</label>
+  <label><input type="checkbox" id="cg"> CoinGecko: BTC dominance</label>
+  <label><input type="checkbox" id="dl"> DefiLlama: stablecoin supply</label>
+  <div class="q" style="margin-top:6px"><label>Account $ <input type="number" id="acct"></label><label>Risk % <input type="number" id="risk" step="0.1"></label></div>
+  <p class="note">Saved on this phone only.</p></details>
+</div>
+<div id="out"></div>
+</main>
+<script>
+const $=q=>document.querySelector(q),f=p=>p>=1000?p.toLocaleString("en",{maximumFractionDigits:2}):p>=1?p.toFixed(4):p>=.01?p.toFixed(5):p.toFixed(8);
+const pc=(a,b)=>(a-b)/b*100,sg=n=>(n>0?"+":"")+n.toFixed(2)+"%";
+const T={good:45,great:65},MAXP=44;
+let cfg={fut:true,cg:true,dl:true,acct:1000,risk:1};
+try{Object.assign(cfg,JSON.parse(localStorage.getItem("jt")||"{}"))}catch(e){}
+const save=()=>{["fut","cg","dl"].forEach(k=>cfg[k]=$("#"+k).checked);cfg.acct=+$("#acct").value||1000;cfg.risk=+$("#risk").value||1;try{localStorage.setItem("jt",JSON.stringify(cfg))}catch(e){}};
+["fut","cg","dl"].forEach(k=>$("#"+k).checked=cfg[k]);$("#acct").value=cfg.acct;$("#risk").value=cfg.risk;
+async function J(u){const r=await fetch(u);if(!r.ok)throw 0;return r.json()}
+async function kl(s,i,n=1000){for(const h of ["https://data-api.binance.vision","https://api.binance.com"]){try{const r=await J(`${h}/api/v3/klines?symbol=${s}&interval=${i}&limit=${n}`);return{o:r.map(x=>+x[1]),h:r.map(x=>+x[2]),l:r.map(x=>+x[3]),c:r.map(x=>+x[4]),v:r.map(x=>+x[5]),tb:r.map(x=>+x[9])}}catch(e){}}return null}
+const cut=K=>{const o={};for(const k in K)o[k]=K[k].slice(0,-1);return o};
+const ema=(a,n)=>{const m=2/(n+1),o=[a[0]];for(let i=1;i<a.length;i++)o.push(a[i]*m+o[i-1]*(1-m));return o};
+function rsiA(c){let u=0,d=0;const a=1/14,o=[50];for(let i=1;i<c.length;i++){const x=c[i]-c[i-1];u=(1-a)*u+a*Math.max(x,0);d=(1-a)*d+a*Math.max(-x,0);o.push(d?100-100/(1+u/d):100)}return o}
+function adxA(h,l,c){const k=1/14,o=[0];let t=0,p=0,m=0,a=0;for(let i=1;i<c.length;i++){const u=h[i]-h[i-1],d=l[i-1]-l[i],x=Math.max(h[i]-l[i],Math.abs(h[i]-c[i-1]),Math.abs(l[i]-c[i-1]));
+ t=t*(1-k)+x*k;p=p*(1-k)+(u>d&&u>0?u:0)*k;m=m*(1-k)+(d>u&&d>0?d:0)*k;const P=t?100*p/t:0,M=t?100*m/t:0;a=a*(1-k)+(P+M?100*Math.abs(P-M)/(P+M):0)*k;o.push(a)}return o}
+function prep(K){const{h,l,c,v}=K,n=c.length,e12=ema(c,12),e26=ema(c,26),mc=e12.map((x,i)=>x-e26[i]);
+ const tr=c.map((x,i)=>i?Math.max(h[i]-l[i],Math.abs(h[i]-c[i-1]),Math.abs(l[i]-c[i-1])):h[i]-l[i]);
+ const S={...K,e50:ema(c,50),e200:ema(c,200),rs:rsiA(c),mc,sg:ema(mc,9),adx:adxA(h,l,c),bu:[],bl:[],bw:[],va:[],
+  atr:tr.map((_,i)=>i<13?tr[i]:tr.slice(i-13,i+1).reduce((a,b)=>a+b)/14)};
+ for(let i=0;i<n;i++){if(i<20){S.bu.push(NaN);S.bl.push(NaN);S.bw.push(NaN);S.va.push(NaN);continue}
+  const w=c.slice(i-19,i+1),m=w.reduce((a,b)=>a+b)/20,sd=Math.sqrt(w.reduce((a,b)=>a+(b-m)**2,0)/20);
+  S.bu.push(m+2*sd);S.bl.push(m-2*sd);S.bw.push(4*sd/m);S.va.push(v.slice(i-20,i).reduce((a,b)=>a+b)/20)}
+ return S}
+function score(i,S){const{c,o,v,tb}=S,P={},up=S.e50[i]>S.e200[i];
+ P.Trend=(up?8:-8)+(c[i]>S.e50[i]?4:-4)+(S.adx[i]>=22?(up?6:-6):0);
+ let m=S.rs[i]<30?4:S.rs[i]>70?-4:S.rs[i]>50?2:-2;m+=S.mc[i]>S.sg[i]?3:-3;
+ for(let k=0;k<3;k++){const j=i-k;if(S.mc[j-1]<=S.sg[j-1]&&S.mc[j]>S.sg[j]){m+=3;break}if(S.mc[j-1]>=S.sg[j-1]&&S.mc[j]<S.sg[j]){m-=3;break}}
+ P.Momentum=m;let b=0,m60=0;for(let k=1;k<=60;k++)m60+=S.bw[i-k];m60/=60;
+ if([1,2,3,4,5,6].some(k=>S.bw[i-k]<.7*m60)){if(c[i]>S.bu[i])b+=5;else if(c[i]<S.bl[i])b-=5}
+ if([0,1,2].every(k=>c[i-k]>S.bu[i-k]))b+=3;else if([0,1,2].every(k=>c[i-k]<S.bl[i-k]))b-=3;P.Volatility=b;
+ const sv=v[i]+v[i-1]+v[i-2],r=sv?(tb[i]+tb[i-1]+tb[i-2])/sv:.5;let fl=r>=.55?4:r<=.45?-4:0;
+ if(v[i]>1.5*S.va[i])fl+=c[i]>=o[i]?4:-4;P.Flow=fl;return P}
+function decide(i,S){const P=score(i,S),pct=Object.values(P).reduce((a,b)=>a+b,0)/MAXP*100,a=Math.abs(pct),range=S.adx[i]<18;
+ let g=a>=T.great?"GREAT":a>=T.good?"GOOD":null;if(range&&g!="GREAT")g=null;return{P,pct,a,side:pct>0?"BUY":"SELL",g,range}}
+function backtest(S){const n=S.c.length;let w=0,l=0,R=0;
+ for(let i=220;i<n-2;){const d=decide(i,S);if(!d.g){i++;continue}
+  const a=S.atr[i],B=d.side=="BUY",e=S.c[i],sl=B?e-1.5*a:e+1.5*a,tp=B?e+3*a:e-3*a;let res=0,j=i+1;
+  for(;j<n;j++){if(B?S.l[j]<=sl:S.h[j]>=sl){res=-1;break}if(B?S.h[j]>=tp:S.l[j]<=tp){res=2;break}}
+  if(!res)break;res>0?w++:l++;R+=res;i=j+1}
+ const N=w+l;return{w,l,N,wr:N?w/N*100:0,ex:N?R/N:0}}
+const meter=(t,v,c)=>{const p=Math.max(-100,Math.min(100,v/c*100));return `<div class="m"><span>${t}</span><span class="mb"><i class="${p<0?"neg":"pos"}" style="${p<0?"right":"left"}:50%;width:${Math.abs(p)/2}%"></i></span><b class="${p<0?"nt":"ps"}">${p>0?"+":""}${Math.round(p)}%</b></div>`};
+
+async function run(){
+ save();const sym=$("#sym").value.trim().toUpperCase(),itv=$("#tf").value,out=$("#out");out.innerHTML='<p class="sub">Loading live data…</p>';
+ const K0=await kl(sym,itv);if(!K0||K0.c.length<300){out.innerHTML='<p class="bad">Could not load candles for '+sym+'. Check the pair name (for example SOLUSDT) and your connection.</p>';return}
+ const live=K0.c[K0.c.length-1],K=cut(K0),S=prep(K),n=K.c.length,i=n-1,d=decide(i,S),B=d.side=="BUY",s=B?1:-1,src=[];
+ const notes=[];let adj=0;
+ if(sym!="BTCUSDT"){const b=await kl("BTCUSDT",itv,300);if(b){const Bc=cut(b).c,up=ema(Bc,50)[Bc.length-1]>ema(Bc,200)[Bc.length-1],rs=(K.c[i]/K.c[i-24]-1)-(Bc[Bc.length-1]/Bc[Bc.length-25]-1),al=up==B;
+  adj+=al?5:-10;adj+=rs*s>0?5:-5;src.push(["BTC filter",1]);notes.push(`BTC trend is ${up?"up":"down"}: ${al?"supports":"works against"} this ${d.side} (${al?"+5":"−10"}%)`,`Relative strength vs BTC ${sg(rs*100)} over 24 candles (${rs*s>0?"+5":"−5"}%)`)}else src.push(["BTC filter",0])}
+ let fut=null;
+ if(cfg.fut){fut={};try{fut.fr=+(await J(`https://fapi.binance.com/fapi/v1/premiumIndex?symbol=${sym}`)).lastFundingRate*100}catch(e){}
+  try{const o=await J(`https://fapi.binance.com/futures/data/openInterestHist?symbol=${sym}&period=1h&limit=7`);fut.oi=(o[o.length-1].sumOpenInterest/o[0].sumOpenInterest-1)*100}catch(e){}
+  try{fut.ls=+(await J(`https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol=${sym}&period=1h&limit=1`))[0].longShortRatio}catch(e){}
+  src.push(["Futures",fut.fr!=null?1:0]);
+  if(fut.fr!=null){if(fut.fr>=.05){adj+=B?-5:5;notes.push(`Funding ${fut.fr.toFixed(3)}%: longs crowded (${B?"−5":"+5"}%)`)}else if(fut.fr<=-.03){adj+=B?5:-5;notes.push(`Funding ${fut.fr.toFixed(3)}%: shorts crowded (${B?"+5":"−5"}%)`)}else notes.push(`Funding ${fut.fr.toFixed(3)}%: neutral`)}
+  if(fut.oi!=null)notes.push(`Open interest ${sg(fut.oi)} over 6h`);if(fut.ls!=null)notes.push(`Long/short account ratio ${fut.ls.toFixed(2)}`)}
+ const ctx=[];
+ if(cfg.cg){try{const g=(await J("https://api.coingecko.com/api/v3/global")).data;ctx.push(`BTC dominance ${g.market_cap_percentage.btc.toFixed(1)}%`);src.push(["CoinGecko",1])}catch(e){src.push(["CoinGecko",0])}}
+ if(cfg.dl){try{const a=await J("https://stablecoins.llama.fi/stablecoincharts/all"),x=a[a.length-1].totalCirculatingUSD.peggedUSD,y=a[a.length-8].totalCirculatingUSD.peggedUSD;ctx.push(`Stablecoin supply ${sg(pc(x,y))} in 7d`);src.push(["DefiLlama",1])}catch(e){src.push(["DefiLlama",0])}}
+ try{const z=(await J("https://api.alternative.me/fng/?limit=1")).data[0];ctx.push(`Fear &amp; Greed ${z.value} (${z.value_classification})`);src.push(["Fear&amp;Greed",1])}catch(e){src.push(["Fear&amp;Greed",0])}
+ const a=Math.max(0,Math.min(100,d.a+adj)),g=a>=T.great?"GREAT":a>=T.good?"GOOD":null,fin=d.range&&g!="GREAT"?null:g,atr=S.atr[i];
+ const sl=B?live-1.5*atr:live+1.5*atr,tp=B?live+3*atr:live-3*atr,bt=backtest(S);
+ const risk=cfg.acct*cfg.risk/100,units=risk/Math.abs(live-sl);
+ const reg=S.adx[i]<18?"Range (ADX "+S.adx[i].toFixed(0)+")":S.adx[i]>=25?"Strong trend (ADX "+S.adx[i].toFixed(0)+")":"Weak trend (ADX "+S.adx[i].toFixed(0)+")";
+ let h=`<div class="bx v"><div><b class="${B?"ps":"nt"}">${fin?fin+" "+d.side:"WAIT"}</b><small>${fin?"Score "+a.toFixed(0)+"% after filters":d.range&&a>=T.good?"Range market: trend signals blocked":"Score "+a.toFixed(0)+"% is below "+T.good+"%"} · leaning ${d.side.toLowerCase()}</small></div><div style="text-align:right"><b>${a.toFixed(0)}%</b><small>${sym.replace("USDT","")} · ${itv}</small></div></div>
+ <div class="chips"><span class="chip ${S.adx[i]<18?"bad":"ok"}">${reg}</span>${src.map(([t,o])=>`<span class="chip ${o?"ok":"bad"}">${t} ${o?"✓":"✗"}</span>`).join("")}</div>
+ <h2>Parameters (right = bullish, left = bearish)</h2>${meter("Trend",d.P.Trend,18)}${meter("Momentum",d.P.Momentum,10)}${meter("Volatility",d.P.Volatility,8)}${meter("Flow",d.P.Flow,8)}
+ ${notes.length?`<h2>Filters</h2><ul>${notes.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}
+ <h2>Trade plan (1.5 ATR stop, 2:1 target)</h2><div class="g"><div>Entry<b>${f(live)}</b></div><div>Stop<b class="nt">${f(sl)} (${sg(pc(sl,live))})</b></div><div>Target<b class="ps">${f(tp)} (${sg(pc(tp,live))})</b></div></div>
+ <div class="bx note">Risk calculator: with $${cfg.acct} and ${cfg.risk}% risk, the stop loses about <b>$${risk.toFixed(2)}</b>. Size ≈ <b>${units<1?units.toPrecision(3):units.toFixed(2)}</b> ${sym.replace("USDT","")} (≈ $${(units*live).toFixed(0)}, ${(units*live/cfg.acct).toFixed(1)}× your account).</div>
+ <h2>Quick backtest on the last ${n} candles</h2><div class="bx">${bt.N?`<b>${bt.wr.toFixed(0)}% win rate</b> over ${bt.N} trades (${bt.w} won, ${bt.l} lost) · expectancy <b class="${bt.ex<0?"nt":"ps"}">${bt.ex>=0?"+":""}${bt.ex.toFixed(2)}R</b> per trade<p class="note">Break-even is 33%. Same trend, momentum, volatility and flow rules, ${itv} candles, no fees, past results only. ${bt.N<20?"Fewer than 20 trades is not reliable.":""}</p>`:'<p class="note">No GOOD or GREAT signals appeared in this period.</p>'}</div>
+ ${ctx.length?`<h2>Market context (not scored)</h2><div class="chips">${ctx.map(x=>`<span class="chip">${x}</span>`).join("")}</div>`:""}
+ <canvas id="cv"></canvas><p class="note">Candlestick patterns and smart-money concepts run in the bot, not here. Analysis only, not financial advice.</p>`;
+ out.innerHTML=h;draw(K0,[{n:"Entry",p:live,c:"--ink"},{n:"Stop",p:sl,c:"--neg"},{n:"Target",p:tp,c:"--pos"}],itv)}
+
+function draw(K,lv,itv){const cv=$("#cv"),cx=cv.getContext("2d"),W=cv.clientWidth,H=250,R=devicePixelRatio||1,css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+ cv.width=W*R;cv.height=H*R;cx.scale(R,R);cx.font="11px sans-serif";
+ const e5=ema(K.c,50),e2=ema(K.c,200),N=100,s=K.c.length-N;let hi=Math.max(...K.h.slice(s)),lo=Math.min(...K.l.slice(s));
+ lv.forEach(x=>{hi=Math.max(hi,x.p);lo=Math.min(lo,x.p)});const pd=(hi-lo)*.06;hi+=pd;lo-=pd;
+ const X=i=>8+(i+.5)*(W-72)/N,Y=p=>H-14-(p-lo)/(hi-lo)*(H-28),bw=Math.max(1.5,(W-72)/N*.62);
+ cx.strokeStyle=css("--ln");cx.fillStyle=css("--mut");
+ for(let i=0;i<=4;i++){const p=lo+(hi-lo)*i/4;cx.beginPath();cx.moveTo(8,Y(p));cx.lineTo(W-62,Y(p));cx.stroke();cx.fillText(f(p),W-60,Y(p)+4)}
+ for(let i=0;i<N;i++){const j=s+i,u=K.c[j]>=K.o[j];cx.strokeStyle=cx.fillStyle=css(u?"--pos":"--neg");cx.beginPath();cx.moveTo(X(i),Y(K.h[j]));cx.lineTo(X(i),Y(K.l[j]));cx.stroke();cx.fillRect(X(i)-bw/2,Math.min(Y(K.o[j]),Y(K.c[j])),bw,Math.max(1,Math.abs(Y(K.o[j])-Y(K.c[j]))))}
+ [[e5,"#d8a21f"],[e2,"#6c7ee1"]].forEach(([a,c])=>{cx.strokeStyle=c;cx.lineWidth=1.4;cx.beginPath();a.slice(s).forEach((p,i)=>i?cx.lineTo(X(i),Y(p)):cx.moveTo(X(i),Y(p)));cx.stroke()});
+ cx.lineWidth=1;cx.setLineDash([5,4]);lv.forEach(x=>{cx.strokeStyle=cx.fillStyle=css(x.c);cx.beginPath();cx.moveTo(8,Y(x.p));cx.lineTo(W-62,Y(x.p));cx.stroke();cx.fillText(x.n,12,Y(x.p)-3)});
+ cx.setLineDash([]);cx.fillStyle=css("--mut");cx.fillText(itv+" · gold EMA50 · blue EMA200",10,H-2)}
+$("#go").onclick=run;$("#sym").onkeydown=e=>{if(e.key=="Enter")run()};
+document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{$("#sym").value=b.dataset.c;run()});
+["fut","cg","dl","acct","risk"].forEach(k=>$("#"+k).onchange=save);
+run();
+</script>
+</body>
+</html>
