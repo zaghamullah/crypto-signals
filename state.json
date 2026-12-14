@@ -321,7 +321,7 @@
    "sym": "MUBARAKUSDT"
   }
  ],
- "last_status": 1797252353.8337846,
+ "last_status": 1797255954.3240285,
  "macro": {
   "epu_z": 0.586801494349619,
   "fng": 6,
@@ -726,7 +726,7 @@
    "tp": 0.028795714285714286
   }
  ],
- "runs": 11,
+ "runs": 0,
  "sent_hour": 0,
  "signals": {
   "ASTERUSDT": "SELL"
