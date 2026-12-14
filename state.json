@@ -574,6 +574,34 @@
    "time": 1797249939.0011625,
    "tp": 0.3710678571428572
   },
+  "BCHUSDT": {
+   "entry": 184.1,
+   "feat": {
+    "hour": 16,
+    "killzone": 0,
+    "layers": 5,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 11,
+     "Levels": 10,
+     "Macro": -2,
+     "Momentum": 2,
+     "Patterns": 0,
+     "Regime": -6,
+     "SMC": 4,
+     "Trend": 12
+    },
+    "s1": 36,
+    "score": 41,
+    "stop_pct": 2.351
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 188.42857142857142,
+   "sym": "BCHUSDT",
+   "time": 1797266754.8842611,
+   "tp": 175.44285714285715
+  },
   "CRCLBUSDT": {
    "entry": 44.59,
    "feat": {
@@ -868,9 +896,10 @@
    "tp": 94.0
   }
  ],
- "runs": 10,
- "sent_hour": 2,
+ "runs": 11,
+ "sent_hour": 3,
  "signals": {
+  "BCHUSDT": "SELL",
   "CRCLBUSDT": "SELL",
   "GRAMUSDT": "SELL"
  },
