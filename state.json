@@ -223,6 +223,34 @@
    "time": 1797196541.53737,
    "tp": 0.08962857142857142
   },
+  "ETCUSDT": {
+   "entry": 4.96,
+   "feat": {
+    "hour": 3,
+    "killzone": 0,
+    "layers": 3,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 0,
+     "Levels": 0,
+     "Macro": 2,
+     "Momentum": 2,
+     "Patterns": 0,
+     "Regime": 1,
+     "SMC": 10,
+     "Trend": 20
+    },
+    "s1": 32,
+    "score": 41,
+    "stop_pct": 3.629
+   },
+   "grade": "GOOD",
+   "side": "BUY",
+   "sl": 4.779999999999999,
+   "sym": "ETCUSDT",
+   "time": 1797217844.5858343,
+   "tp": 5.32
+  },
   "EWYBUSDT": {
    "entry": 141.89,
    "feat": {
@@ -450,9 +478,11 @@
    "tp": 0.061485714285714296
   }
  ],
- "runs": 10,
- "sent_hour": 1,
- "signals": {},
+ "runs": 11,
+ "sent_hour": 2,
+ "signals": {
+  "ETCUSDT": "BUY"
+ },
  "stats": {
   "exp": 0,
   "grades": {
