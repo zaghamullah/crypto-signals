@@ -323,11 +323,9 @@
    "tp": 6.311428571428572
   }
  ],
- "runs": 9,
+ "runs": 10,
  "sent_hour": 0,
- "signals": {
-  "KORUBUSDT": "SELL"
- },
+ "signals": {},
  "stats": {
   "exp": 0,
   "grades": {
