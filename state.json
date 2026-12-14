@@ -1,5 +1,5 @@
 {
- "closed_hour": 0,
+ "closed_hour": 1,
  "history": [
   {
    "closed": 1797206724,
@@ -319,6 +319,33 @@
    "side": "BUY",
    "stop_pct": 3.385,
    "sym": "MUBARAKUSDT"
+  },
+  {
+   "closed": 1797258332,
+   "grade": "GOOD",
+   "hour": 5,
+   "killzone": 0,
+   "layers": 3,
+   "layers_avail": 5,
+   "mfe": 1.786,
+   "opened": 1797224460,
+   "parts": {
+    "Flow": 7,
+    "Levels": 5,
+    "Macro": 2,
+    "Momentum": 2,
+    "Patterns": 0,
+    "Regime": 1,
+    "SMC": 9,
+    "Trend": 12
+   },
+   "pnl": -2.663,
+   "result": "sl",
+   "s1": 32,
+   "score": 44,
+   "side": "BUY",
+   "stop_pct": 2.663,
+   "sym": "UMAUSDT"
   }
  ],
  "last_status": 1797255954.3240285,
@@ -580,34 +607,6 @@
    "time": 1797228064.4550123,
    "tp": 81.06714285714285
   },
-  "UMAUSDT": {
-   "entry": 0.224,
-   "feat": {
-    "hour": 5,
-    "killzone": 0,
-    "layers": 3,
-    "layers_avail": 5,
-    "parts": {
-     "Flow": 7,
-     "Levels": 5,
-     "Macro": 2,
-     "Momentum": 2,
-     "Patterns": 0,
-     "Regime": 1,
-     "SMC": 9,
-     "Trend": 12
-    },
-    "s1": 32,
-    "score": 44,
-    "stop_pct": 2.663
-   },
-   "grade": "GOOD",
-   "side": "BUY",
-   "sl": 0.21803571428571428,
-   "sym": "UMAUSDT",
-   "time": 1797224460.8365855,
-   "tp": 0.23592857142857146
-  },
   "UUSDT": {
    "entry": 1.0007,
    "feat": {
@@ -724,9 +723,15 @@
    "sym": "MUBARAKUSDT",
    "t": 1797239735.1552913,
    "tp": 0.028795714285714286
+  },
+  {
+   "side": "BUY",
+   "sym": "UMAUSDT",
+   "t": 1797258332.9743373,
+   "tp": 0.23592857142857146
   }
  ],
- "runs": 7,
+ "runs": 8,
  "sent_hour": 0,
  "signals": {},
  "stats": {
@@ -734,15 +739,15 @@
   "grades": {
    "GOOD": {
     "exp": 0,
-    "sl": 10,
+    "sl": 11,
     "tp": 2
    }
   },
-  "pnl": -10.6892,
+  "pnl": -13.3518,
   "sides": {
    "BUY": {
     "exp": 0,
-    "sl": 4,
+    "sl": 5,
     "tp": 1
    },
    "SELL": {
@@ -751,7 +756,7 @@
     "tp": 1
    }
   },
-  "sl": 10,
+  "sl": 11,
   "tp": 2
  }
 }
