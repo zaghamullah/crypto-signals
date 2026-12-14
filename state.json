@@ -329,6 +329,34 @@
    "time": 1797185137.8426332,
    "tp": 94.0
   },
+  "APTUSDT": {
+   "entry": 0.3326,
+   "feat": {
+    "hour": 9,
+    "killzone": 1,
+    "layers": 4,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": -4,
+     "Levels": 5,
+     "Macro": -2,
+     "Momentum": 5,
+     "Patterns": 0,
+     "Regime": 6,
+     "SMC": 8,
+     "Trend": 12
+    },
+    "s1": 26,
+    "score": 41,
+    "stop_pct": 3.544
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 0.3443857142857143,
+   "sym": "APTUSDT",
+   "time": 1797238815.6033344,
+   "tp": 0.30902857142857143
+  },
   "EWYBUSDT": {
    "entry": 141.89,
    "feat": {
@@ -609,9 +637,11 @@
    "tp": 5.32
   }
  ],
- "runs": 5,
- "sent_hour": 0,
- "signals": {},
+ "runs": 6,
+ "sent_hour": 1,
+ "signals": {
+  "APTUSDT": "SELL"
+ },
  "stats": {
   "exp": 0,
   "grades": {
