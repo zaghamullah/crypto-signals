@@ -1,5 +1,5 @@
 {
- "closed_hour": 1,
+ "closed_hour": 0,
  "history": [
   {
    "closed": 1797206724,
@@ -82,7 +82,7 @@
    "sym": "KORUBUSDT"
   }
  ],
- "last_status": 1797207050.0209446,
+ "last_status": 1797210949.693336,
  "macro": {
   "epu_z": 0.586801494349619,
   "fng": 6,
@@ -323,7 +323,7 @@
    "tp": 6.311428571428572
   }
  ],
- "runs": 12,
+ "runs": 0,
  "sent_hour": 0,
  "signals": {},
  "stats": {
