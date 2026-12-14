@@ -938,12 +938,9 @@
    "tp": 0.10922142857142857
   }
  ],
- "runs": 0,
+ "runs": 1,
  "sent_hour": 0,
- "signals": {
-  "BCHUSDT": "SELL",
-  "GRAMUSDT": "SELL"
- },
+ "signals": {},
  "stats": {
   "exp": 0,
   "fake": 3,
