@@ -1,5 +1,5 @@
 {
- "closed_hour": 1,
+ "closed_hour": 0,
  "history": [
   {
    "closed": 1797206724,
@@ -187,7 +187,7 @@
    "sym": "ALGOUSDT"
   }
  ],
- "last_status": 1797222051.2814705,
+ "last_status": 1797225651.7370694,
  "macro": {
   "epu_z": 0.586801494349619,
   "fng": 6,
@@ -539,8 +539,8 @@
    "tp": 0.08962857142857142
   }
  ],
- "runs": 11,
- "sent_hour": 1,
+ "runs": 0,
+ "sent_hour": 0,
  "signals": {
   "ETCUSDT": "BUY",
   "NBISBUSDT": "SELL",
