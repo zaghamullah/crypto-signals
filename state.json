@@ -446,6 +446,34 @@
    "time": 1797216655.413174,
    "tp": 85.16142857142859
   },
+  "UMAUSDT": {
+   "entry": 0.224,
+   "feat": {
+    "hour": 5,
+    "killzone": 0,
+    "layers": 3,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 7,
+     "Levels": 5,
+     "Macro": 2,
+     "Momentum": 2,
+     "Patterns": 0,
+     "Regime": 1,
+     "SMC": 9,
+     "Trend": 12
+    },
+    "s1": 32,
+    "score": 44,
+    "stop_pct": 2.663
+   },
+   "grade": "GOOD",
+   "side": "BUY",
+   "sl": 0.21803571428571428,
+   "sym": "UMAUSDT",
+   "time": 1797224460.8365855,
+   "tp": 0.23592857142857146
+  },
   "UUSDT": {
    "entry": 1.0007,
    "feat": {
@@ -506,11 +534,12 @@
    "tp": 0.061485714285714296
   }
  ],
- "runs": 7,
- "sent_hour": 0,
+ "runs": 8,
+ "sent_hour": 1,
  "signals": {
   "ETCUSDT": "BUY",
-  "NBISBUSDT": "SELL"
+  "NBISBUSDT": "SELL",
+  "UMAUSDT": "BUY"
  },
  "stats": {
   "exp": 0,
