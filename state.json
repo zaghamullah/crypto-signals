@@ -1,5 +1,5 @@
 {
- "closed_hour": 0,
+ "closed_hour": 1,
  "history": [
   {
    "closed": 1797206724,
@@ -212,6 +212,33 @@
    "side": "SELL",
    "stop_pct": 0.933,
    "sym": "SNDKBUSDT"
+  },
+  {
+   "closed": 1797232529,
+   "grade": "GOOD",
+   "hour": 6,
+   "killzone": 0,
+   "layers": 3,
+   "layers_avail": 5,
+   "mfe": 0.0,
+   "opened": 1797229248,
+   "parts": {
+    "Flow": 8,
+    "Levels": 0,
+    "Macro": -2,
+    "Momentum": 4,
+    "Patterns": 0,
+    "Regime": 0,
+    "SMC": 13,
+    "Trend": 12
+   },
+   "pnl": -0.351,
+   "result": "sl",
+   "s1": 37,
+   "score": 41,
+   "side": "SELL",
+   "stop_pct": 0.352,
+   "sym": "GOOGLBUSDT"
   }
  ],
  "last_status": 1797229536.8135064,
@@ -304,34 +331,6 @@
    "sym": "EWYBUSDT",
    "time": 1797213685.6056967,
    "tp": 137.96428571428575
-  },
-  "GOOGLBUSDT": {
-   "entry": 270.84,
-   "feat": {
-    "hour": 6,
-    "killzone": 0,
-    "layers": 3,
-    "layers_avail": 5,
-    "parts": {
-     "Flow": 8,
-     "Levels": 0,
-     "Macro": -2,
-     "Momentum": 4,
-     "Patterns": 0,
-     "Regime": 0,
-     "SMC": 13,
-     "Trend": 12
-    },
-    "s1": 37,
-    "score": 41,
-    "stop_pct": 0.352
-   },
-   "grade": "GOOD",
-   "side": "SELL",
-   "sl": 271.7930357142857,
-   "sym": "GOOGLBUSDT",
-   "time": 1797229248.8590274,
-   "tp": 268.93392857142857
   },
   "KORUBUSDT": {
    "entry": 6.57,
@@ -592,9 +591,15 @@
    "sym": "ALGOUSDT",
    "t": 1797224720.7955496,
    "tp": 0.08962857142857142
+  },
+  {
+   "side": "SELL",
+   "sym": "GOOGLBUSDT",
+   "t": 1797232529.444803,
+   "tp": 268.93392857142857
   }
  ],
- "runs": 9,
+ "runs": 10,
  "sent_hour": 0,
  "signals": {
   "NBISBUSDT": "SELL"
@@ -604,11 +609,11 @@
   "grades": {
    "GOOD": {
     "exp": 0,
-    "sl": 6,
+    "sl": 7,
     "tp": 2
    }
   },
-  "pnl": -2.7767,
+  "pnl": -3.1273,
   "sides": {
    "BUY": {
     "exp": 0,
@@ -617,11 +622,11 @@
    },
    "SELL": {
     "exp": 0,
-    "sl": 4,
+    "sl": 5,
     "tp": 1
    }
   },
-  "sl": 6,
+  "sl": 7,
   "tp": 2
  }
 }
