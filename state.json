@@ -412,6 +412,34 @@
    "time": 1797238815.6033344,
    "tp": 0.30902857142857143
   },
+  "ASTERUSDT": {
+   "entry": 0.3915,
+   "feat": {
+    "hour": 12,
+    "killzone": 1,
+    "layers": 4,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 4,
+     "Levels": 8,
+     "Macro": -2,
+     "Momentum": 11,
+     "Patterns": 0,
+     "Regime": 6,
+     "SMC": -9,
+     "Trend": 12
+    },
+    "s1": 26,
+    "score": 41,
+    "stop_pct": 2.609
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 0.4017160714285714,
+   "sym": "ASTERUSDT",
+   "time": 1797249939.0011625,
+   "tp": 0.3710678571428572
+  },
   "EWYBUSDT": {
    "entry": 141.89,
    "feat": {
@@ -698,9 +726,11 @@
    "tp": 0.028795714285714286
   }
  ],
- "runs": 4,
- "sent_hour": 0,
- "signals": {},
+ "runs": 5,
+ "sent_hour": 1,
+ "signals": {
+  "ASTERUSDT": "SELL"
+ },
  "stats": {
   "exp": 0,
   "grades": {
