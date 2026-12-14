@@ -458,9 +458,9 @@
  ],
  "last_status": 1797263450.2492485,
  "macro": {
-  "epu_z": 0.586801494349619,
+  "epu_z": 0.4726684844006878,
   "fng": 6,
-  "t": 1797252929.0944855
+  "t": 1797264047.6966474
  },
  "open": {
   "AAVEUSDT": {
@@ -602,6 +602,34 @@
    "sym": "ENAUSDT",
    "time": 1797260457.8762305,
    "tp": 0.10922142857142857
+  },
+  "GRAMUSDT": {
+   "entry": 0.757,
+   "feat": {
+    "hour": 16,
+    "killzone": 0,
+    "layers": 4,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 8,
+     "Levels": 5,
+     "Macro": -2,
+     "Momentum": 5,
+     "Patterns": 0,
+     "Regime": 6,
+     "SMC": 6,
+     "Trend": 12
+    },
+    "s1": 36,
+    "score": 48,
+    "stop_pct": 2.508
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 0.7759821428571428,
+   "sym": "GRAMUSDT",
+   "time": 1797264069.7717228,
+   "tp": 0.7190357142857143
   },
   "MSTRBUSDT": {
    "entry": 61.33,
@@ -807,11 +835,10 @@
    "tp": 6.064285714285714
   }
  ],
- "runs": 1,
- "sent_hour": 0,
+ "runs": 2,
+ "sent_hour": 1,
  "signals": {
-  "ENAUSDT": "BUY",
-  "NVDABUSDT": "SELL"
+  "GRAMUSDT": "SELL"
  },
  "stats": {
   "exp": 0,
