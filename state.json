@@ -1,5 +1,5 @@
 {
- "closed_hour": 0,
+ "closed_hour": 1,
  "history": [
   {
    "closed": 1797206724,
@@ -53,6 +53,33 @@
    "side": "BUY",
    "stop_pct": 3.258,
    "sym": "NMRUSDT"
+  },
+  {
+   "closed": 1797209433,
+   "grade": "GOOD",
+   "hour": 0,
+   "killzone": 0,
+   "layers": 5,
+   "layers_avail": 5,
+   "mfe": 0.15,
+   "opened": 1797206476,
+   "parts": {
+    "Flow": 7,
+    "Levels": 10,
+    "Macro": -2,
+    "Momentum": 2,
+    "Patterns": 0,
+    "Regime": 0,
+    "SMC": 3,
+    "Trend": 12
+   },
+   "pnl": -2.482,
+   "result": "sl",
+   "s1": 31,
+   "score": 42,
+   "side": "SELL",
+   "stop_pct": 2.546,
+   "sym": "KORUBUSDT"
   }
  ],
  "last_status": 1797207050.0209446,
@@ -144,34 +171,6 @@
    "sym": "BICOUSDT",
    "time": 1797176527.0429578,
    "tp": 0.006959999999999999
-  },
-  "KORUBUSDT": {
-   "entry": 6.65,
-   "feat": {
-    "hour": 0,
-    "killzone": 0,
-    "layers": 5,
-    "layers_avail": 5,
-    "parts": {
-     "Flow": 7,
-     "Levels": 10,
-     "Macro": -2,
-     "Momentum": 2,
-     "Patterns": 0,
-     "Regime": 0,
-     "SMC": 3,
-     "Trend": 12
-    },
-    "s1": 31,
-    "score": 42,
-    "stop_pct": 2.546
-   },
-   "grade": "GOOD",
-   "side": "SELL",
-   "sl": 6.819285714285715,
-   "sym": "KORUBUSDT",
-   "time": 1797206476.3633473,
-   "tp": 6.311428571428572
   },
   "MUBARAKUSDT": {
    "entry": 0.02697,
@@ -316,9 +315,15 @@
    "sym": "NMRUSDT",
    "t": 1797207031.2887628,
    "tp": 8.617142857142856
+  },
+  {
+   "side": "SELL",
+   "sym": "KORUBUSDT",
+   "t": 1797209433.7105489,
+   "tp": 6.311428571428572
   }
  ],
- "runs": 7,
+ "runs": 8,
  "sent_hour": 0,
  "signals": {
   "KORUBUSDT": "SELL"
@@ -328,19 +333,24 @@
   "grades": {
    "GOOD": {
     "exp": 0,
-    "sl": 1,
+    "sl": 2,
     "tp": 1
    }
   },
-  "pnl": 4.694,
+  "pnl": 2.2115,
   "sides": {
    "BUY": {
     "exp": 0,
     "sl": 1,
     "tp": 1
+   },
+   "SELL": {
+    "exp": 0,
+    "sl": 1,
+    "tp": 0
    }
   },
-  "sl": 1,
+  "sl": 2,
   "tp": 1
  }
 }
