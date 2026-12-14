@@ -575,6 +575,34 @@
    "time": 1797249939.0011625,
    "tp": 0.3710678571428572
   },
+  "ENAUSDT": {
+   "entry": 0.1035,
+   "feat": {
+    "hour": 15,
+    "killzone": 0,
+    "layers": 4,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 3,
+     "Levels": 3,
+     "Macro": 2,
+     "Momentum": 2,
+     "Patterns": 3,
+     "Regime": 1,
+     "SMC": 3,
+     "Trend": 16
+    },
+    "s1": 27,
+    "score": 41,
+    "stop_pct": 2.764
+   },
+   "grade": "GOOD",
+   "side": "BUY",
+   "sl": 0.10063928571428571,
+   "sym": "ENAUSDT",
+   "time": 1797260457.8762305,
+   "tp": 0.10922142857142857
+  },
   "MSTRBUSDT": {
    "entry": 61.33,
    "feat": {
@@ -602,6 +630,34 @@
    "sym": "MSTRBUSDT",
    "time": 1797213685.6057966,
    "tp": 58.51857142857143
+  },
+  "NVDABUSDT": {
+   "entry": 127.62,
+   "feat": {
+    "hour": 15,
+    "killzone": 0,
+    "layers": 4,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 8,
+     "Levels": 3,
+     "Macro": -2,
+     "Momentum": 5,
+     "Patterns": 0,
+     "Regime": 0,
+     "SMC": 7,
+     "Trend": 12
+    },
+    "s1": 35,
+    "score": 41,
+    "stop_pct": 1.378
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 129.37821428571428,
+   "sym": "NVDABUSDT",
+   "time": 1797260457.8761022,
+   "tp": 124.10357142857143
   },
   "UUSDT": {
    "entry": 1.0007,
@@ -751,9 +807,12 @@
    "tp": 6.064285714285714
   }
  ],
- "runs": 1,
- "sent_hour": 0,
- "signals": {},
+ "runs": 2,
+ "sent_hour": 2,
+ "signals": {
+  "ENAUSDT": "BUY",
+  "NVDABUSDT": "SELL"
+ },
  "stats": {
   "exp": 0,
   "grades": {
