@@ -1,5 +1,5 @@
 {
- "closed_hour": 0,
+ "closed_hour": 1,
  "history": [
   {
    "closed": 1797206724,
@@ -454,6 +454,33 @@
    "side": "SELL",
    "stop_pct": 3.849,
    "sym": "KORUBUSDT"
+  },
+  {
+   "closed": 1797266124,
+   "grade": "GOOD",
+   "hour": 18,
+   "killzone": 0,
+   "layers": 4,
+   "layers_avail": 5,
+   "mfe": 1.565,
+   "opened": 1797185137,
+   "parts": {
+    "Flow": -1,
+    "Levels": 3,
+    "Macro": 2,
+    "Momentum": 2,
+    "Patterns": 0,
+    "Regime": 1,
+    "SMC": 10,
+    "Trend": 16
+   },
+   "pnl": -2.182,
+   "result": "sl",
+   "s1": 27,
+   "score": 41,
+   "side": "BUY",
+   "stop_pct": 2.182,
+   "sym": "AAVEUSDT"
   }
  ],
  "last_status": 1797263450.2492485,
@@ -463,34 +490,6 @@
   "t": 1797264047.6966474
  },
  "open": {
-  "AAVEUSDT": {
-   "entry": 90.07,
-   "feat": {
-    "hour": 18,
-    "killzone": 0,
-    "layers": 4,
-    "layers_avail": 5,
-    "parts": {
-     "Flow": -1,
-     "Levels": 3,
-     "Macro": 2,
-     "Momentum": 2,
-     "Patterns": 0,
-     "Regime": 1,
-     "SMC": 10,
-     "Trend": 16
-    },
-    "s1": 27,
-    "score": 41,
-    "stop_pct": 2.182
-   },
-   "grade": "GOOD",
-   "side": "BUY",
-   "sl": 88.10499999999999,
-   "sym": "AAVEUSDT",
-   "time": 1797185137.8426332,
-   "tp": 94.0
-  },
   "ALLOUSDT": {
    "entry": 0.1418,
    "feat": {
@@ -861,9 +860,15 @@
    "sym": "KORUBUSDT",
    "t": 1797259535.0346224,
    "tp": 6.064285714285714
+  },
+  {
+   "side": "BUY",
+   "sym": "AAVEUSDT",
+   "t": 1797266124.5170717,
+   "tp": 94.0
   }
  ],
- "runs": 8,
+ "runs": 9,
  "sent_hour": 2,
  "signals": {
   "CRCLBUSDT": "SELL",
@@ -874,15 +879,15 @@
   "grades": {
    "GOOD": {
     "exp": 0,
-    "sl": 15,
+    "sl": 16,
     "tp": 2
    }
   },
-  "pnl": -22.4204,
+  "pnl": -24.602,
   "sides": {
    "BUY": {
     "exp": 0,
-    "sl": 5,
+    "sl": 6,
     "tp": 1
    },
    "SELL": {
@@ -891,7 +896,7 @@
     "tp": 1
    }
   },
-  "sl": 15,
+  "sl": 16,
   "tp": 2
  }
 }
