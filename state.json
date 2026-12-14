@@ -363,6 +363,34 @@
    "time": 1797184865.9842277,
    "tp": 0.028795714285714286
   },
+  "NBISBUSDT": {
+   "entry": 85.51,
+   "feat": {
+    "hour": 4,
+    "killzone": 0,
+    "layers": 3,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 8,
+     "Levels": 0,
+     "Macro": -2,
+     "Momentum": 2,
+     "Patterns": 0,
+     "Regime": 9,
+     "SMC": 6,
+     "Trend": 12
+    },
+    "s1": 28,
+    "score": 41,
+    "stop_pct": 1.499
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 86.79160714285715,
+   "sym": "NBISBUSDT",
+   "time": 1797221145.5701232,
+   "tp": 82.94678571428572
+  },
   "PYPLBUSDT": {
    "entry": 55.62,
    "feat": {
@@ -478,10 +506,11 @@
    "tp": 0.061485714285714296
   }
  ],
- "runs": 8,
- "sent_hour": 0,
+ "runs": 9,
+ "sent_hour": 1,
  "signals": {
-  "ETCUSDT": "BUY"
+  "ETCUSDT": "BUY",
+  "NBISBUSDT": "SELL"
  },
  "stats": {
   "exp": 0,
