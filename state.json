@@ -594,13 +594,10 @@
    "tp": 0.08962857142857142
   }
  ],
- "runs": 6,
+ "runs": 7,
  "sent_hour": 0,
  "signals": {
-  "ETCUSDT": "BUY",
-  "GOOGLBUSDT": "SELL",
-  "NBISBUSDT": "SELL",
-  "SNDKBUSDT": "SELL"
+  "NBISBUSDT": "SELL"
  },
  "stats": {
   "exp": 0,
