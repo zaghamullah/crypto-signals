@@ -1,5 +1,5 @@
 {
- "closed_hour": 1,
+ "closed_hour": 0,
  "history": [
   {
    "closed": 1797206724,
@@ -564,7 +564,7 @@
    "sym": "NVDABUSDT"
   }
  ],
- "last_status": 1797278465.9075394,
+ "last_status": 1797282346.6000605,
  "macro": {
   "epu_z": 0.4726684844006878,
   "fng": 6,
@@ -894,12 +894,6 @@
   },
   {
    "side": "SELL",
-   "sym": "BICOUSDT",
-   "t": 1797215435.8918898,
-   "tp": 0.006959999999999999
-  },
-  {
-   "side": "SELL",
    "sym": "ZRXUSDT",
    "t": 1797216926.6617374,
    "tp": 0.061485714285714296
@@ -965,14 +959,14 @@
    "tp": 0.10922142857142857
   }
  ],
- "runs": 12,
- "sent_hour": 1,
+ "runs": 0,
+ "sent_hour": 0,
  "signals": {
   "NVDABUSDT": "SELL"
  },
  "stats": {
   "exp": 0,
-  "fake": 3,
+  "fake": 4,
   "grades": {
    "GOOD": {
     "exp": 0,
@@ -981,7 +975,7 @@
    }
   },
   "pnl": -18.7296,
-  "post_n": 3,
+  "post_n": 4,
   "sides": {
    "BUY": {
     "exp": 0,
