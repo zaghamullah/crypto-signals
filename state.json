@@ -685,6 +685,34 @@
    "time": 1797264069.7717228,
    "tp": 0.7190357142857143
   },
+  "KORUBUSDT": {
+   "entry": 6.52,
+   "feat": {
+    "hour": 17,
+    "killzone": 0,
+    "layers": 4,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 4,
+     "Levels": 5,
+     "Macro": -2,
+     "Momentum": -1,
+     "Patterns": 4,
+     "Regime": 9,
+     "SMC": 7,
+     "Trend": 12
+    },
+    "s1": 31,
+    "score": 46,
+    "stop_pct": 3.336
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 6.7375,
+   "sym": "KORUBUSDT",
+   "time": 1797267679.247943,
+   "tp": 6.084999999999999
+  },
   "MSTRBUSDT": {
    "entry": 61.33,
    "feat": {
@@ -901,12 +929,12 @@
    "tp": 0.10922142857142857
   }
  ],
- "runs": 1,
- "sent_hour": 0,
+ "runs": 2,
+ "sent_hour": 1,
  "signals": {
   "BCHUSDT": "SELL",
-  "CRCLBUSDT": "SELL",
-  "GRAMUSDT": "SELL"
+  "GRAMUSDT": "SELL",
+  "KORUBUSDT": "SELL"
  },
  "stats": {
   "exp": 0,
