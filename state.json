@@ -456,7 +456,7 @@
    "sym": "KORUBUSDT"
   }
  ],
- "last_status": 1797259849.4363859,
+ "last_status": 1797263450.2492485,
  "macro": {
   "epu_z": 0.586801494349619,
   "fng": 6,
@@ -807,8 +807,8 @@
    "tp": 6.064285714285714
   }
  ],
- "runs": 11,
- "sent_hour": 2,
+ "runs": 0,
+ "sent_hour": 0,
  "signals": {
   "ENAUSDT": "BUY",
   "NVDABUSDT": "SELL"
