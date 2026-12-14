@@ -1,5 +1,5 @@
 {
- "closed_hour": 0,
+ "closed_hour": 1,
  "history": [
   {
    "closed": 1797206724,
@@ -158,6 +158,33 @@
    "side": "SELL",
    "stop_pct": 1.814,
    "sym": "ZRXUSDT"
+  },
+  {
+   "closed": 1797224720,
+   "grade": "GOOD",
+   "hour": 21,
+   "killzone": 0,
+   "layers": 3,
+   "layers_avail": 5,
+   "mfe": 1.702,
+   "opened": 1797196541,
+   "parts": {
+    "Flow": 0,
+    "Levels": 3,
+    "Macro": -2,
+    "Momentum": 2,
+    "Patterns": 4,
+    "Regime": 9,
+    "SMC": 3,
+    "Trend": 16
+   },
+   "pnl": -2.272,
+   "result": "sl",
+   "s1": 28,
+   "score": 41,
+   "side": "SELL",
+   "stop_pct": 2.325,
+   "sym": "ALGOUSDT"
   }
  ],
  "last_status": 1797222051.2814705,
@@ -194,34 +221,6 @@
    "sym": "AAVEUSDT",
    "time": 1797185137.8426332,
    "tp": 94.0
-  },
-  "ALGOUSDT": {
-   "entry": 0.094,
-   "feat": {
-    "hour": 21,
-    "killzone": 0,
-    "layers": 3,
-    "layers_avail": 5,
-    "parts": {
-     "Flow": 0,
-     "Levels": 3,
-     "Macro": -2,
-     "Momentum": 2,
-     "Patterns": 4,
-     "Regime": 9,
-     "SMC": 3,
-     "Trend": 16
-    },
-    "s1": 28,
-    "score": 41,
-    "stop_pct": 2.325
-   },
-   "grade": "GOOD",
-   "side": "SELL",
-   "sl": 0.09618571428571429,
-   "sym": "ALGOUSDT",
-   "time": 1797196541.53737,
-   "tp": 0.08962857142857142
   },
   "ETCUSDT": {
    "entry": 4.96,
@@ -532,9 +531,15 @@
    "sym": "ZRXUSDT",
    "t": 1797216926.6617374,
    "tp": 0.061485714285714296
+  },
+  {
+   "side": "SELL",
+   "sym": "ALGOUSDT",
+   "t": 1797224720.7955496,
+   "tp": 0.08962857142857142
   }
  ],
- "runs": 8,
+ "runs": 9,
  "sent_hour": 1,
  "signals": {
   "ETCUSDT": "BUY",
@@ -546,11 +551,11 @@
   "grades": {
    "GOOD": {
     "exp": 0,
-    "sl": 5,
+    "sl": 6,
     "tp": 1
    }
   },
-  "pnl": -2.4049,
+  "pnl": -4.6773,
   "sides": {
    "BUY": {
     "exp": 0,
@@ -559,11 +564,11 @@
    },
    "SELL": {
     "exp": 0,
-    "sl": 3,
+    "sl": 4,
     "tp": 0
    }
   },
-  "sl": 5,
+  "sl": 6,
   "tp": 1
  }
 }
