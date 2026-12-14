@@ -329,6 +329,34 @@
    "time": 1797185137.8426332,
    "tp": 94.0
   },
+  "ALLOUSDT": {
+   "entry": 0.1418,
+   "feat": {
+    "hour": 9,
+    "killzone": 1,
+    "layers": 4,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 3,
+     "Levels": 5,
+     "Macro": 2,
+     "Momentum": 2,
+     "Patterns": 4,
+     "Regime": 1,
+     "SMC": 7,
+     "Trend": 12
+    },
+    "s1": 30,
+    "score": 47,
+    "stop_pct": 2.901
+   },
+   "grade": "GOOD",
+   "side": "BUY",
+   "sl": 0.1376857142857143,
+   "sym": "ALLOUSDT",
+   "time": 1797238876.37342,
+   "tp": 0.15002857142857146
+  },
   "APTUSDT": {
    "entry": 0.3326,
    "feat": {
@@ -579,6 +607,34 @@
    "sym": "UUSDT",
    "time": 1797177657.9221623,
    "tp": 1.0013571428571428
+  },
+  "XRPUSDT": {
+   "entry": 0.7767,
+   "feat": {
+    "hour": 9,
+    "killzone": 1,
+    "layers": 5,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 8,
+     "Levels": 10,
+     "Macro": -2,
+     "Momentum": 2,
+     "Patterns": 0,
+     "Regime": -6,
+     "SMC": 3,
+     "Trend": 12
+    },
+    "s1": 35,
+    "score": 40,
+    "stop_pct": 2.373
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 0.7951285714285714,
+   "sym": "XRPUSDT",
+   "time": 1797238876.3735483,
+   "tp": 0.739842857142857
   }
  },
  "post": [
@@ -637,10 +693,12 @@
    "tp": 5.32
   }
  ],
- "runs": 6,
- "sent_hour": 1,
+ "runs": 7,
+ "sent_hour": 3,
  "signals": {
-  "APTUSDT": "SELL"
+  "ALLOUSDT": "BUY",
+  "APTUSDT": "SELL",
+  "XRPUSDT": "SELL"
  },
  "stats": {
   "exp": 0,
