@@ -450,14 +450,9 @@
    "tp": 0.061485714285714296
   }
  ],
- "runs": 8,
+ "runs": 9,
  "sent_hour": 1,
- "signals": {
-  "EWYBUSDT": "SELL",
-  "KORUBUSDT": "SELL",
-  "MSTRBUSDT": "SELL",
-  "SNDKBUSDT": "SELL"
- },
+ "signals": {},
  "stats": {
   "exp": 0,
   "grades": {
