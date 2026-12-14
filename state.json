@@ -1,5 +1,5 @@
 {
- "closed_hour": 2,
+ "closed_hour": 0,
  "history": [
   {
    "closed": 1797206724,
@@ -618,7 +618,7 @@
    "sym": "XRPUSDT"
   }
  ],
- "last_status": 1797286242.4639826,
+ "last_status": 1797289851.3737588,
  "macro": {
   "epu_z": 0.4726684844006878,
   "fng": 6,
@@ -945,7 +945,7 @@
    "tp": 0.10922142857142857
   }
  ],
- "runs": 11,
+ "runs": 0,
  "sent_hour": 0,
  "signals": {},
  "stats": {
