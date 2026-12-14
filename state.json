@@ -959,11 +959,9 @@
    "tp": 0.10922142857142857
   }
  ],
- "runs": 10,
+ "runs": 11,
  "sent_hour": 0,
- "signals": {
-  "NVDABUSDT": "SELL"
- },
+ "signals": {},
  "stats": {
   "exp": 0,
   "fake": 4,
