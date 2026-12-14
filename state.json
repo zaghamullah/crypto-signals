@@ -1,5 +1,5 @@
 {
- "closed_hour": 0,
+ "closed_hour": 1,
  "history": [
   {
    "closed": 1797206724,
@@ -239,6 +239,32 @@
    "side": "SELL",
    "stop_pct": 0.352,
    "sym": "GOOGLBUSDT"
+  },
+  {
+   "closed": 1797235832,
+   "grade": "GOOD",
+   "hour": 15,
+   "killzone": 0,
+   "layers": 5,
+   "layers_avail": 5,
+   "mfe": 0.0,
+   "opened": 1797176527,
+   "parts": {
+    "Flow": 4,
+    "Levels": 5,
+    "Macro": -2,
+    "Momentum": 11,
+    "Patterns": 0,
+    "SMC": 3,
+    "Trend": 12
+   },
+   "pnl": -0.548,
+   "result": "sl",
+   "s1": 35,
+   "score": 43,
+   "side": "SELL",
+   "stop_pct": 0.551,
+   "sym": "PYPLBUSDT"
   }
  ],
  "last_status": 1797233145.9479725,
@@ -444,33 +470,6 @@
    "time": 1797221145.5701232,
    "tp": 82.94678571428572
   },
-  "PYPLBUSDT": {
-   "entry": 55.62,
-   "feat": {
-    "hour": 15,
-    "killzone": 0,
-    "layers": 5,
-    "layers_avail": 5,
-    "parts": {
-     "Flow": 4,
-     "Levels": 5,
-     "Macro": -2,
-     "Momentum": 11,
-     "Patterns": 0,
-     "SMC": 3,
-     "Trend": 12
-    },
-    "s1": 35,
-    "score": 43,
-    "stop_pct": 0.551
-   },
-   "grade": "GOOD",
-   "side": "SELL",
-   "sl": 55.926607142857144,
-   "sym": "PYPLBUSDT",
-   "time": 1797176527.0428052,
-   "tp": 55.006785714285705
-  },
   "SNDKBUSDT": {
    "entry": 85.49,
    "feat": {
@@ -597,9 +596,15 @@
    "sym": "GOOGLBUSDT",
    "t": 1797232529.444803,
    "tp": 268.93392857142857
+  },
+  {
+   "side": "SELL",
+   "sym": "PYPLBUSDT",
+   "t": 1797235832.5218782,
+   "tp": 55.006785714285705
   }
  ],
- "runs": 8,
+ "runs": 9,
  "sent_hour": 0,
  "signals": {},
  "stats": {
@@ -607,11 +612,11 @@
   "grades": {
    "GOOD": {
     "exp": 0,
-    "sl": 7,
+    "sl": 8,
     "tp": 2
    }
   },
-  "pnl": -3.1273,
+  "pnl": -3.6755,
   "sides": {
    "BUY": {
     "exp": 0,
@@ -620,11 +625,11 @@
    },
    "SELL": {
     "exp": 0,
-    "sl": 5,
+    "sl": 6,
     "tp": 1
    }
   },
-  "sl": 7,
+  "sl": 8,
   "tp": 2
  }
 }
