@@ -1,5 +1,5 @@
 {
- "closed_hour": 0,
+ "closed_hour": 1,
  "history": [
   {
    "closed": 1797206724,
@@ -80,6 +80,32 @@
    "side": "SELL",
    "stop_pct": 2.546,
    "sym": "KORUBUSDT"
+  },
+  {
+   "closed": 1797214227,
+   "grade": "GOOD",
+   "hour": 15,
+   "killzone": 0,
+   "layers": 4,
+   "layers_avail": 4,
+   "mfe": 0.797,
+   "opened": 1797176527,
+   "parts": {
+    "Flow": 7,
+    "Levels": 10,
+    "Macro": 2,
+    "Momentum": 5,
+    "Patterns": 8,
+    "SMC": 0,
+    "Trend": 12
+   },
+   "pnl": -0.622,
+   "result": "sl",
+   "s1": 39,
+   "score": 52,
+   "side": "BUY",
+   "stop_pct": 0.622,
+   "sym": "TENCENTBUSDT"
   }
  ],
  "last_status": 1797210949.693336,
@@ -311,33 +337,6 @@
    "time": 1797176527.0428052,
    "tp": 55.006785714285705
   },
-  "TENCENTBUSDT": {
-   "entry": 45.15,
-   "feat": {
-    "hour": 15,
-    "killzone": 0,
-    "layers": 4,
-    "layers_avail": 4,
-    "parts": {
-     "Flow": 7,
-     "Levels": 10,
-     "Macro": 2,
-     "Momentum": 5,
-     "Patterns": 8,
-     "SMC": 0,
-     "Trend": 12
-    },
-    "s1": 39,
-    "score": 52,
-    "stop_pct": 0.622
-   },
-   "grade": "GOOD",
-   "side": "BUY",
-   "sl": 44.86928571428571,
-   "sym": "TENCENTBUSDT",
-   "time": 1797176527.0427148,
-   "tp": 45.71142857142858
-  },
   "UUSDT": {
    "entry": 1.0007,
    "feat": {
@@ -405,9 +404,15 @@
    "sym": "KORUBUSDT",
    "t": 1797209433.7105489,
    "tp": 6.311428571428572
+  },
+  {
+   "side": "BUY",
+   "sym": "TENCENTBUSDT",
+   "t": 1797214227.586341,
+   "tp": 45.71142857142858
   }
  ],
- "runs": 10,
+ "runs": 11,
  "sent_hour": 3,
  "signals": {
   "EWYBUSDT": "SELL",
@@ -419,15 +424,15 @@
   "grades": {
    "GOOD": {
     "exp": 0,
-    "sl": 2,
+    "sl": 3,
     "tp": 1
    }
   },
-  "pnl": 2.2115,
+  "pnl": 1.5898,
   "sides": {
    "BUY": {
     "exp": 0,
-    "sl": 1,
+    "sl": 2,
     "tp": 1
    },
    "SELL": {
@@ -436,7 +441,7 @@
     "tp": 0
    }
   },
-  "sl": 2,
+  "sl": 3,
   "tp": 1
  }
 }
