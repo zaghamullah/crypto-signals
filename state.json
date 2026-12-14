@@ -305,6 +305,34 @@
    "time": 1797213685.6056967,
    "tp": 137.96428571428575
   },
+  "GOOGLBUSDT": {
+   "entry": 270.84,
+   "feat": {
+    "hour": 6,
+    "killzone": 0,
+    "layers": 3,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 8,
+     "Levels": 0,
+     "Macro": -2,
+     "Momentum": 4,
+     "Patterns": 0,
+     "Regime": 0,
+     "SMC": 13,
+     "Trend": 12
+    },
+    "s1": 37,
+    "score": 41,
+    "stop_pct": 0.352
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 271.7930357142857,
+   "sym": "GOOGLBUSDT",
+   "time": 1797229248.8590274,
+   "tp": 268.93392857142857
+  },
   "KORUBUSDT": {
    "entry": 6.57,
    "feat": {
@@ -566,10 +594,11 @@
    "tp": 0.08962857142857142
   }
  ],
- "runs": 11,
- "sent_hour": 1,
+ "runs": 12,
+ "sent_hour": 2,
  "signals": {
   "ETCUSDT": "BUY",
+  "GOOGLBUSDT": "SELL",
   "NBISBUSDT": "SELL",
   "SNDKBUSDT": "SELL"
  },
