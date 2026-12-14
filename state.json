@@ -1,5 +1,5 @@
 {
- "closed_hour": 3,
+ "closed_hour": 5,
  "history": [
   {
    "closed": 1797206724,
@@ -400,6 +400,60 @@
    "side": "SELL",
    "stop_pct": 1.499,
    "sym": "NBISBUSDT"
+  },
+  {
+   "closed": 1797259535,
+   "grade": "GOOD",
+   "hour": 2,
+   "killzone": 0,
+   "layers": 3,
+   "layers_avail": 5,
+   "mfe": 0.951,
+   "opened": 1797213685,
+   "parts": {
+    "Flow": 8,
+    "Levels": 10,
+    "Macro": -2,
+    "Momentum": 2,
+    "Patterns": 4,
+    "Regime": 0,
+    "SMC": 1,
+    "Trend": 12
+   },
+   "pnl": -1.364,
+   "result": "sl",
+   "s1": 37,
+   "score": 41,
+   "side": "SELL",
+   "stop_pct": 1.383,
+   "sym": "EWYBUSDT"
+  },
+  {
+   "closed": 1797259535,
+   "grade": "GOOD",
+   "hour": 2,
+   "killzone": 0,
+   "layers": 4,
+   "layers_avail": 5,
+   "mfe": 3.044,
+   "opened": 1797213685,
+   "parts": {
+    "Flow": 4,
+    "Levels": 10,
+    "Macro": -2,
+    "Momentum": 2,
+    "Patterns": 4,
+    "Regime": 6,
+    "SMC": 1,
+    "Trend": 12
+   },
+   "pnl": -3.706,
+   "result": "sl",
+   "s1": 33,
+   "score": 45,
+   "side": "SELL",
+   "stop_pct": 3.849,
+   "sym": "KORUBUSDT"
   }
  ],
  "last_status": 1797255954.3240285,
@@ -520,62 +574,6 @@
    "sym": "ASTERUSDT",
    "time": 1797249939.0011625,
    "tp": 0.3710678571428572
-  },
-  "EWYBUSDT": {
-   "entry": 141.89,
-   "feat": {
-    "hour": 2,
-    "killzone": 0,
-    "layers": 3,
-    "layers_avail": 5,
-    "parts": {
-     "Flow": 8,
-     "Levels": 10,
-     "Macro": -2,
-     "Momentum": 2,
-     "Patterns": 4,
-     "Regime": 0,
-     "SMC": 1,
-     "Trend": 12
-    },
-    "s1": 37,
-    "score": 41,
-    "stop_pct": 1.383
-   },
-   "grade": "GOOD",
-   "side": "SELL",
-   "sl": 143.85285714285712,
-   "sym": "EWYBUSDT",
-   "time": 1797213685.6056967,
-   "tp": 137.96428571428575
-  },
-  "KORUBUSDT": {
-   "entry": 6.57,
-   "feat": {
-    "hour": 2,
-    "killzone": 0,
-    "layers": 4,
-    "layers_avail": 5,
-    "parts": {
-     "Flow": 4,
-     "Levels": 10,
-     "Macro": -2,
-     "Momentum": 2,
-     "Patterns": 4,
-     "Regime": 6,
-     "SMC": 1,
-     "Trend": 12
-    },
-    "s1": 33,
-    "score": 45,
-    "stop_pct": 3.849
-   },
-   "grade": "GOOD",
-   "side": "SELL",
-   "sl": 6.822857142857143,
-   "sym": "KORUBUSDT",
-   "time": 1797213685.6055706,
-   "tp": 6.064285714285714
   },
   "MSTRBUSDT": {
    "entry": 61.33,
@@ -739,9 +737,21 @@
    "sym": "NBISBUSDT",
    "t": 1797259228.4227648,
    "tp": 82.94678571428572
+  },
+  {
+   "side": "SELL",
+   "sym": "EWYBUSDT",
+   "t": 1797259535.0345638,
+   "tp": 137.96428571428575
+  },
+  {
+   "side": "SELL",
+   "sym": "KORUBUSDT",
+   "t": 1797259535.0346224,
+   "tp": 6.064285714285714
   }
  ],
- "runs": 11,
+ "runs": 12,
  "sent_hour": 0,
  "signals": {},
  "stats": {
@@ -749,11 +759,11 @@
   "grades": {
    "GOOD": {
     "exp": 0,
-    "sl": 13,
+    "sl": 15,
     "tp": 2
    }
   },
-  "pnl": -17.3499,
+  "pnl": -22.4204,
   "sides": {
    "BUY": {
     "exp": 0,
@@ -762,11 +772,11 @@
    },
    "SELL": {
     "exp": 0,
-    "sl": 8,
+    "sl": 10,
     "tp": 1
    }
   },
-  "sl": 13,
+  "sl": 15,
   "tp": 2
  }
 }
