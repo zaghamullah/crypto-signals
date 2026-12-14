@@ -575,6 +575,34 @@
    "time": 1797249939.0011625,
    "tp": 0.3710678571428572
   },
+  "CRCLBUSDT": {
+   "entry": 44.59,
+   "feat": {
+    "hour": 16,
+    "killzone": 0,
+    "layers": 5,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 8,
+     "Levels": 0,
+     "Macro": -2,
+     "Momentum": 2,
+     "Patterns": 0,
+     "Regime": 3,
+     "SMC": 7,
+     "Trend": 12
+    },
+    "s1": 29,
+    "score": 40,
+    "stop_pct": 2.793
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 45.83553571428571,
+   "sym": "CRCLBUSDT",
+   "time": 1797265252.2112465,
+   "tp": 42.09892857142859
+  },
   "ENAUSDT": {
    "entry": 0.1035,
    "feat": {
@@ -835,9 +863,10 @@
    "tp": 6.064285714285714
   }
  ],
- "runs": 5,
- "sent_hour": 1,
+ "runs": 6,
+ "sent_hour": 2,
  "signals": {
+  "CRCLBUSDT": "SELL",
   "GRAMUSDT": "SELL"
  },
  "stats": {
