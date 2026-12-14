@@ -1,5 +1,5 @@
 {
- "closed_hour": 1,
+ "closed_hour": 0,
  "history": [
   {
    "closed": 1797206724,
@@ -481,9 +481,36 @@
    "side": "BUY",
    "stop_pct": 2.182,
    "sym": "AAVEUSDT"
+  },
+  {
+   "closed": 1797267035,
+   "grade": "GOOD",
+   "hour": 15,
+   "killzone": 0,
+   "layers": 4,
+   "layers_avail": 5,
+   "mfe": 0.58,
+   "opened": 1797260457,
+   "parts": {
+    "Flow": 3,
+    "Levels": 3,
+    "Macro": 2,
+    "Momentum": 2,
+    "Patterns": 3,
+    "Regime": 1,
+    "SMC": 3,
+    "Trend": 16
+   },
+   "pnl": -2.764,
+   "result": "sl",
+   "s1": 27,
+   "score": 41,
+   "side": "BUY",
+   "stop_pct": 2.764,
+   "sym": "ENAUSDT"
   }
  ],
- "last_status": 1797263450.2492485,
+ "last_status": 1797267052.5252235,
  "macro": {
   "epu_z": 0.4726684844006878,
   "fng": 6,
@@ -629,34 +656,6 @@
    "sym": "CRCLBUSDT",
    "time": 1797265252.2112465,
    "tp": 42.09892857142859
-  },
-  "ENAUSDT": {
-   "entry": 0.1035,
-   "feat": {
-    "hour": 15,
-    "killzone": 0,
-    "layers": 4,
-    "layers_avail": 5,
-    "parts": {
-     "Flow": 3,
-     "Levels": 3,
-     "Macro": 2,
-     "Momentum": 2,
-     "Patterns": 3,
-     "Regime": 1,
-     "SMC": 3,
-     "Trend": 16
-    },
-    "s1": 27,
-    "score": 41,
-    "stop_pct": 2.764
-   },
-   "grade": "GOOD",
-   "side": "BUY",
-   "sl": 0.10063928571428571,
-   "sym": "ENAUSDT",
-   "time": 1797260457.8762305,
-   "tp": 0.10922142857142857
   },
   "GRAMUSDT": {
    "entry": 0.757,
@@ -894,10 +893,16 @@
    "sym": "AAVEUSDT",
    "t": 1797266124.5170717,
    "tp": 94.0
+  },
+  {
+   "side": "BUY",
+   "sym": "ENAUSDT",
+   "t": 1797267035.2415776,
+   "tp": 0.10922142857142857
   }
  ],
- "runs": 11,
- "sent_hour": 3,
+ "runs": 0,
+ "sent_hour": 0,
  "signals": {
   "BCHUSDT": "SELL",
   "CRCLBUSDT": "SELL",
@@ -908,15 +913,15 @@
   "grades": {
    "GOOD": {
     "exp": 0,
-    "sl": 16,
+    "sl": 17,
     "tp": 2
    }
   },
-  "pnl": -24.602,
+  "pnl": -27.366,
   "sides": {
    "BUY": {
     "exp": 0,
-    "sl": 6,
+    "sl": 7,
     "tp": 1
    },
    "SELL": {
@@ -925,7 +930,7 @@
     "tp": 1
    }
   },
-  "sl": 16,
+  "sl": 17,
   "tp": 2
  }
 }
