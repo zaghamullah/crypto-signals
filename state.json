@@ -599,11 +599,9 @@
    "tp": 268.93392857142857
   }
  ],
- "runs": 6,
+ "runs": 7,
  "sent_hour": 0,
- "signals": {
-  "NBISBUSDT": "SELL"
- },
+ "signals": {},
  "stats": {
   "exp": 0,
   "grades": {
