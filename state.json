@@ -1,5 +1,5 @@
 {
- "closed_hour": 1,
+ "closed_hour": 0,
  "history": [
   {
    "closed": 1797206724,
@@ -241,7 +241,7 @@
    "sym": "GOOGLBUSDT"
   }
  ],
- "last_status": 1797229536.8135064,
+ "last_status": 1797233145.9479725,
  "macro": {
   "epu_z": 0.586801494349619,
   "fng": 6,
@@ -599,7 +599,7 @@
    "tp": 268.93392857142857
   }
  ],
- "runs": 11,
+ "runs": 0,
  "sent_hour": 0,
  "signals": {
   "NBISBUSDT": "SELL"
