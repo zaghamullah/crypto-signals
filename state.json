@@ -1,5 +1,5 @@
 {
- "closed_hour": 0,
+ "closed_hour": 1,
  "history": [
   {
    "closed": 1797206724,
@@ -535,6 +535,33 @@
    "side": "BUY",
    "stop_pct": 2.901,
    "sym": "ALLOUSDT"
+  },
+  {
+   "closed": 1797282039,
+   "grade": "GOOD",
+   "hour": 15,
+   "killzone": 0,
+   "layers": 4,
+   "layers_avail": 5,
+   "mfe": 3.103,
+   "opened": 1797260457,
+   "parts": {
+    "Flow": 8,
+    "Levels": 3,
+    "Macro": -2,
+    "Momentum": 5,
+    "Patterns": 0,
+    "Regime": 0,
+    "SMC": 7,
+    "Trend": 12
+   },
+   "pnl": 2.833,
+   "result": "tp",
+   "s1": 35,
+   "score": 41,
+   "side": "SELL",
+   "stop_pct": 1.378,
+   "sym": "NVDABUSDT"
   }
  ],
  "last_status": 1797278465.9075394,
@@ -769,32 +796,32 @@
    "tp": 58.51857142857143
   },
   "NVDABUSDT": {
-   "entry": 127.62,
+   "entry": 123.82,
    "feat": {
-    "hour": 15,
+    "hour": 21,
     "killzone": 0,
-    "layers": 4,
+    "layers": 5,
     "layers_avail": 5,
     "parts": {
-     "Flow": 8,
-     "Levels": 3,
+     "Flow": 0,
+     "Levels": 5,
      "Macro": -2,
-     "Momentum": 5,
-     "Patterns": 0,
-     "Regime": 0,
-     "SMC": 7,
+     "Momentum": 11,
+     "Patterns": 8,
+     "Regime": 6,
+     "SMC": -9,
      "Trend": 12
     },
-    "s1": 35,
+    "s1": 27,
     "score": 41,
-    "stop_pct": 1.378
+    "stop_pct": 3.453
    },
    "grade": "GOOD",
    "side": "SELL",
-   "sl": 129.37821428571428,
+   "sl": 128.095,
    "sym": "NVDABUSDT",
-   "time": 1797260457.8761022,
-   "tp": 124.10357142857143
+   "time": 1797282062.1425269,
+   "tp": 115.27000000000001
   },
   "UUSDT": {
    "entry": 1.0007,
@@ -938,9 +965,11 @@
    "tp": 0.10922142857142857
   }
  ],
- "runs": 11,
- "sent_hour": 0,
- "signals": {},
+ "runs": 12,
+ "sent_hour": 1,
+ "signals": {
+  "NVDABUSDT": "SELL"
+ },
  "stats": {
   "exp": 0,
   "fake": 3,
@@ -948,10 +977,10 @@
    "GOOD": {
     "exp": 0,
     "sl": 17,
-    "tp": 3
+    "tp": 4
    }
   },
-  "pnl": -21.5631,
+  "pnl": -18.7296,
   "post_n": 3,
   "sides": {
    "BUY": {
@@ -962,10 +991,10 @@
    "SELL": {
     "exp": 0,
     "sl": 10,
-    "tp": 1
+    "tp": 2
    }
   },
   "sl": 17,
-  "tp": 3
+  "tp": 4
  }
 }
