@@ -1,5 +1,5 @@
 {
- "closed_hour": 1,
+ "closed_hour": 2,
  "history": [
   {
    "closed": 1797206724,
@@ -292,6 +292,33 @@
    "side": "BUY",
    "stop_pct": 3.629,
    "sym": "ETCUSDT"
+  },
+  {
+   "closed": 1797239735,
+   "grade": "GOOD",
+   "hour": 18,
+   "killzone": 0,
+   "layers": 4,
+   "layers_avail": 5,
+   "mfe": 2.262,
+   "opened": 1797184865,
+   "parts": {
+    "Flow": 7,
+    "Levels": 5,
+    "Macro": 2,
+    "Momentum": 2,
+    "Patterns": 4,
+    "Regime": 1,
+    "SMC": 0,
+    "Trend": 12
+   },
+   "pnl": -3.385,
+   "result": "sl",
+   "s1": 27,
+   "score": 41,
+   "side": "BUY",
+   "stop_pct": 3.385,
+   "sym": "MUBARAKUSDT"
   }
  ],
  "last_status": 1797237054.150744,
@@ -468,34 +495,6 @@
    "sym": "MSTRBUSDT",
    "time": 1797213685.6057966,
    "tp": 58.51857142857143
-  },
-  "MUBARAKUSDT": {
-   "entry": 0.02697,
-   "feat": {
-    "hour": 18,
-    "killzone": 0,
-    "layers": 4,
-    "layers_avail": 5,
-    "parts": {
-     "Flow": 7,
-     "Levels": 5,
-     "Macro": 2,
-     "Momentum": 2,
-     "Patterns": 4,
-     "Regime": 1,
-     "SMC": 0,
-     "Trend": 12
-    },
-    "s1": 27,
-    "score": 41,
-    "stop_pct": 3.385
-   },
-   "grade": "GOOD",
-   "side": "BUY",
-   "sl": 0.02605714285714286,
-   "sym": "MUBARAKUSDT",
-   "time": 1797184865.9842277,
-   "tp": 0.028795714285714286
   },
   "NBISBUSDT": {
    "entry": 85.51,
@@ -691,9 +690,15 @@
    "sym": "ETCUSDT",
    "t": 1797237625.7390966,
    "tp": 5.32
+  },
+  {
+   "side": "BUY",
+   "sym": "MUBARAKUSDT",
+   "t": 1797239735.1552913,
+   "tp": 0.028795714285714286
   }
  ],
- "runs": 9,
+ "runs": 10,
  "sent_hour": 3,
  "signals": {
   "ALLOUSDT": "BUY",
@@ -705,15 +710,15 @@
   "grades": {
    "GOOD": {
     "exp": 0,
-    "sl": 9,
+    "sl": 10,
     "tp": 2
    }
   },
-  "pnl": -7.3045,
+  "pnl": -10.6892,
   "sides": {
    "BUY": {
     "exp": 0,
-    "sl": 3,
+    "sl": 4,
     "tp": 1
    },
    "SELL": {
@@ -722,7 +727,7 @@
     "tp": 1
    }
   },
-  "sl": 9,
+  "sl": 10,
   "tp": 2
  }
 }
