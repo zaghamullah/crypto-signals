@@ -1,5 +1,5 @@
 {
- "closed_hour": 2,
+ "closed_hour": 0,
  "history": [
   {
    "closed": 1797206724,
@@ -321,7 +321,7 @@
    "sym": "MUBARAKUSDT"
   }
  ],
- "last_status": 1797237054.150744,
+ "last_status": 1797240668.319281,
  "macro": {
   "epu_z": 0.586801494349619,
   "fng": 6,
@@ -698,8 +698,8 @@
    "tp": 0.028795714285714286
   }
  ],
- "runs": 12,
- "sent_hour": 3,
+ "runs": 0,
+ "sent_hour": 0,
  "signals": {
   "ALLOUSDT": "BUY",
   "APTUSDT": "SELL",
