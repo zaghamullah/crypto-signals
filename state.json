@@ -657,6 +657,34 @@
    "time": 1797265252.2112465,
    "tp": 42.09892857142859
   },
+  "EWYBUSDT": {
+   "entry": 141.47,
+   "feat": {
+    "hour": 17,
+    "killzone": 0,
+    "layers": 4,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 4,
+     "Levels": 5,
+     "Macro": -2,
+     "Momentum": -1,
+     "Patterns": 4,
+     "Regime": 3,
+     "SMC": 7,
+     "Trend": 12
+    },
+    "s1": 31,
+    "score": 40,
+    "stop_pct": 1.196
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 143.1617857142857,
+   "sym": "EWYBUSDT",
+   "time": 1797267948.0272691,
+   "tp": 138.08642857142857
+  },
   "GRAMUSDT": {
    "entry": 0.757,
    "feat": {
@@ -929,10 +957,11 @@
    "tp": 0.10922142857142857
   }
  ],
- "runs": 2,
- "sent_hour": 1,
+ "runs": 3,
+ "sent_hour": 2,
  "signals": {
   "BCHUSDT": "SELL",
+  "EWYBUSDT": "SELL",
   "GRAMUSDT": "SELL",
   "KORUBUSDT": "SELL"
  },
