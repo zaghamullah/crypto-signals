@@ -1,5 +1,5 @@
 {
- "closed_hour": 1,
+ "closed_hour": 0,
  "history": [
   {
    "closed": 1797206724,
@@ -267,7 +267,7 @@
    "sym": "PYPLBUSDT"
   }
  ],
- "last_status": 1797233145.9479725,
+ "last_status": 1797237054.150744,
  "macro": {
   "epu_z": 0.586801494349619,
   "fng": 6,
@@ -604,7 +604,7 @@
    "tp": 55.006785714285705
   }
  ],
- "runs": 12,
+ "runs": 0,
  "sent_hour": 0,
  "signals": {},
  "stats": {
