@@ -336,6 +336,34 @@
    "time": 1797176527.0428052,
    "tp": 55.006785714285705
   },
+  "SNDKBUSDT": {
+   "entry": 86.78,
+   "feat": {
+    "hour": 2,
+    "killzone": 0,
+    "layers": 4,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 0,
+     "Levels": 10,
+     "Macro": -2,
+     "Momentum": 2,
+     "Patterns": 4,
+     "Regime": -6,
+     "SMC": 13,
+     "Trend": 12
+    },
+    "s1": 41,
+    "score": 41,
+    "stop_pct": 0.933
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 87.58928571428571,
+   "sym": "SNDKBUSDT",
+   "time": 1797216655.413174,
+   "tp": 85.16142857142859
+  },
   "UUSDT": {
    "entry": 1.0007,
    "feat": {
@@ -417,12 +445,13 @@
    "tp": 0.006959999999999999
   }
  ],
- "runs": 6,
- "sent_hour": 0,
+ "runs": 7,
+ "sent_hour": 1,
  "signals": {
   "EWYBUSDT": "SELL",
   "KORUBUSDT": "SELL",
-  "MSTRBUSDT": "SELL"
+  "MSTRBUSDT": "SELL",
+  "SNDKBUSDT": "SELL"
  },
  "stats": {
   "exp": 0,
