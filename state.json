@@ -1,5 +1,5 @@
 {
- "closed_hour": 1,
+ "closed_hour": 0,
  "history": [
   {
    "closed": 1797206724,
@@ -108,7 +108,7 @@
    "sym": "TENCENTBUSDT"
   }
  ],
- "last_status": 1797210949.693336,
+ "last_status": 1797214567.736775,
  "macro": {
   "epu_z": 0.586801494349619,
   "fng": 6,
@@ -412,8 +412,8 @@
    "tp": 45.71142857142858
   }
  ],
- "runs": 11,
- "sent_hour": 3,
+ "runs": 0,
+ "sent_hour": 0,
  "signals": {
   "EWYBUSDT": "SELL",
   "KORUBUSDT": "SELL",
