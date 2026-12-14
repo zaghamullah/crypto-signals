@@ -1,5 +1,5 @@
 {
- "closed_hour": 1,
+ "closed_hour": 2,
  "history": [
   {
    "closed": 1797206724,
@@ -346,6 +346,33 @@
    "side": "BUY",
    "stop_pct": 2.663,
    "sym": "UMAUSDT"
+  },
+  {
+   "closed": 1797258638,
+   "grade": "GOOD",
+   "hour": 6,
+   "killzone": 0,
+   "layers": 3,
+   "layers_avail": 5,
+   "mfe": 1.369,
+   "opened": 1797228064,
+   "parts": {
+    "Flow": 8,
+    "Levels": 13,
+    "Macro": -2,
+    "Momentum": 11,
+    "Patterns": 0,
+    "Regime": 0,
+    "SMC": -3,
+    "Trend": 12
+   },
+   "pnl": -2.522,
+   "result": "sl",
+   "s1": 41,
+   "score": 45,
+   "side": "SELL",
+   "stop_pct": 2.587,
+   "sym": "SNDKBUSDT"
   }
  ],
  "last_status": 1797255954.3240285,
@@ -579,34 +606,6 @@
    "time": 1797221145.5701232,
    "tp": 82.94678571428572
   },
-  "SNDKBUSDT": {
-   "entry": 85.49,
-   "feat": {
-    "hour": 6,
-    "killzone": 0,
-    "layers": 3,
-    "layers_avail": 5,
-    "parts": {
-     "Flow": 8,
-     "Levels": 13,
-     "Macro": -2,
-     "Momentum": 11,
-     "Patterns": 0,
-     "Regime": 0,
-     "SMC": -3,
-     "Trend": 12
-    },
-    "s1": 41,
-    "score": 45,
-    "stop_pct": 2.587
-   },
-   "grade": "GOOD",
-   "side": "SELL",
-   "sl": 87.70142857142856,
-   "sym": "SNDKBUSDT",
-   "time": 1797228064.4550123,
-   "tp": 81.06714285714285
-  },
   "UUSDT": {
    "entry": 1.0007,
    "feat": {
@@ -729,9 +728,15 @@
    "sym": "UMAUSDT",
    "t": 1797258332.9743373,
    "tp": 0.23592857142857146
+  },
+  {
+   "side": "SELL",
+   "sym": "SNDKBUSDT",
+   "t": 1797258638.5810044,
+   "tp": 81.06714285714285
   }
  ],
- "runs": 8,
+ "runs": 9,
  "sent_hour": 0,
  "signals": {},
  "stats": {
@@ -739,11 +744,11 @@
   "grades": {
    "GOOD": {
     "exp": 0,
-    "sl": 11,
+    "sl": 12,
     "tp": 2
    }
   },
-  "pnl": -13.3518,
+  "pnl": -15.8733,
   "sides": {
    "BUY": {
     "exp": 0,
@@ -752,11 +757,11 @@
    },
    "SELL": {
     "exp": 0,
-    "sl": 6,
+    "sl": 7,
     "tp": 1
    }
   },
-  "sl": 11,
+  "sl": 12,
   "tp": 2
  }
 }
