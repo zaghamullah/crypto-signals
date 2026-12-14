@@ -1,5 +1,5 @@
 {
- "closed_hour": 1,
+ "closed_hour": 2,
  "history": [
   {
    "closed": 1797206724,
@@ -132,6 +132,32 @@
    "side": "SELL",
    "stop_pct": 2.263,
    "sym": "BICOUSDT"
+  },
+  {
+   "closed": 1797216926,
+   "grade": "GOOD",
+   "hour": 15,
+   "killzone": 0,
+   "layers": 5,
+   "layers_avail": 5,
+   "mfe": 1.411,
+   "opened": 1797176527,
+   "parts": {
+    "Flow": 1,
+    "Levels": 10,
+    "Macro": -2,
+    "Momentum": 5,
+    "Patterns": 0,
+    "SMC": 0,
+    "Trend": 16
+   },
+   "pnl": -1.781,
+   "result": "sl",
+   "s1": 35,
+   "score": 40,
+   "side": "SELL",
+   "stop_pct": 1.814,
+   "sym": "ZRXUSDT"
   }
  ],
  "last_status": 1797214567.736775,
@@ -390,33 +416,6 @@
    "sym": "UUSDT",
    "time": 1797177657.9221623,
    "tp": 1.0013571428571428
-  },
-  "ZRXUSDT": {
-   "entry": 0.0638,
-   "feat": {
-    "hour": 15,
-    "killzone": 0,
-    "layers": 5,
-    "layers_avail": 5,
-    "parts": {
-     "Flow": 1,
-     "Levels": 10,
-     "Macro": -2,
-     "Momentum": 5,
-     "Patterns": 0,
-     "SMC": 0,
-     "Trend": 16
-    },
-    "s1": 35,
-    "score": 40,
-    "stop_pct": 1.814
-   },
-   "grade": "GOOD",
-   "side": "SELL",
-   "sl": 0.06495714285714284,
-   "sym": "ZRXUSDT",
-   "time": 1797176527.0428886,
-   "tp": 0.061485714285714296
   }
  },
  "post": [
@@ -443,9 +442,15 @@
    "sym": "BICOUSDT",
    "t": 1797215435.8918898,
    "tp": 0.006959999999999999
+  },
+  {
+   "side": "SELL",
+   "sym": "ZRXUSDT",
+   "t": 1797216926.6617374,
+   "tp": 0.061485714285714296
   }
  ],
- "runs": 7,
+ "runs": 8,
  "sent_hour": 1,
  "signals": {
   "EWYBUSDT": "SELL",
@@ -458,11 +463,11 @@
   "grades": {
    "GOOD": {
     "exp": 0,
-    "sl": 4,
+    "sl": 5,
     "tp": 1
    }
   },
-  "pnl": -0.6235,
+  "pnl": -2.4049,
   "sides": {
    "BUY": {
     "exp": 0,
@@ -471,11 +476,11 @@
    },
    "SELL": {
     "exp": 0,
-    "sl": 2,
+    "sl": 3,
     "tp": 0
    }
   },
-  "sl": 4,
+  "sl": 5,
   "tp": 1
  }
 }
