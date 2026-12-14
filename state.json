@@ -1,5 +1,5 @@
 {
- "closed_hour": 1,
+ "closed_hour": 0,
  "history": [
   {
    "closed": 1797206724,
@@ -214,7 +214,7 @@
    "sym": "SNDKBUSDT"
   }
  ],
- "last_status": 1797225651.7370694,
+ "last_status": 1797229536.8135064,
  "macro": {
   "epu_z": 0.586801494349619,
   "fng": 6,
@@ -594,8 +594,8 @@
    "tp": 0.08962857142857142
   }
  ],
- "runs": 12,
- "sent_hour": 2,
+ "runs": 0,
+ "sent_hour": 0,
  "signals": {
   "ETCUSDT": "BUY",
   "GOOGLBUSDT": "SELL",
