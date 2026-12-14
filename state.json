@@ -1,5 +1,5 @@
 {
- "closed_hour": 0,
+ "closed_hour": 1,
  "history": [
   {
    "closed": 1797206724,
@@ -265,6 +265,33 @@
    "side": "SELL",
    "stop_pct": 0.551,
    "sym": "PYPLBUSDT"
+  },
+  {
+   "closed": 1797237625,
+   "grade": "GOOD",
+   "hour": 3,
+   "killzone": 0,
+   "layers": 3,
+   "layers_avail": 5,
+   "mfe": 0.0,
+   "opened": 1797217844,
+   "parts": {
+    "Flow": 0,
+    "Levels": 0,
+    "Macro": 2,
+    "Momentum": 2,
+    "Patterns": 0,
+    "Regime": 1,
+    "SMC": 10,
+    "Trend": 20
+   },
+   "pnl": -3.629,
+   "result": "sl",
+   "s1": 32,
+   "score": 41,
+   "side": "BUY",
+   "stop_pct": 3.629,
+   "sym": "ETCUSDT"
   }
  ],
  "last_status": 1797237054.150744,
@@ -301,34 +328,6 @@
    "sym": "AAVEUSDT",
    "time": 1797185137.8426332,
    "tp": 94.0
-  },
-  "ETCUSDT": {
-   "entry": 4.96,
-   "feat": {
-    "hour": 3,
-    "killzone": 0,
-    "layers": 3,
-    "layers_avail": 5,
-    "parts": {
-     "Flow": 0,
-     "Levels": 0,
-     "Macro": 2,
-     "Momentum": 2,
-     "Patterns": 0,
-     "Regime": 1,
-     "SMC": 10,
-     "Trend": 20
-    },
-    "s1": 32,
-    "score": 41,
-    "stop_pct": 3.629
-   },
-   "grade": "GOOD",
-   "side": "BUY",
-   "sl": 4.779999999999999,
-   "sym": "ETCUSDT",
-   "time": 1797217844.5858343,
-   "tp": 5.32
   },
   "EWYBUSDT": {
    "entry": 141.89,
@@ -602,9 +601,15 @@
    "sym": "PYPLBUSDT",
    "t": 1797235832.5218782,
    "tp": 55.006785714285705
+  },
+  {
+   "side": "BUY",
+   "sym": "ETCUSDT",
+   "t": 1797237625.7390966,
+   "tp": 5.32
   }
  ],
- "runs": 1,
+ "runs": 2,
  "sent_hour": 0,
  "signals": {},
  "stats": {
@@ -612,15 +617,15 @@
   "grades": {
    "GOOD": {
     "exp": 0,
-    "sl": 8,
+    "sl": 9,
     "tp": 2
    }
   },
-  "pnl": -3.6755,
+  "pnl": -7.3045,
   "sides": {
    "BUY": {
     "exp": 0,
-    "sl": 2,
+    "sl": 3,
     "tp": 1
    },
    "SELL": {
@@ -629,7 +634,7 @@
     "tp": 1
    }
   },
-  "sl": 8,
+  "sl": 9,
   "tp": 2
  }
 }
