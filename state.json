@@ -1,5 +1,5 @@
 {
- "closed_hour": 2,
+ "closed_hour": 0,
  "history": [
   {
    "closed": 1797206724,
@@ -160,7 +160,7 @@
    "sym": "ZRXUSDT"
   }
  ],
- "last_status": 1797214567.736775,
+ "last_status": 1797218447.2731524,
  "macro": {
   "epu_z": 0.586801494349619,
   "fng": 6,
@@ -478,8 +478,8 @@
    "tp": 0.061485714285714296
   }
  ],
- "runs": 12,
- "sent_hour": 2,
+ "runs": 0,
+ "sent_hour": 0,
  "signals": {
   "ETCUSDT": "BUY"
  },
