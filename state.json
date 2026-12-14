@@ -1,5 +1,5 @@
 {
- "closed_hour": 0,
+ "closed_hour": 1,
  "history": [
   {
    "closed": 1797206724,
@@ -508,6 +508,33 @@
    "side": "BUY",
    "stop_pct": 2.764,
    "sym": "ENAUSDT"
+  },
+  {
+   "closed": 1797269722,
+   "grade": "GOOD",
+   "hour": 9,
+   "killzone": 1,
+   "layers": 4,
+   "layers_avail": 5,
+   "mfe": 5.853,
+   "opened": 1797238876,
+   "parts": {
+    "Flow": 3,
+    "Levels": 5,
+    "Macro": 2,
+    "Momentum": 2,
+    "Patterns": 4,
+    "Regime": 1,
+    "SMC": 7,
+    "Trend": 12
+   },
+   "pnl": 5.803,
+   "result": "tp",
+   "s1": 30,
+   "score": 47,
+   "side": "BUY",
+   "stop_pct": 2.901,
+   "sym": "ALLOUSDT"
   }
  ],
  "last_status": 1797267052.5252235,
@@ -517,34 +544,6 @@
   "t": 1797264047.6966474
  },
  "open": {
-  "ALLOUSDT": {
-   "entry": 0.1418,
-   "feat": {
-    "hour": 9,
-    "killzone": 1,
-    "layers": 4,
-    "layers_avail": 5,
-    "parts": {
-     "Flow": 3,
-     "Levels": 5,
-     "Macro": 2,
-     "Momentum": 2,
-     "Patterns": 4,
-     "Regime": 1,
-     "SMC": 7,
-     "Trend": 12
-    },
-    "s1": 30,
-    "score": 47,
-    "stop_pct": 2.901
-   },
-   "grade": "GOOD",
-   "side": "BUY",
-   "sl": 0.1376857142857143,
-   "sym": "ALLOUSDT",
-   "time": 1797238876.37342,
-   "tp": 0.15002857142857146
-  },
   "APTUSDT": {
    "entry": 0.3326,
    "feat": {
@@ -939,7 +938,7 @@
    "tp": 0.10922142857142857
   }
  ],
- "runs": 8,
+ "runs": 9,
  "sent_hour": 2,
  "signals": {
   "BCHUSDT": "SELL",
@@ -954,16 +953,16 @@
    "GOOD": {
     "exp": 0,
     "sl": 17,
-    "tp": 2
+    "tp": 3
    }
   },
-  "pnl": -27.366,
+  "pnl": -21.5631,
   "post_n": 3,
   "sides": {
    "BUY": {
     "exp": 0,
     "sl": 7,
-    "tp": 1
+    "tp": 2
    },
    "SELL": {
     "exp": 0,
@@ -972,6 +971,6 @@
    }
   },
   "sl": 17,
-  "tp": 2
+  "tp": 3
  }
 }
