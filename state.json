@@ -160,7 +160,7 @@
    "sym": "ZRXUSDT"
   }
  ],
- "last_status": 1797218447.2731524,
+ "last_status": 1797222051.2814705,
  "macro": {
   "epu_z": 0.586801494349619,
   "fng": 6,
@@ -506,8 +506,8 @@
    "tp": 0.061485714285714296
   }
  ],
- "runs": 11,
- "sent_hour": 1,
+ "runs": 0,
+ "sent_hour": 0,
  "signals": {
   "ETCUSDT": "BUY",
   "NBISBUSDT": "SELL"
