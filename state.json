@@ -118,6 +118,34 @@
    "time": 1797192059.9872587,
    "tp": 0.027635714285714288
   },
+  "KORUBUSDT": {
+   "entry": 6.65,
+   "feat": {
+    "hour": 0,
+    "killzone": 0,
+    "layers": 5,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 7,
+     "Levels": 10,
+     "Macro": -2,
+     "Momentum": 2,
+     "Patterns": 0,
+     "Regime": 0,
+     "SMC": 3,
+     "Trend": 12
+    },
+    "s1": 31,
+    "score": 42,
+    "stop_pct": 2.546
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 6.819285714285715,
+   "sym": "KORUBUSDT",
+   "time": 1797206476.3633473,
+   "tp": 6.311428571428572
+  },
   "MUBARAKUSDT": {
    "entry": 0.02697,
    "feat": {
@@ -282,10 +310,10 @@
    "tp": 0.061485714285714296
   }
  },
- "runs": 8,
- "sent_hour": 0,
+ "runs": 9,
+ "sent_hour": 1,
  "signals": {
-  "KAIAUSDT": "BUY"
+  "KORUBUSDT": "SELL"
  },
  "stats": {
   "exp": 0,
