@@ -1,5 +1,34 @@
 {
- "closed_hour": 0,
+ "closed_hour": 1,
+ "history": [
+  {
+   "closed": 1797206724,
+   "grade": "GOOD",
+   "hour": 20,
+   "killzone": 0,
+   "layers": 4,
+   "layers_avail": 5,
+   "mfe": 9.375,
+   "opened": 1797192059,
+   "parts": {
+    "Flow": 7,
+    "Levels": 0,
+    "Macro": 2,
+    "Momentum": 2,
+    "Patterns": 0,
+    "Regime": 1,
+    "SMC": 3,
+    "Trend": 20
+   },
+   "pnl": 7.952,
+   "result": "tp",
+   "s1": 29,
+   "score": 43,
+   "side": "BUY",
+   "stop_pct": 3.976,
+   "sym": "KAIAUSDT"
+  }
+ ],
  "last_status": 1797203447.5792894,
  "macro": {
   "epu_z": 0.586801494349619,
@@ -89,34 +118,6 @@
    "sym": "BICOUSDT",
    "time": 1797176527.0429578,
    "tp": 0.006959999999999999
-  },
-  "KAIAUSDT": {
-   "entry": 0.0256,
-   "feat": {
-    "hour": 20,
-    "killzone": 0,
-    "layers": 4,
-    "layers_avail": 5,
-    "parts": {
-     "Flow": 7,
-     "Levels": 0,
-     "Macro": 2,
-     "Momentum": 2,
-     "Patterns": 0,
-     "Regime": 1,
-     "SMC": 3,
-     "Trend": 20
-    },
-    "s1": 29,
-    "score": 43,
-    "stop_pct": 3.976
-   },
-   "grade": "GOOD",
-   "side": "BUY",
-   "sl": 0.024582142857142858,
-   "sym": "KAIAUSDT",
-   "time": 1797192059.9872587,
-   "tp": 0.027635714285714288
   },
   "KORUBUSDT": {
    "entry": 6.65,
@@ -310,16 +311,29 @@
    "tp": 0.061485714285714296
   }
  },
- "runs": 9,
+ "runs": 10,
  "sent_hour": 1,
  "signals": {
   "KORUBUSDT": "SELL"
  },
  "stats": {
   "exp": 0,
-  "grades": {},
-  "pnl": 0.0,
+  "grades": {
+   "GOOD": {
+    "exp": 0,
+    "sl": 0,
+    "tp": 1
+   }
+  },
+  "pnl": 7.952,
+  "sides": {
+   "BUY": {
+    "exp": 0,
+    "sl": 0,
+    "tp": 1
+   }
+  },
   "sl": 0,
-  "tp": 0
+  "tp": 1
  }
 }
