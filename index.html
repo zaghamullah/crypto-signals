@@ -70,7 +70,7 @@ ul{margin:4px 0;padding-left:18px}li{margin:2px 0}
 <div id="sh" hidden><main id="shm"></main></div>
 <script>
 const REPO="zaghamullah/crypto-signals",BR="data";
-const URLS=[`https://raw.githubusercontent.com/${REPO}/${BR}/dashboard.json`];
+const URLS=[`https://raw.githubusercontent.com/${REPO}/${BR}/dashboard.json`,`https://raw.githubusercontent.com/${REPO}/main/dashboard.json`];
 let D,tab="sig",tf="1h",cur=null;
 const $=q=>document.querySelector(q);
 const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -80,16 +80,19 @@ const ago=t=>{const m=Math.round((Date.now()/1e3-t)/60);return m<1?"just now":m<
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 
 async function load(){
+  const errs=[];
   for(const u of URLS){
-    try{const r=await fetch(u+"?t="+Date.now());if(r.ok){D=await r.json();render();return}}catch(x){}
+    try{const r=await fetch(u+"?t="+Date.now());if(r.ok){D=await r.json();render();return}errs.push(u+" → HTTP "+r.status)}catch(x){errs.push(u+" → "+x)}
   }
-  $("#app").innerHTML='<p class="empty">No data yet. Run the workflow once from the GitHub Actions tab, then reload this page.</p>';
+  $("#app").innerHTML='<p class="empty">No data yet. The bot has not published dashboard.json, or it could not be read.<br><br>Tried:<br>'+errs.map(x=>"• "+e(x)).join("<br>")+'<br><br>HTTP 404 means the file is not on that branch yet: check the latest Actions run for a red step.</p>';
 }
 
 function fng(v){return v<=25?"Extreme fear":v<=45?"Fear":v<=55?"Neutral":v<=75?"Greed":"Extreme greed"}
 function render(){
   $("#upd").textContent=`Updated ${ago(D.t)} · ${D.interval} setups on closed candles`;
   const m=D.macro||{},ch=[];
+  if(D.mode&&D.mode.cautious)ch.push(`Cautious mode: only GREAT signals (last ${D.mode.n} trades: ${D.mode.wins} won)`);
+  if(D.blocked)ch.push(`Portfolio limit held back ${D.blocked}`);
   if(m.fng!=null)ch.push(`Fear &amp; Greed ${m.fng} (${fng(m.fng)})`);
   if(m.epu_z!=null)ch.push(`Policy uncertainty ${m.epu_z>=1.5?"high":m.epu_z<=-1?"low":"normal"} (z ${m.epu_z.toFixed(1)})`);
   $("#chips").innerHTML=ch.map(x=>`<span class="chip">${x}</span>`).join("");
