@@ -789,6 +789,34 @@
    "time": 1797266754.8842611,
    "tp": 175.44285714285715
   },
+  "BNBUSDT": {
+   "entry": 429.07,
+   "feat": {
+    "hour": 5,
+    "killzone": 0,
+    "layers": 5,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 8,
+     "Levels": 5,
+     "Macro": -2,
+     "Momentum": -4,
+     "Patterns": 4,
+     "Regime": 3,
+     "SMC": 0,
+     "Trend": 16
+    },
+    "s1": 29,
+    "score": 40,
+    "stop_pct": 3.2
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 442.7992857142857,
+   "sym": "BNBUSDT",
+   "time": 1797312048.7717276,
+   "tp": 401.6114285714285
+  },
   "CRCLBUSDT": {
    "entry": 44.59,
    "feat": {
@@ -945,9 +973,11 @@
    "tp": 0.10922142857142857
   }
  ],
- "runs": 9,
- "sent_hour": 0,
- "signals": {},
+ "runs": 10,
+ "sent_hour": 1,
+ "signals": {
+  "BNBUSDT": "SELL"
+ },
  "stats": {
   "exp": 0,
   "fake": 8,
