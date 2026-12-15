@@ -945,11 +945,9 @@
    "tp": 0.10922142857142857
   }
  ],
- "runs": 6,
+ "runs": 7,
  "sent_hour": 0,
- "signals": {
-  "TRXUSDT": "BUY"
- },
+ "signals": {},
  "stats": {
   "exp": 0,
   "fake": 8,
