@@ -23,6 +23,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4          # data branch: keeps bot commits away from the website branch
+        with:
+          ref: data
+          path: data
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -31,17 +35,16 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           SEND_STATUS: ${{ github.event.inputs.status }}
+          DATA_DIR: data
+          TELEGRAM_STATUS_CHAT_ID: ${{ secrets.TELEGRAM_STATUS_CHAT_ID }}
         run: python signal_once.py
-      - name: Save state
+      - name: Save data
         if: always()
+        working-directory: data
         run: |
           git config user.name "signal-bot"
           git config user.email "signal-bot@users.noreply.github.com"
           git add state.json dashboard.json || true
           git diff --cached --quiet && exit 0
-          git commit -m "update state"
-          for i in 1 2 3 4 5; do
-            git pull --rebase -X theirs origin main && git push && exit 0
-            sleep 4
-          done
-          exit 1
+          git commit --amend -m "data"
+          git push --force origin HEAD:data
