@@ -1,5 +1,5 @@
 {
- "closed_hour": 2,
+ "closed_hour": 0,
  "history": [
   {
    "closed": 1797206724,
@@ -780,7 +780,7 @@
    "sym": "CRCLBUSDT"
   }
  ],
- "last_status": 1797312665.3465035,
+ "last_status": 1797316267.8253431,
  "macro": {
   "epu_z": 0.4726684844006878,
   "fng": 5,
@@ -1005,8 +1005,8 @@
    "tp": 0.2834678571428572
   }
  ],
- "runs": 12,
- "sent_hour": 1,
+ "runs": 0,
+ "sent_hour": 0,
  "signals": {
   "ASTERUSDT": "SELL"
  },
