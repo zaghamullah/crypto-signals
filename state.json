@@ -927,6 +927,62 @@
    "time": 1797282062.1425269,
    "tp": 115.27000000000001
   },
+  "SOXLBUSDT": {
+   "entry": 31.74,
+   "feat": {
+    "hour": 8,
+    "killzone": 1,
+    "layers": 4,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 0,
+     "Levels": 0,
+     "Macro": -2,
+     "Momentum": -1,
+     "Patterns": 0,
+     "Regime": 9,
+     "SMC": 11,
+     "Trend": 16
+    },
+    "s1": 26,
+    "score": 44,
+    "stop_pct": 3.97
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 33.0,
+   "sym": "SOXLBUSDT",
+   "time": 1797322248.335757,
+   "tp": 29.22
+  },
+  "SOXSBUSDT": {
+   "entry": 51.81,
+   "feat": {
+    "hour": 8,
+    "killzone": 1,
+    "layers": 4,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 0,
+     "Levels": 0,
+     "Macro": 2,
+     "Momentum": -1,
+     "Patterns": 0,
+     "Regime": 1,
+     "SMC": 11,
+     "Trend": 20
+    },
+    "s1": 30,
+    "score": 44,
+    "stop_pct": 3.906
+   },
+   "grade": "GOOD",
+   "side": "BUY",
+   "sl": 49.78607142857143,
+   "sym": "SOXSBUSDT",
+   "time": 1797322248.33567,
+   "tp": 55.85785714285714
+  },
   "UUSDT": {
    "entry": 1.0007,
    "feat": {
@@ -1005,9 +1061,12 @@
    "tp": 0.2834678571428572
   }
  ],
- "runs": 6,
- "sent_hour": 0,
- "signals": {},
+ "runs": 7,
+ "sent_hour": 2,
+ "signals": {
+  "SOXLBUSDT": "SELL",
+  "SOXSBUSDT": "BUY"
+ },
  "stats": {
   "exp": 0,
   "fake": 8,
