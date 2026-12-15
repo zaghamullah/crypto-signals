@@ -780,7 +780,7 @@
    "sym": "CRCLBUSDT"
   }
  ],
- "last_status": 1797320135.7940688,
+ "last_status": 1797323738.952107,
  "macro": {
   "epu_z": 0.4726684844006878,
   "fng": 5,
@@ -1061,8 +1061,8 @@
    "tp": 0.2834678571428572
   }
  ],
- "runs": 11,
- "sent_hour": 2,
+ "runs": 0,
+ "sent_hour": 0,
  "signals": {
   "SOXLBUSDT": "SELL",
   "SOXSBUSDT": "BUY"
