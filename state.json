@@ -846,6 +846,34 @@
    "time": 1797282062.1425269,
    "tp": 115.27000000000001
   },
+  "TRXUSDT": {
+   "entry": 0.2795,
+   "feat": {
+    "hour": 3,
+    "killzone": 0,
+    "layers": 3,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 11,
+     "Levels": 10,
+     "Macro": 2,
+     "Momentum": -7,
+     "Patterns": 4,
+     "Regime": 1,
+     "SMC": 4,
+     "Trend": 16
+    },
+    "s1": 35,
+    "score": 47,
+    "stop_pct": 0.71
+   },
+   "grade": "GOOD",
+   "side": "BUY",
+   "sl": 0.27751607142857143,
+   "sym": "TRXUSDT",
+   "time": 1797303661.637768,
+   "tp": 0.2834678571428572
+  },
   "UUSDT": {
    "entry": 1.0007,
    "feat": {
@@ -918,9 +946,11 @@
    "tp": 0.10922142857142857
   }
  ],
- "runs": 7,
- "sent_hour": 0,
- "signals": {},
+ "runs": 8,
+ "sent_hour": 1,
+ "signals": {
+  "TRXUSDT": "BUY"
+ },
  "stats": {
   "exp": 0,
   "fake": 8,
