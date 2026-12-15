@@ -1,5 +1,5 @@
 {
- "closed_hour": 1,
+ "closed_hour": 2,
  "history": [
   {
    "closed": 1797206724,
@@ -697,6 +697,33 @@
    "side": "SELL",
    "stop_pct": 2.609,
    "sym": "ASTERUSDT"
+  },
+  {
+   "closed": 1797303920,
+   "grade": "GOOD",
+   "hour": 16,
+   "killzone": 0,
+   "layers": 4,
+   "layers_avail": 5,
+   "mfe": 5.02,
+   "opened": 1797264069,
+   "parts": {
+    "Flow": 8,
+    "Levels": 5,
+    "Macro": -2,
+    "Momentum": 5,
+    "Patterns": 0,
+    "Regime": 6,
+    "SMC": 6,
+    "Trend": 12
+   },
+   "pnl": 5.28,
+   "result": "tp",
+   "s1": 36,
+   "score": 48,
+   "side": "SELL",
+   "stop_pct": 2.508,
+   "sym": "GRAMUSDT"
   }
  ],
  "last_status": 1797301248.15416,
@@ -789,34 +816,6 @@
    "sym": "CRCLBUSDT",
    "time": 1797265252.2112465,
    "tp": 42.09892857142859
-  },
-  "GRAMUSDT": {
-   "entry": 0.757,
-   "feat": {
-    "hour": 16,
-    "killzone": 0,
-    "layers": 4,
-    "layers_avail": 5,
-    "parts": {
-     "Flow": 8,
-     "Levels": 5,
-     "Macro": -2,
-     "Momentum": 5,
-     "Patterns": 0,
-     "Regime": 6,
-     "SMC": 6,
-     "Trend": 12
-    },
-    "s1": 36,
-    "score": 48,
-    "stop_pct": 2.508
-   },
-   "grade": "GOOD",
-   "side": "SELL",
-   "sl": 0.7759821428571428,
-   "sym": "GRAMUSDT",
-   "time": 1797264069.7717228,
-   "tp": 0.7190357142857143
   },
   "NVDABUSDT": {
    "entry": 123.82,
@@ -946,7 +945,7 @@
    "tp": 0.10922142857142857
   }
  ],
- "runs": 8,
+ "runs": 9,
  "sent_hour": 1,
  "signals": {
   "TRXUSDT": "BUY"
@@ -958,10 +957,10 @@
    "GOOD": {
     "exp": 0,
     "sl": 17,
-    "tp": 9
+    "tp": 10
    }
   },
-  "pnl": 6.1618,
+  "pnl": 11.4417,
   "post_n": 10,
   "sides": {
    "BUY": {
@@ -972,10 +971,10 @@
    "SELL": {
     "exp": 0,
     "sl": 10,
-    "tp": 7
+    "tp": 8
    }
   },
   "sl": 17,
-  "tp": 9
+  "tp": 10
  }
 }
