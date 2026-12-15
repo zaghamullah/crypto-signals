@@ -1,5 +1,5 @@
 {
- "closed_hour": 0,
+ "closed_hour": 1,
  "history": [
   {
    "closed": 1797206724,
@@ -724,6 +724,33 @@
    "side": "SELL",
    "stop_pct": 2.508,
    "sym": "GRAMUSDT"
+  },
+  {
+   "closed": 1797312921,
+   "grade": "GOOD",
+   "hour": 3,
+   "killzone": 0,
+   "layers": 3,
+   "layers_avail": 5,
+   "mfe": 0.036,
+   "opened": 1797303661,
+   "parts": {
+    "Flow": 11,
+    "Levels": 10,
+    "Macro": 2,
+    "Momentum": -7,
+    "Patterns": 4,
+    "Regime": 1,
+    "SMC": 4,
+    "Trend": 16
+   },
+   "pnl": -0.71,
+   "result": "sl",
+   "s1": 35,
+   "score": 47,
+   "side": "BUY",
+   "stop_pct": 0.71,
+   "sym": "TRXUSDT"
   }
  ],
  "last_status": 1797312665.3465035,
@@ -873,34 +900,6 @@
    "time": 1797282062.1425269,
    "tp": 115.27000000000001
   },
-  "TRXUSDT": {
-   "entry": 0.2795,
-   "feat": {
-    "hour": 3,
-    "killzone": 0,
-    "layers": 3,
-    "layers_avail": 5,
-    "parts": {
-     "Flow": 11,
-     "Levels": 10,
-     "Macro": 2,
-     "Momentum": -7,
-     "Patterns": 4,
-     "Regime": 1,
-     "SMC": 4,
-     "Trend": 16
-    },
-    "s1": 35,
-    "score": 47,
-    "stop_pct": 0.71
-   },
-   "grade": "GOOD",
-   "side": "BUY",
-   "sl": 0.27751607142857143,
-   "sym": "TRXUSDT",
-   "time": 1797303661.637768,
-   "tp": 0.2834678571428572
-  },
   "UUSDT": {
    "entry": 1.0007,
    "feat": {
@@ -971,9 +970,15 @@
    "sym": "ENAUSDT",
    "t": 1797267035.2415776,
    "tp": 0.10922142857142857
+  },
+  {
+   "side": "BUY",
+   "sym": "TRXUSDT",
+   "t": 1797312921.3957102,
+   "tp": 0.2834678571428572
   }
  ],
- "runs": 0,
+ "runs": 1,
  "sent_hour": 0,
  "signals": {
   "BNBUSDT": "SELL"
@@ -984,16 +989,16 @@
   "grades": {
    "GOOD": {
     "exp": 0,
-    "sl": 17,
+    "sl": 18,
     "tp": 10
    }
   },
-  "pnl": 11.4417,
+  "pnl": 10.7319,
   "post_n": 10,
   "sides": {
    "BUY": {
     "exp": 0,
-    "sl": 7,
+    "sl": 8,
     "tp": 2
    },
    "SELL": {
@@ -1002,7 +1007,7 @@
     "tp": 8
    }
   },
-  "sl": 17,
+  "sl": 18,
   "tp": 10
  }
 }
