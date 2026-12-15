@@ -23,13 +23,18 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4          # data branch: keeps bot commits away from the website branch
-        with:
-          ref: data
-          path: data
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Load data branch
+        run: |
+          mkdir -p data
+          if git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
+            git fetch --depth=1 origin data
+            git archive FETCH_HEAD | tar -x -C data
+          elif [ -f state.json ]; then
+            cp state.json data/state.json      # first run: carry over the existing record from main
+          fi
       - name: Check signals
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
@@ -40,11 +45,15 @@ jobs:
         run: python signal_once.py
       - name: Save data
         if: always()
-        working-directory: data
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          cd data
+          [ -f state.json ] || exit 0
+          rm -rf .git
+          git init -q -b data
           git config user.name "signal-bot"
           git config user.email "signal-bot@users.noreply.github.com"
-          git add state.json dashboard.json || true
-          git diff --cached --quiet && exit 0
-          git commit --amend -m "data"
-          git push --force origin HEAD:data
+          git add state.json dashboard.json 2>/dev/null || git add state.json
+          git commit -q -m "data"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" data
