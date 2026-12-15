@@ -726,7 +726,7 @@
    "sym": "GRAMUSDT"
   }
  ],
- "last_status": 1797309045.826675,
+ "last_status": 1797312665.3465035,
  "macro": {
   "epu_z": 0.4726684844006878,
   "fng": 5,
@@ -973,8 +973,8 @@
    "tp": 0.10922142857142857
   }
  ],
- "runs": 11,
- "sent_hour": 1,
+ "runs": 0,
+ "sent_hour": 0,
  "signals": {
   "BNBUSDT": "SELL"
  },
