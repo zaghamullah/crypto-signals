@@ -1,5 +1,5 @@
 {
- "closed_hour": 2,
+ "closed_hour": 0,
  "history": [
   {
    "closed": 1797206724,
@@ -726,7 +726,7 @@
    "sym": "GRAMUSDT"
   }
  ],
- "last_status": 1797301248.15416,
+ "last_status": 1797305138.2322736,
  "macro": {
   "epu_z": 0.4726684844006878,
   "fng": 5,
@@ -945,8 +945,8 @@
    "tp": 0.10922142857142857
   }
  ],
- "runs": 12,
- "sent_hour": 1,
+ "runs": 0,
+ "sent_hour": 0,
  "signals": {
   "TRXUSDT": "BUY"
  },
