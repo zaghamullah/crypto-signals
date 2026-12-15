@@ -34,6 +34,7 @@ button{cursor:pointer;font-weight:600}button.go{background:var(--ink);color:var(
 .g div{border:1px solid var(--ln);border-radius:8px;padding:7px 9px;font-size:12px;color:var(--mut)}.g b{display:block;color:var(--ink);font-size:14px}
 canvas{width:100%;height:250px;background:var(--pn);border:1px solid var(--ln);border-radius:8px;display:block;margin-top:8px}
 label{display:block;margin:4px 0;font-size:14px}
+.row{display:flex;justify-content:space-between;width:100%;text-align:left;margin:5px 0}
 </style>
 </head>
 <body>
@@ -50,17 +51,57 @@ label{display:block;margin:4px 0;font-size:14px}
   <div class="q" style="margin-top:6px"><label>Account $ <input type="number" id="acct"></label><label>Risk % <input type="number" id="risk" step="0.1"></label></div>
   <p class="note">Saved on this phone only.</p></details>
 </div>
+<div class="bx"><b>Scanner</b>
+ <div class="q" style="margin-top:6px"><input id="wl" type="text" aria-label="Watchlist"></div>
+ <div class="q" style="margin-top:6px"><button id="sw">Scan watchlist</button><button id="st">Scan top 30 by volume</button></div>
+ <div id="scan" style="margin-top:8px"></div></div>
 <div id="out"></div>
 </main>
 <script>
 const $=q=>document.querySelector(q),f=p=>p>=1000?p.toLocaleString("en",{maximumFractionDigits:2}):p>=1?p.toFixed(4):p>=.01?p.toFixed(5):p.toFixed(8);
 const pc=(a,b)=>(a-b)/b*100,sg=n=>(n>0?"+":"")+n.toFixed(2)+"%";
-const T={good:45,great:65},MAXP=44;
-let cfg={fut:true,cg:true,dl:true,acct:1000,risk:1};
+const T={good:45,great:65},MAXP=72;
+let cfg={fut:true,cg:true,dl:true,acct:1000,risk:1,wl:"BTCUSDT,ETHUSDT,SOLUSDT,BNBUSDT,XRPUSDT,DOGEUSDT"};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem("jt")||"{}"))}catch(e){}
-const save=()=>{["fut","cg","dl"].forEach(k=>cfg[k]=$("#"+k).checked);cfg.acct=+$("#acct").value||1000;cfg.risk=+$("#risk").value||1;try{localStorage.setItem("jt",JSON.stringify(cfg))}catch(e){}};
-["fut","cg","dl"].forEach(k=>$("#"+k).checked=cfg[k]);$("#acct").value=cfg.acct;$("#risk").value=cfg.risk;
-async function J(u){const r=await fetch(u);if(!r.ok)throw 0;return r.json()}
+const save=()=>{["fut","cg","dl"].forEach(k=>cfg[k]=$("#"+k).checked);cfg.acct=+$("#acct").value||1000;cfg.wl=$("#wl").value.toUpperCase();cfg.risk=+$("#risk").value||1;try{localStorage.setItem("jt",JSON.stringify(cfg))}catch(e){}};
+["fut","cg","dl"].forEach(k=>$("#"+k).checked=cfg[k]);$("#acct").value=cfg.acct;$("#wl").value=cfg.wl;$("#risk").value=cfg.risk;
+async function J(u){const r=await fetch(u);if(!r.ok)throw "HTTP "+r.status;return r.json()}
+const why={};
+async function get(n,urls){delete why[n];for(const u of urls){try{return await J(u)}catch(e){why[n]=String(e.message||e)}}return null}
+async function B(p){for(const h of ["https://data-api.binance.vision","https://api.binance.com"]){try{return await J(h+p)}catch(e){}}return null}
+async function futures(sym){const o={},P="https://fapi.binance.com";
+ const p=await get("Futures",[`${P}/fapi/v1/premiumIndex?symbol=${sym}`]);
+ if(p){o.src="Binance";o.fr=+p.lastFundingRate*100;
+  const oi=await get("x",[`${P}/futures/data/openInterestHist?symbol=${sym}&period=1h&limit=7`]);if(oi&&oi.length>1)o.oi=(oi[oi.length-1].sumOpenInterest/oi[0].sumOpenInterest-1)*100;
+  const ls=await get("x",[`${P}/futures/data/globalLongShortAccountRatio?symbol=${sym}&period=1h&limit=1`]);if(ls&&ls[0])o.ls=+ls[0].longShortRatio;return o}
+ const Y="https://api.bybit.com/v5/market",t=await get("Futures",[`${Y}/tickers?category=linear&symbol=${sym}`]);
+ if(t&&t.result&&t.result.list&&t.result.list[0]){o.src="Bybit";o.fr=+t.result.list[0].fundingRate*100;
+  const oi=await get("x",[`${Y}/open-interest?category=linear&symbol=${sym}&intervalTime=1h&limit=7`]);const a=oi&&oi.result&&oi.result.list;if(a&&a.length>1)o.oi=(+a[0].openInterest/+a[a.length-1].openInterest-1)*100;
+  const ls=await get("x",[`${Y}/account-ratio?category=linear&symbol=${sym}&period=1h&limit=1`]);const b=ls&&ls.result&&ls.result.list&&ls.result.list[0];if(b)o.ls=+b.buyRatio/+b.sellRatio;return o}
+ return null}
+function piv(h,l,i,L=3,R=3,span=120){const ph=[],pl=[];for(let j=Math.max(L,i-span);j<=i-R;j++){let a=1,b=1;for(let k=1;k<=L;k++){if(h[j]<=h[j-k])a=0;if(l[j]>=l[j-k])b=0}for(let k=1;k<=R;k++){if(h[j]<h[j+k])a=0;if(l[j]>l[j+k])b=0}if(a)ph.push([j,h[j]]);if(b)pl.push([j,l[j]])}return[ph,pl]}
+function pat(i,S){const{o,h,l,c}=S,t=[];let p=0;const o0=o[i-2],c0=c[i-2],o1=o[i-1],c1=c[i-1],o2=o[i],c2=c[i],b0=Math.abs(c0-o0),b1=Math.abs(c1-o1),b2=Math.abs(c2-o2);
+ if(c1<o1&&c2>o2&&o2<=c1&&c2>=o1&&b2>b1&&b1>0){p+=4;t.push("Bullish engulfing")}else if(c1>o1&&c2<o2&&o2>=c1&&c2<=o1&&b2>b1&&b1>0){p-=4;t.push("Bearish engulfing")}
+ const lw=Math.min(o2,c2)-l[i],uw=h[i]-Math.max(o2,c2);
+ if(b2>0){if(lw>=2*b2&&uw<=.5*b2&&c[i-5]>c[i-1]){p+=3;t.push("Hammer after decline")}else if(uw>=2*b2&&lw<=.5*b2&&c[i-5]<c[i-1]){p-=3;t.push("Shooting star after rally")}}
+ const big=b0>=.5*(h[i-2]-l[i-2])&&b0>0;
+ if(big&&c0<o0&&b1<=.5*b0&&c2>o2&&c2>(o0+c0)/2){p+=4;t.push("Morning star")}else if(big&&c0>o0&&b1<=.5*b0&&c2<o2&&c2<(o0+c0)/2){p-=4;t.push("Evening star")}
+ return{p:Math.max(-8,Math.min(8,p)),t}}
+function smc(i,S){const{o,h,l,c}=S,a=S.atr[i],t=[];let p=0;const[ph,pl]=piv(h,l,i),add=(v,x)=>{p+=v;t.push(x)};
+ for(let k=0;k<3;k++){const x=i-k,lo=pl.filter(q=>q[0]<=x-4),hi=ph.filter(q=>q[0]<=x-4);
+  if(lo.length&&l[x]<lo[lo.length-1][1]&&lo[lo.length-1][1]<c[x]){add(6,"Sell-side liquidity sweep (stops hunted below lows)");break}
+  if(hi.length&&h[x]>hi[hi.length-1][1]&&hi[hi.length-1][1]>c[x]){add(-6,"Buy-side liquidity sweep (stops hunted above highs)");break}}
+ let bs=0,rs=0;if(ph.length>1&&pl.length>1){bs=ph[ph.length-1][1]>ph[ph.length-2][1]&&pl[pl.length-1][1]>pl[pl.length-2][1];rs=ph[ph.length-1][1]<ph[ph.length-2][1]&&pl[pl.length-1][1]<pl[pl.length-2][1]}
+ const mx=Math.max(c[i-1],c[i-2],c[i-3]),mn=Math.min(c[i-1],c[i-2],c[i-3]);
+ if(ph.length){const v=ph[ph.length-1][1];if(c[i]>v&&v>=mx)rs?add(5,"Bullish CHoCH (structure flips up)"):add(3,"Bullish BOS (structure high broken)")}
+ if(pl.length){const v=pl[pl.length-1][1];if(c[i]<v&&v<=mn)bs?add(-5,"Bearish CHoCH (structure flips down)"):add(-3,"Bearish BOS (structure low broken)")}
+ for(let k=i;k>=Math.max(i-19,2);k--){if(l[k]>h[k-2]){const zl=h[k-2],zt=l[k];if((k==i||Math.min(...l.slice(k+1,i+1))>zl)&&zl<=c[i]&&c[i]<=zt+.3*a){add(4,"Price at bullish Fair Value Gap");break}}}
+ for(let k=i;k>=Math.max(i-19,2);k--){if(h[k]<l[k-2]){const zb=h[k],zt=l[k-2];if((k==i||Math.max(...h.slice(k+1,i+1))<zt)&&zb-.3*a<=c[i]&&c[i]<=zt){add(-4,"Price at bearish Fair Value Gap");break}}}
+ for(let j=i-4;j>Math.max(i-31,0);j--){if(c[j]<o[j]&&Math.max(c[j+1],c[j+2],c[j+3])>h[j]+.8*a){if(l[i]<=h[j]&&c[i]>=l[j])add(4,"Retesting bullish Order Block");break}}
+ for(let j=i-4;j>Math.max(i-31,0);j--){if(c[j]>o[j]&&Math.min(c[j+1],c[j+2],c[j+3])<l[j]-.8*a){if(h[i]>=l[j]&&c[i]<=h[j])add(-4,"Retesting bearish Order Block");break}}
+ const hi=Math.max(...h.slice(i-59,i+1)),lo=Math.min(...l.slice(i-59,i+1));
+ if(hi>lo){const q=(c[i]-lo)/(hi-lo);if(q<=.35)add(3,"Discount zone ("+Math.round(q*100)+"% of range)");else if(q>=.65)add(-3,"Premium zone ("+Math.round(q*100)+"% of range)")}
+ return{p:Math.max(-20,Math.min(20,p)),t}}
 async function kl(s,i,n=1000){for(const h of ["https://data-api.binance.vision","https://api.binance.com"]){try{const r=await J(`${h}/api/v3/klines?symbol=${s}&interval=${i}&limit=${n}`);return{o:r.map(x=>+x[1]),h:r.map(x=>+x[2]),l:r.map(x=>+x[3]),c:r.map(x=>+x[4]),v:r.map(x=>+x[5]),tb:r.map(x=>+x[9])}}catch(e){}}return null}
 const cut=K=>{const o={};for(const k in K)o[k]=K[k].slice(0,-1);return o};
 const ema=(a,n)=>{const m=2/(n+1),o=[a[0]];for(let i=1;i<a.length;i++)o.push(a[i]*m+o[i-1]*(1-m));return o};
@@ -83,7 +124,7 @@ function score(i,S){const{c,o,v,tb}=S,P={},up=S.e50[i]>S.e200[i];
  if([1,2,3,4,5,6].some(k=>S.bw[i-k]<.7*m60)){if(c[i]>S.bu[i])b+=5;else if(c[i]<S.bl[i])b-=5}
  if([0,1,2].every(k=>c[i-k]>S.bu[i-k]))b+=3;else if([0,1,2].every(k=>c[i-k]<S.bl[i-k]))b-=3;P.Volatility=b;
  const sv=v[i]+v[i-1]+v[i-2],r=sv?(tb[i]+tb[i-1]+tb[i-2])/sv:.5;let fl=r>=.55?4:r<=.45?-4:0;
- if(v[i]>1.5*S.va[i])fl+=c[i]>=o[i]?4:-4;P.Flow=fl;return P}
+ if(v[i]>1.5*S.va[i])fl+=c[i]>=o[i]?4:-4;P.Flow=fl;P.Patterns=pat(i,S).p;P.SMC=smc(i,S).p;return P}
 function decide(i,S){const P=score(i,S),pct=Object.values(P).reduce((a,b)=>a+b,0)/MAXP*100,a=Math.abs(pct),range=S.adx[i]<18;
  let g=a>=T.great?"GREAT":a>=T.good?"GOOD":null;if(range&&g!="GREAT")g=null;return{P,pct,a,side:pct>0?"BUY":"SELL",g,range}}
 function backtest(S){const n=S.c.length;let w=0,l=0,R=0;
@@ -98,33 +139,32 @@ async function run(){
  save();const sym=$("#sym").value.trim().toUpperCase(),itv=$("#tf").value,out=$("#out");out.innerHTML='<p class="sub">Loading live data…</p>';
  const K0=await kl(sym,itv);if(!K0||K0.c.length<300){out.innerHTML='<p class="bad">Could not load candles for '+sym+'. Check the pair name (for example SOLUSDT) and your connection.</p>';return}
  const live=K0.c[K0.c.length-1],K=cut(K0),S=prep(K),n=K.c.length,i=n-1,d=decide(i,S),B=d.side=="BUY",s=B?1:-1,src=[];
- const notes=[];let adj=0;
+ const notes=[];let adj=0;const rs_=[...pat(i,S).t,...smc(i,S).t];
  if(sym!="BTCUSDT"){const b=await kl("BTCUSDT",itv,300);if(b){const Bc=cut(b).c,up=ema(Bc,50)[Bc.length-1]>ema(Bc,200)[Bc.length-1],rs=(K.c[i]/K.c[i-24]-1)-(Bc[Bc.length-1]/Bc[Bc.length-25]-1),al=up==B;
   adj+=al?5:-10;adj+=rs*s>0?5:-5;src.push(["BTC filter",1]);notes.push(`BTC trend is ${up?"up":"down"}: ${al?"supports":"works against"} this ${d.side} (${al?"+5":"−10"}%)`,`Relative strength vs BTC ${sg(rs*100)} over 24 candles (${rs*s>0?"+5":"−5"}%)`)}else src.push(["BTC filter",0])}
  let fut=null;
- if(cfg.fut){fut={};try{fut.fr=+(await J(`https://fapi.binance.com/fapi/v1/premiumIndex?symbol=${sym}`)).lastFundingRate*100}catch(e){}
-  try{const o=await J(`https://fapi.binance.com/futures/data/openInterestHist?symbol=${sym}&period=1h&limit=7`);fut.oi=(o[o.length-1].sumOpenInterest/o[0].sumOpenInterest-1)*100}catch(e){}
-  try{fut.ls=+(await J(`https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol=${sym}&period=1h&limit=1`))[0].longShortRatio}catch(e){}
-  src.push(["Futures",fut.fr!=null?1:0]);
-  if(fut.fr!=null){if(fut.fr>=.05){adj+=B?-5:5;notes.push(`Funding ${fut.fr.toFixed(3)}%: longs crowded (${B?"−5":"+5"}%)`)}else if(fut.fr<=-.03){adj+=B?5:-5;notes.push(`Funding ${fut.fr.toFixed(3)}%: shorts crowded (${B?"+5":"−5"}%)`)}else notes.push(`Funding ${fut.fr.toFixed(3)}%: neutral`)}
-  if(fut.oi!=null)notes.push(`Open interest ${sg(fut.oi)} over 6h`);if(fut.ls!=null)notes.push(`Long/short account ratio ${fut.ls.toFixed(2)}`)}
+ if(cfg.fut){fut=await futures(sym);src.push(["Futures"+(fut&&fut.src?" ("+fut.src+")":""),!!fut,why.Futures]);
+  if(fut){if(fut.fr!=null){if(fut.fr>=.05){adj+=B?-5:5;notes.push(`Funding ${fut.fr.toFixed(3)}%: longs crowded (${B?"−5":"+5"}%)`)}else if(fut.fr<=-.03){adj+=B?5:-5;notes.push(`Funding ${fut.fr.toFixed(3)}%: shorts crowded (${B?"+5":"−5"}%)`)}else notes.push(`Funding ${fut.fr.toFixed(3)}%: neutral`)}
+   if(fut.oi!=null)notes.push(`Open interest ${sg(fut.oi)} over 6h`);if(fut.ls!=null)notes.push(`Long/short account ratio ${fut.ls.toFixed(2)}`)}}
  const ctx=[];
- if(cfg.cg){try{const g=(await J("https://api.coingecko.com/api/v3/global")).data;ctx.push(`BTC dominance ${g.market_cap_percentage.btc.toFixed(1)}%`);src.push(["CoinGecko",1])}catch(e){src.push(["CoinGecko",0])}}
- if(cfg.dl){try{const a=await J("https://stablecoins.llama.fi/stablecoincharts/all"),x=a[a.length-1].totalCirculatingUSD.peggedUSD,y=a[a.length-8].totalCirculatingUSD.peggedUSD;ctx.push(`Stablecoin supply ${sg(pc(x,y))} in 7d`);src.push(["DefiLlama",1])}catch(e){src.push(["DefiLlama",0])}}
- try{const z=(await J("https://api.alternative.me/fng/?limit=1")).data[0];ctx.push(`Fear &amp; Greed ${z.value} (${z.value_classification})`);src.push(["Fear&amp;Greed",1])}catch(e){src.push(["Fear&amp;Greed",0])}
+ if(cfg.cg){const g=await get("CoinGecko",["https://api.coingecko.com/api/v3/global"]);let dm=g&&g.data?g.data.market_cap_percentage.btc:null;if(dm==null){const p=await get("CoinGecko",["https://api.coinpaprika.com/v1/global"]);if(p)dm=p.bitcoin_dominance_percentage}
+  if(dm!=null)ctx.push(`BTC dominance ${(+dm).toFixed(1)}%`);src.push(["BTC dominance",dm!=null,why.CoinGecko])}
+ if(cfg.dl){const a=await get("DefiLlama",["https://stablecoins.llama.fi/stablecoincharts/all"]);let ok=false;if(a&&a.length>8){try{const x=a[a.length-1].totalCirculatingUSD.peggedUSD,y=a[a.length-8].totalCirculatingUSD.peggedUSD;ctx.push(`Stablecoin supply ${sg(pc(x,y))} in 7d`);ok=true}catch(e){}}src.push(["Stablecoins",ok,why.DefiLlama||(ok?"":"unexpected data")])}
+ const z=await get("FearGreed",["https://api.alternative.me/fng/?limit=1"]);if(z){const q=z.data[0];ctx.push(`Fear &amp; Greed ${q.value} (${q.value_classification})`)}src.push(["Fear&amp;Greed",!!z,why.FearGreed]);
  const a=Math.max(0,Math.min(100,d.a+adj)),g=a>=T.great?"GREAT":a>=T.good?"GOOD":null,fin=d.range&&g!="GREAT"?null:g,atr=S.atr[i];
  const sl=B?live-1.5*atr:live+1.5*atr,tp=B?live+3*atr:live-3*atr,bt=backtest(S);
  const risk=cfg.acct*cfg.risk/100,units=risk/Math.abs(live-sl);
  const reg=S.adx[i]<18?"Range (ADX "+S.adx[i].toFixed(0)+")":S.adx[i]>=25?"Strong trend (ADX "+S.adx[i].toFixed(0)+")":"Weak trend (ADX "+S.adx[i].toFixed(0)+")";
  let h=`<div class="bx v"><div><b class="${B?"ps":"nt"}">${fin?fin+" "+d.side:"WAIT"}</b><small>${fin?"Score "+a.toFixed(0)+"% after filters":d.range&&a>=T.good?"Range market: trend signals blocked":"Score "+a.toFixed(0)+"% is below "+T.good+"%"} · leaning ${d.side.toLowerCase()}</small></div><div style="text-align:right"><b>${a.toFixed(0)}%</b><small>${sym.replace("USDT","")} · ${itv}</small></div></div>
- <div class="chips"><span class="chip ${S.adx[i]<18?"bad":"ok"}">${reg}</span>${src.map(([t,o])=>`<span class="chip ${o?"ok":"bad"}">${t} ${o?"✓":"✗"}</span>`).join("")}</div>
- <h2>Parameters (right = bullish, left = bearish)</h2>${meter("Trend",d.P.Trend,18)}${meter("Momentum",d.P.Momentum,10)}${meter("Volatility",d.P.Volatility,8)}${meter("Flow",d.P.Flow,8)}
+ <div class="chips"><span class="chip ${S.adx[i]<18?"bad":"ok"}">${reg}</span>${src.map(([t,o,w])=>`<span class="chip ${o?"ok":"bad"}">${t} ${o?"✓":"✗ "+(w||"")}</span>`).join("")}</div>
+ <h2>Parameters (right = bullish, left = bearish)</h2>${meter("Trend",d.P.Trend,18)}${meter("Momentum",d.P.Momentum,10)}${meter("Volatility",d.P.Volatility,8)}${meter("Flow",d.P.Flow,8)}${meter("Patterns",d.P.Patterns,8)}${meter("SMC",d.P.SMC,20)}
  ${notes.length?`<h2>Filters</h2><ul>${notes.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}
+ ${rs_.length?`<h2>Patterns and smart-money signals</h2><ul>${rs_.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}
  <h2>Trade plan (1.5 ATR stop, 2:1 target)</h2><div class="g"><div>Entry<b>${f(live)}</b></div><div>Stop<b class="nt">${f(sl)} (${sg(pc(sl,live))})</b></div><div>Target<b class="ps">${f(tp)} (${sg(pc(tp,live))})</b></div></div>
  <div class="bx note">Risk calculator: with $${cfg.acct} and ${cfg.risk}% risk, the stop loses about <b>$${risk.toFixed(2)}</b>. Size ≈ <b>${units<1?units.toPrecision(3):units.toFixed(2)}</b> ${sym.replace("USDT","")} (≈ $${(units*live).toFixed(0)}, ${(units*live/cfg.acct).toFixed(1)}× your account).</div>
- <h2>Quick backtest on the last ${n} candles</h2><div class="bx">${bt.N?`<b>${bt.wr.toFixed(0)}% win rate</b> over ${bt.N} trades (${bt.w} won, ${bt.l} lost) · expectancy <b class="${bt.ex<0?"nt":"ps"}">${bt.ex>=0?"+":""}${bt.ex.toFixed(2)}R</b> per trade<p class="note">Break-even is 33%. Same trend, momentum, volatility and flow rules, ${itv} candles, no fees, past results only. ${bt.N<20?"Fewer than 20 trades is not reliable.":""}</p>`:'<p class="note">No GOOD or GREAT signals appeared in this period.</p>'}</div>
+ <h2>Quick backtest on the last ${n} candles</h2><div class="bx">${bt.N?`<b>${bt.wr.toFixed(0)}% win rate</b> over ${bt.N} trades (${bt.w} won, ${bt.l} lost) · expectancy <b class="${bt.ex<0?"nt":"ps"}">${bt.ex>=0?"+":""}${bt.ex.toFixed(2)}R</b> per trade<p class="note">Break-even is 33%. Same trend, momentum, volatility, flow, pattern and smart-money rules, ${itv} candles, no fees, past results only. ${bt.N<20?"Fewer than 20 trades is not reliable.":""}</p>`:'<p class="note">No GOOD or GREAT signals appeared in this period.</p>'}</div>
  ${ctx.length?`<h2>Market context (not scored)</h2><div class="chips">${ctx.map(x=>`<span class="chip">${x}</span>`).join("")}</div>`:""}
- <canvas id="cv"></canvas><p class="note">Candlestick patterns and smart-money concepts run in the bot, not here. Analysis only, not financial advice.</p>`;
+ <canvas id="cv"></canvas><p class="note">BTC filter, derivatives and macro context are applied to the live signal only, not to the backtest. Analysis only, not financial advice.</p>`;
  out.innerHTML=h;draw(K0,[{n:"Entry",p:live,c:"--ink"},{n:"Stop",p:sl,c:"--neg"},{n:"Target",p:tp,c:"--pos"}],itv)}
 
 function draw(K,lv,itv){const cv=$("#cv"),cx=cv.getContext("2d"),W=cv.clientWidth,H=250,R=devicePixelRatio||1,css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -138,9 +178,18 @@ function draw(K,lv,itv){const cv=$("#cv"),cx=cv.getContext("2d"),W=cv.clientWidt
  [[e5,"#d8a21f"],[e2,"#6c7ee1"]].forEach(([a,c])=>{cx.strokeStyle=c;cx.lineWidth=1.4;cx.beginPath();a.slice(s).forEach((p,i)=>i?cx.lineTo(X(i),Y(p)):cx.moveTo(X(i),Y(p)));cx.stroke()});
  cx.lineWidth=1;cx.setLineDash([5,4]);lv.forEach(x=>{cx.strokeStyle=cx.fillStyle=css(x.c);cx.beginPath();cx.moveTo(8,Y(x.p));cx.lineTo(W-62,Y(x.p));cx.stroke();cx.fillText(x.n,12,Y(x.p)-3)});
  cx.setLineDash([]);cx.fillStyle=css("--mut");cx.fillText(itv+" · gold EMA50 · blue EMA200",10,H-2)}
+async function scan(list){const o=$("#scan"),itv=$("#tf").value,rows=[];let k=0;o.innerHTML='<p class="sub">Scanning '+list.length+' coins…</p>';
+ await Promise.all(Array.from({length:5},async()=>{while(k<list.length){const s=list[k++],K0=await kl(s,itv,300);if(!K0||K0.c.length<260)continue;const S=prep(cut(K0)),d=decide(S.c.length-1,S);rows.push({s,d,p:K0.c[K0.c.length-1],adx:S.adx[S.c.length-1]})}}));
+ rows.sort((a,b)=>b.d.a-a.d.a);
+ o.innerHTML=rows.length?rows.map(r=>`<button class="row" data-c="${r.s}"><span>${r.s.replace("USDT","")} <span class="${r.d.side=="BUY"?"ps":"nt"}">${r.d.side}</span> ${r.d.g||""}${r.d.range?" · range":""}</span><span>${r.d.a.toFixed(0)}% · ${f(r.p)}</span></button>`).join("")+'<p class="note">Tap a coin for the full analysis. Score is before BTC, derivatives and macro filters.</p>':'<p class="bad">No data could be loaded.</p>';
+ o.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{$("#sym").value=b.dataset.c;run();window.scrollTo(0,0)})}
+$("#sw").onclick=()=>{save();scan(cfg.wl.split(/[\s,]+/).filter(Boolean).slice(0,40))};
+$("#st").onclick=async()=>{const t=await B("/api/v3/ticker/24hr"),bad=/^(USDC|FDUSD|TUSD|USDP|DAI|BUSD|USDE|USD1|XUSD|PYUSD|EUR|AEUR|EURI|UST|USDS|BFUSD|RLUSD)$/;
+ if(!t){$("#scan").innerHTML='<p class="bad">Could not load the market list.</p>';return}
+ scan(t.filter(x=>/^[A-Z0-9]+USDT$/.test(x.symbol)&&!bad.test(x.symbol.slice(0,-4))).sort((a,b)=>b.quoteVolume-a.quoteVolume).slice(0,30).map(x=>x.symbol))};
 $("#go").onclick=run;$("#sym").onkeydown=e=>{if(e.key=="Enter")run()};
 document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{$("#sym").value=b.dataset.c;run()});
-["fut","cg","dl","acct","risk"].forEach(k=>$("#"+k).onchange=save);
+["fut","cg","dl","acct","risk","wl"].forEach(k=>$("#"+k).onchange=save);
 run();
 </script>
 </body>
