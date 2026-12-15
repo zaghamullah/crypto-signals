@@ -1005,11 +1005,9 @@
    "tp": 0.2834678571428572
   }
  ],
- "runs": 5,
+ "runs": 6,
  "sent_hour": 0,
- "signals": {
-  "ASTERUSDT": "SELL"
- },
+ "signals": {},
  "stats": {
   "exp": 0,
   "fake": 8,
