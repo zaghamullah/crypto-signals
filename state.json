@@ -815,6 +815,34 @@
    "time": 1797238815.6033344,
    "tp": 0.30902857142857143
   },
+  "ASTERUSDT": {
+   "entry": 0.3732,
+   "feat": {
+    "hour": 6,
+    "killzone": 0,
+    "layers": 5,
+    "layers_avail": 5,
+    "parts": {
+     "Flow": 3,
+     "Levels": 0,
+     "Macro": -2,
+     "Momentum": 2,
+     "Patterns": 8,
+     "Regime": 3,
+     "SMC": 1,
+     "Trend": 16
+    },
+    "s1": 27,
+    "score": 41,
+    "stop_pct": 3.859
+   },
+   "grade": "GOOD",
+   "side": "SELL",
+   "sl": 0.3876,
+   "sym": "ASTERUSDT",
+   "time": 1797314741.9601972,
+   "tp": 0.34439999999999993
+  },
   "BCHUSDT": {
    "entry": 184.1,
    "feat": {
@@ -977,9 +1005,11 @@
    "tp": 0.2834678571428572
   }
  ],
- "runs": 6,
- "sent_hour": 0,
- "signals": {},
+ "runs": 7,
+ "sent_hour": 1,
+ "signals": {
+  "ASTERUSDT": "SELL"
+ },
  "stats": {
   "exp": 0,
   "fake": 8,
