@@ -39,6 +39,11 @@ RR = 2.0                  # reward : risk
 MIN_STOP_ATR = 1.5        # stop is never tighter than this many ATR (hourly noise)
 MAX_STOP_ATR = 3.0        # ...nor wider than this
 EXPIRE_HOURS = 72
+MAX_OPEN = 6              # portfolio cap: max trades open at once (crypto moves together)
+MAX_SAME_SIDE = 4         # ...and max open trades in the same direction
+CAUTION_WINDOW = 10       # cautious mode looks at the last N closed trades
+CAUTION_MIN_TRADES = 8    # ...needs at least this many
+CAUTION_MAX_WIN = 0.2     # ...and switches on when the win rate is at or below this
 STATUS_EVERY_MIN = 60     # 'bot is alive' message (0 = never)
 WORKERS = 8
 KILLZONES_UTC = [(7, 10), (12, 15)]   # London open, New York open (hours, UTC)
@@ -76,6 +81,7 @@ def load_secrets():
 
 
 TOKEN, CHAT_ID = load_secrets()
+STATUS_CHAT_ID = os.getenv("TELEGRAM_STATUS_CHAT_ID") or None     # separate group for status (every run)
 
 
 # ======================= network =======================
@@ -118,20 +124,21 @@ def get_top_symbols(n=TOP_N):
     out = []
     for r in binance("/api/v3/ticker/24hr"):
         sym = r["symbol"]
-        if not sym.endswith("USDT") or sym[:-4] in STABLES or float(r["lastPrice"]) <= 0:
+        if not sym.isascii() or not sym.endswith("USDT") or sym[:-4] in STABLES or float(r["lastPrice"]) <= 0:
             continue
         out.append((float(r["quoteVolume"]), sym))
     out.sort(reverse=True)
     return [s for _, s in out[:n]]
 
 
-def send_telegram(text):
-    if not TOKEN or not CHAT_ID:
+def send_telegram(text, chat=None):
+    chat = chat or CHAT_ID
+    if not TOKEN or not chat:
         print("[Telegram not configured]\n" + text)
         return
     try:
         http_json(f"https://api.telegram.org/bot{TOKEN}/sendMessage",
-                  {"chat_id": CHAT_ID, "text": text, "parse_mode": "HTML",
+                  {"chat_id": chat, "text": text, "parse_mode": "HTML",
                    "disable_web_page_preview": True})
     except Exception as e:
         print("Telegram error:", e)
@@ -854,7 +861,7 @@ def deep_check(cand):
     return mtf, ob, dv
 
 
-def status_message(st, scanned, n_pre, n_sent, near, err_syms, skipped_vol):
+def status_message(st, scanned, n_pre, n_sent, near, err_syms, skipped_vol, mode=None, blocked=0):
     near_txt = f"\n🔍 Closest miss: {near}" if near else ""
     rec = record_line(st["stats"])
     mac = st.get("macro") or {}
@@ -869,17 +876,19 @@ def status_message(st, scanned, n_pre, n_sent, near, err_syms, skipped_vol):
             f"📡 Since last status: {st.get('sent_hour', 0)} signals sent · {st.get('closed_hour', 0)} trades closed\n"
             f"📂 Open trades: {len(st['open'])}"
             + (f"\n🌐 {' · '.join(mk)}" if mk else "")
+            + (f"\n🛡 Cautious mode ON: only GREAT signals (last {mode['n']} trades: {mode['wins']} won)" if mode and mode["cautious"] else "")
+            + (f"\n⛔ Portfolio limit held back {blocked} signal(s) (open {len(st['open'])}/{MAX_OPEN})" if blocked else "")
             + (f"\n🌪 Skipped as too volatile (stop wider than {MAX_SL_PCT:g}%): {skipped_vol}" if skipped_vol else "")
             + (f"\n⚠️ Data errors last check: {len(err_syms)} ({', '.join(x[:-4] for x in err_syms[:5])})" if err_syms else "")
             + (f"\n\n{rec}" if rec else ""))
 
 
-def write_dashboard(st, coins, rated, macro):
+def write_dashboard(st, coins, rated, macro, mode=None, blocked=0):
     """Small JSON snapshot for the web dashboard (never allowed to break the bot)."""
     try:
         out = {"t": int(time.time()), "interval": INTERVAL, "macro": macro or {},
                "limits": {"pre": PRE_SCORE, "good": GOOD_SCORE, "great": GREAT_SCORE}, "caps": CAPS,
-               "stats": st["stats"], "history": st.get("history", [])[-60:],
+               "mode": mode, "blocked": blocked, "stats": st["stats"], "history": st.get("history", [])[-60:],
                "open": [{**{k: v for k, v in t.items() if k != "feat"}, "score": (t.get("feat") or {}).get("score")}
                         for t in st["open"].values()],
                "coins": coins, "rated": rated}
@@ -887,6 +896,13 @@ def write_dashboard(st, coins, rated, macro):
             json.dump(out, f, separators=(",", ":"))
     except Exception as e:
         print("dashboard error:", e, flush=True)
+
+
+def guard_mode(st):
+    """Cautious mode: after a bad run of closed trades only GREAT signals are allowed."""
+    h = [t for t in st.get("history", []) if t.get("result") in ("tp", "sl", "exp")][-CAUTION_WINDOW:]
+    wins = sum(1 for t in h if t["result"] == "tp")
+    return {"cautious": len(h) >= CAUTION_MIN_TRADES and wins / len(h) <= CAUTION_MAX_WIN, "wins": wins, "n": len(h)}
 
 
 def main():
@@ -899,6 +915,8 @@ def main():
         mac["t"] = time.time()
         st["macro"] = mac
     macro = st.get("macro")
+    mode = guard_mode(st)
+    blocked = 0
 
     symbols = get_top_symbols()
     print(f"Analyzing {len(symbols)} coins ({INTERVAL})", flush=True)
@@ -950,7 +968,7 @@ def main():
         total = fin["total"]
         grade = "GREAT" if abs(total) >= GREAT_SCORE else "GOOD" if abs(total) >= GOOD_SCORE else None
         aligned = total * fin["side_sign"] > 0
-        ok = mtf["ok"] and aligned and grade is not None
+        ok = mtf["ok"] and aligned and grade is not None and (not mode["cautious"] or grade == "GREAT")
         sg = fin["side_sign"]
         pros = sorted([i for i in fin["items"] if i[1] > 0], key=lambda x: -x[1])[:6]
         cons = sorted([i for i in fin["items"] if i[1] < 0], key=lambda x: x[1])[:2]
@@ -977,7 +995,20 @@ def main():
             near = (abs(total), f"{cand['side']} {pair(cand['sym'])} (score {abs(total)}/100, "
                                 f"{mtf['passed']}/{mtf['avail']} layers)")
     final.sort(key=lambda x: (-abs(x["fin"]["total"]), -x["mtf"]["passed"]))
-    sent_now = final[:MAX_ALERTS]
+    open_n = len(st["open"])
+    side_n = {"BUY": 0, "SELL": 0}
+    for t in st["open"].values():
+        side_n[t["side"]] = side_n.get(t["side"], 0) + 1
+    sent_now = []
+    for c in final:                                   # portfolio caps: avoid piling into one direction
+        if len(sent_now) >= MAX_ALERTS:
+            break
+        if open_n >= MAX_OPEN or side_n.get(c["side"], 0) >= MAX_SAME_SIDE:
+            blocked += 1
+            continue
+        sent_now.append(c)
+        open_n += 1
+        side_n[c["side"]] = side_n.get(c["side"], 0) + 1
 
     blocks = []
     for c in sent_now:
@@ -1009,10 +1040,10 @@ def main():
     st["sent_hour"] = st.get("sent_hour", 0) + len(blocks)
     st["closed_hour"] = st.get("closed_hour", 0) + closed_now
     force = os.getenv("SEND_STATUS", "").lower() == "true"       # manual run with the status box ticked
-    due = STATUS_EVERY_MIN and time.time() - st.get("last_status", 0) >= STATUS_EVERY_MIN * 60
+    due = bool(STATUS_CHAT_ID) or (STATUS_EVERY_MIN and time.time() - st.get("last_status", 0) >= STATUS_EVERY_MIN * 60)
     if force or due:
         send_telegram(status_message(st, len(symbols), len(cands), len(blocks),
-                                     near[1] if near else None, err_syms, skipped_vol))
+                                     near[1] if near else None, err_syms, skipped_vol, mode, blocked), STATUS_CHAT_ID)
         if not force:                                             # a forced status doesn't reset the hourly timer
             st["last_status"] = time.time()
             st["runs"] = st["sent_hour"] = st["closed_hour"] = 0
@@ -1024,7 +1055,7 @@ def main():
                    "macro": {k: (st.get("macro") or {}).get(k) for k in ("fng", "epu_z")},
                    "good": GOOD_SCORE, "great": GREAT_SCORE, "board": board[:25], "open": st["open"],
                    "stats": st["stats"], "history": st.get("history", [])[-40:]}, f, separators=(",", ":"))
-    write_dashboard(st, coins, rated, macro)
+    write_dashboard(st, coins, rated, macro, mode, blocked)
     with open(STATE_FILE, "w") as f:
         json.dump(st, f, indent=1, sort_keys=True)
     if errors > len(symbols) // 2:
