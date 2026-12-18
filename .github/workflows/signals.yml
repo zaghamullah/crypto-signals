@@ -41,7 +41,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           SEND_STATUS: ${{ github.event.inputs.status }}
           DATA_DIR: data
-          TELEGRAM_STATUS_CHAT_ID: ${{ secrets.TELEGRAM_STATUS_CHAT_ID }}
+          TELEGRAM_STATUS_TOKEN: ${{ secrets.TELEGRAM_STATUS_TOKEN }}
         run: python signal_once.py
       - name: Save data
         if: always()
